@@ -412,9 +412,9 @@ uploadForm.addEventListener("submit", async event => {
     return;
   }
 
-  if (!driveUrl.includes("drive.google.com")) {
-    message("upload-message", "Masukkan link Google Drive yang benar.");
-    return;
+  if (!/(youtu\.be\/|youtube\.com\/)/.test(driveUrl)) {
+  message("upload-message", "Masukkan link YouTube yang benar.");
+  return;
   }
 
   message("upload-message", "Sedang menyimpan data...");
