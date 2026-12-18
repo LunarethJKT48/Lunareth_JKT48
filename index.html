@@ -322,7 +322,13 @@ async function loadVideos() {
   }
 
   data.forEach(item => {
-    
+    const card = document.createElement("article");
+card.className = "card";
+card.style.marginBottom = "20px";
+
+const title = document.createElement("h3");
+title.textContent = item.title;
+card.append(title);
 const youtubeMatch = item.drive_url.match(
   /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
 );
