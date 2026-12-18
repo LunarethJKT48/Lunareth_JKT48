@@ -1,59 +1,188 @@
 
 import json
+import os
+import urllib.parse
+import urllib.request
+import urllib.error
+
 from pathlib import Path
 from datetime import datetime, timezone
+
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
-DATA_FILES = {
-    "news.json": {
-        "items": [],
-        "source": "Belum terhubung",
-        "status": "Menunggu sumber resmi"
-    },
-    "schedule.json": {
-        "items": [],
-        "source": "Belum terhubung",
-        "status": "Menunggu sumber resmi"
-    },
-    "videos.json": {
-        "items": [],
-        "source": "Belum terhubung",
-        "status": "Menunggu sumber resmi"
-    },
-    "members.json": {
-        "items": [],
-        "source": "Belum terhubung",
-        "status": "Menunggu sumber resmi"
+YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY")
+
+CHANNEL_ID = "UCaIbbu5Xg3DpHsn_3Zw2m9w"
+API_BASE = "https://www.googleapis.com/youtube/v3"
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+def save_json(file_path, data):
+    temp_path = file_path.with_suffix(".tmp")
+
+    temp_path.write_text(
+        json.dumps(data, ensure_ascii=False, indent=2),
+        encoding="utf-8"
+    )
+
+    temp_path.replace(file_path)
+
+
+def load_json(file_path):
+    if not file_path.exists():
+        return None
+
+    with file_path.open("r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    if not isinstance(data, dict):
+        raise ValueError("Format JSON tidak valid.")
+
+    return data
+
+
+def prepare_files():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    defaults = {
+        "news.json": "Menunggu sumber resmi",
+        "schedule.json": "Menunggu sumber resmi",
+        "videos.json": "Menunggu sumber resmi",
+        "members.json": "Menunggu sumber resmi"
     }
-}
+
+    for filename, status in defaults.items():
+        path = DATA_DIR / filename
+
+        if not path.exists():
+            save_json(path, {
+                "updated_at": None,
+                "items": [],
+                "source": "Belum terhubung",
+                "status": status
+            })
+
+            print(f"Berhasil membuat {filename}")
+
+
+def youtube_request(endpoint, params):
+    params["key"] = YOUTUBE_API_KEY
+
+    url = API_BASE + "/" + endpoint + "?" + urllib.parse.urlencode(params)
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "LUNARETH-JKT48/1.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def update_videos():
+    path = DATA_DIR / "videos.json"
+
+    try:
+        if not YOUTUBE_API_KEY:
+            raise ValueError("GitHub Secret YOUTUBE_API_KEY belum tersedia.")
+
+        # Cari playlist upload resmi channel JKT48.
+        channel_data = youtube_request("channels", {
+            "part": "contentDetails",
+            "id": CHANNEL_ID
+        })
+
+        channels = channel_data.get("items", [])
+
+        if not channels:
+            raise ValueError("Channel resmi JKT48 tidak ditemukan.")
+
+        uploads_id = (
+            channels[0]["contentDetails"]
+            ["relatedPlaylists"]["uploads"]
+        )
+
+        # Ambil 10 video terbaru.
+        playlist_data = youtube_request("playlistItems", {
+            "part": "snippet,contentDetails",
+            "playlistId": uploads_id,
+            "maxResults": 10
+        })
+
+        videos = []
+
+        for item in playlist_data.get("items", []):
+            snippet = item.get("snippet", {})
+            video_id = item.get("contentDetails", {}).get("videoId")
+
+            if not video_id:
+                continue
+
+            thumbnails = snippet.get("thumbnails", {})
+
+            thumbnail = (
+                thumbnails.get("high")
+                or thumbnails.get("medium")
+                or thumbnails.get("default")
+                or {}
+            )
+
+            videos.append({
+                "video_id": video_id,
+                "title": snippet.get("title", ""),
+                "description": snippet.get("description", "")[:300],
+                "thumbnail": thumbnail.get("url", ""),
+                "url": f"https://www.youtube.com/watch?v={video_id}",
+                "published_at": snippet.get("publishedAt", "")
+            })
+
+        if not videos:
+            raise ValueError("API tidak mengembalikan video. Data lama dipertahankan.")
+
+        data = {
+            "updated_at": now(),
+            "checked_at": now(),
+            "items": videos,
+            "source": "YouTube Data API v3 - JKT48 Official",
+            "status": "Berhasil diperbarui"
+        }
+
+        save_json(path, data)
+
+        print(f"Berhasil memperbarui {len(videos)} video JKT48.")
+
+    except Exception as error:
+        print(f"Gagal memperbarui YouTube: {type(error).__name__}")
+
+        try:
+            old_data = load_json(path)
+
+            if old_data is None:
+                old_data = {
+                    "updated_at": None,
+                    "items": [],
+                    "source": "YouTube Data API v3",
+                }
+
+            old_data["checked_at"] = now()
+            old_data["status"] = "Gagal diperbarui. Data sebelumnya dipertahankan."
+
+            save_json(path, old_data)
+
+        except Exception:
+            print("JSON lama tidak dapat dibaca. File tidak ditimpa.")
 
 
 def main():
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    prepare_files()
+    update_videos()
 
-    for filename, content in DATA_FILES.items():
-        file_path = DATA_DIR / filename
-
-        # Jangan menimpa data yang sudah ada.
-        if file_path.exists():
-            print(f"Melewati {filename}: file sudah ada.")
-            continue
-
-        data = {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            **content
-        }
-
-        file_path.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2),
-            encoding="utf-8"
-        )
-
-        print(f"Berhasil membuat data/{filename}")
-
-    print("Persiapan data LUNARETH selesai.")
+    print("Proses LUNARETH selesai.")
 
 
 if __name__ == "__main__":
