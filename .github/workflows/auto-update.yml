@@ -30,6 +30,8 @@ jobs:
           python-version: "3.12"
 
       - name: Run auto update script
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/auto_update.py
 
       - name: Save generated data
