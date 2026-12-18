@@ -293,5 +293,173 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
+
+<script>
+(async function () {
+  const loginForm = document.getElementById("admin-login-form");
+  const uploadForm = document.getElementById("replay-upload-form");
+  const loginBox = document.getElementById("replay-login");
+  const adminPanel = document.getElementById("replay-admin-panel");
+  const videoList = document.getElementById("replay-video-list");
+
+  const BUCKET = "replay-show";
+
+  function message(id, text) {
+    document.getElementById(id).textContent = text;
+  }
+
+  function showAdmin(loggedIn) {
+    loginBox.hidden = loggedIn;
+    adminPanel.hidden = !loggedIn;
+  }
+
+  async function loadVideos() {
+    videoList.replaceChildren();
+
+    const { data, error } = await supabaseClient.storage
+      .from(BUCKET)
+      .list("", { limit: 100, sortBy: { column: "name", order: "desc" } });
+
+    if (error) {
+      videoList.textContent = "Gagal memuat video: " + error.message;
+      return;
+    }
+
+    const videos = (data || []).filter(file =>
+      file.name && file.name.toLowerCase().endsWith(".mp4")
+    );
+
+    if (!videos.length) {
+      videoList.textContent = "Belum ada Replay Show.";
+      return;
+    }
+
+    videos.forEach(file => {
+      const path = file.name;
+      const publicUrl = supabaseClient.storage
+        .from(BUCKET)
+        .getPublicUrl(path).data.publicUrl;
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.style.marginBottom = "16px";
+
+      const title = document.createElement("h3");
+      title.textContent = path.replace(/^\d+-/, "");
+
+      const video = document.createElement("video");
+      video.src = publicUrl;
+      video.controls = true;
+      video.playsInline = true;
+      video.style.width = "100%";
+      video.style.marginTop = "12px";
+
+      card.append(title, video);
+
+      if (adminPanel.hidden === false) {
+        const del = document.createElement("button");
+        del.className = "btn btn-outline";
+        del.textContent = "HAPUS VIDEO";
+        del.style.marginTop = "12px";
+
+        del.addEventListener("click", async () => {
+          if (!confirm("Yakin ingin menghapus video ini?")) return;
+
+          const { error } = await supabaseClient.storage
+            .from(BUCKET)
+            .remove([path]);
+
+          if (error) {
+            alert("Gagal menghapus: " + error.message);
+          } else {
+            alert("Video berhasil dihapus.");
+            loadVideos();
+          }
+        });
+
+        card.append(del);
+      }
+
+      videoList.append(card);
+    });
+  }
+
+  loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const email = document.getElementById("admin-email").value;
+    const password = document.getElementById("admin-password").value;
+
+    message("login-message", "Sedang login...");
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message("login-message", "Login gagal: " + error.message);
+      return;
+    }
+
+    message("login-message", "Login berhasil.");
+    showAdmin(true);
+    loadVideos();
+  });
+
+  uploadForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const title = document.getElementById("replay-title").value.trim();
+    const file = document.getElementById("replay-video").files[0];
+
+    if (!file || !title) return;
+
+    if (file.type !== "video/mp4") {
+      message("upload-message", "File harus berformat MP4.");
+      return;
+    }
+
+    const safeTitle = title.replace(/[^a-zA-Z0-9_-]/g, "_");
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const path = Date.now() + "-" + safeTitle + "-" + safeName;
+
+    message("upload-message", "Sedang mengupload...");
+
+    const { error } = await supabaseClient.storage
+      .from(BUCKET)
+      .upload(path, file, {
+        contentType: "video/mp4",
+        upsert: false
+      });
+
+    if (error) {
+      message("upload-message", "Upload gagal: " + error.message);
+      return;
+    }
+
+    message("upload-message", "Upload berhasil!");
+    uploadForm.reset();
+    loadVideos();
+  });
+
+  document.getElementById("admin-logout").addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    showAdmin(false);
+    loadVideos();
+    message("login-message", "Kamu sudah logout.");
+  });
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  showAdmin(!!session);
+  await loadVideos();
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    showAdmin(!!session);
+    loadVideos();
+  });
+})();
+</script>
+
 </body>
 </html>
