@@ -226,35 +226,35 @@
 </div>
 
   <div class="card" id="replay-admin-panel" hidden>
-    <h3>Upload Replay Show</h3>
+  <h3>Tambah Replay Show</h3>
 
-    <form id="replay-upload-form">
-      <input
-        type="text"
-        id="replay-title"
-        placeholder="Judul Replay Show"
-        required
-        style="width:100%;padding:12px;margin:10px 0;"
-      >
+  <form id="replay-upload-form">
+    <input
+      type="text"
+      id="replay-title"
+      placeholder="Judul Replay Show"
+      required
+      style="width:100%;padding:12px;margin:10px 0;"
+    >
 
-      <input
-        type="file"
-        id="replay-video"
-        accept="video/mp4"
-        required
-        style="width:100%;margin:10px 0;"
-      >
+    <input
+      type="url"
+      id="replay-drive-link"
+      placeholder="Link Google Drive"
+      required
+      style="width:100%;padding:12px;margin:10px 0;"
+    >
 
-      <button class="btn btn-primary" type="submit">
-        UPLOAD VIDEO
-      </button>
-    </form>
-
-    <p id="upload-message"></p>
-
-    <button class="btn btn-outline" id="admin-logout" type="button">
-      LOGOUT
+    <button class="btn btn-primary" type="submit">
+      TAMBAHKAN VIDEO
     </button>
+  </form>
+
+  <p id="upload-message"></p>
+
+  <button class="btn btn-outline" id="admin-logout" type="button">
+    LOGOUT
+  </button>
   </div>
 
   <div style="margin-top:30px;">
