@@ -322,36 +322,30 @@ async function loadVideos() {
   }
 
   data.forEach(item => {
-    const match = item.drive_url.match(
-      /(?:\/file\/d\/|[?&]id=)([a-zA-Z0-9_-]+)/
-    );
+    
+const youtubeMatch = item.drive_url.match(
+  /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
+);
 
-    const card = document.createElement("article");
-    card.className = "card";
-    card.style.marginBottom = "20px";
+if (youtubeMatch) {
+  const frame = document.createElement("iframe");
+  frame.src = "https://www.youtube.com/embed/" +
+    youtubeMatch[1] + "?rel=0&playsinline=1&fs=1";
+  frame.width = "100%";
+  frame.height = "300";
+  frame.setAttribute("allowfullscreen", "");
+  frame.setAttribute(
+    "allow",
+    "autoplay; encrypted-media; picture-in-picture; fullscreen"
+  );
+  frame.style.border = "0";
+  card.append(frame);
+} else {
+  const notice = document.createElement("p");
+  notice.textContent = "Link YouTube tidak valid.";
+  card.append(notice);
+}
 
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    card.append(title);
-
-    if (match) {
-      const frame = document.createElement("iframe");
-      frame.src = "https://drive.google.com/file/d/" +
-        match[1] + "/preview";
-      frame.width = "100%";
-      frame.height = "300";
-      frame.setAttribute("allowfullscreen", "");
-frame.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
-      frame.style.border = "0";
-      card.append(frame);
-    } else {
-      const link = document.createElement("a");
-      link.href = item.drive_url;
-      link.textContent = "Tonton video di Google Drive";
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      card.append(link);
-    }
 
     if (!adminPanel.hidden) {
       const del = document.createElement("button");
