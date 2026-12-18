@@ -442,7 +442,7 @@
     uploadForm.reset();
     loadVideos();
   });
-
+  
   document.getElementById("admin-logout").addEventListener("click", async () => {
     await supabaseClient.auth.signOut();
     showAdmin(false);
