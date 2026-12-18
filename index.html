@@ -209,29 +209,31 @@
 
   <div class="card" id="replay-login">
     <h3>Admin Login</h3>
-    <p>Masuk untuk mengelola Replay Show.</p>
+    <h3>Tambah Replay Show</h3>
 
-    <form id="admin-login-form">
-      <input
-        type="email"
-        id="admin-email"
-        placeholder="Email admin"
-        required
-        style="width:100%;padding:12px;margin:10px 0;"
-      >
+<form id="replay-upload-form">
+  <input
+    type="text"
+    id="replay-title"
+    placeholder="Judul Replay Show"
+    required
+    style="width:100%;padding:12px;margin:10px 0;"
+  >
 
-      <input
-        type="password"
-        id="admin-password"
-        placeholder="Password"
-        required
-        style="width:100%;padding:12px;margin:10px 0;"
-      >
+  <input
+    type="url"
+    id="replay-drive-link"
+    placeholder="Link Google Drive"
+    required
+    style="width:100%;padding:12px;margin:10px 0;"
+  >
 
-      <button class="btn btn-primary" type="submit">
-        LOGIN ADMIN
-      </button>
-    </form>
+  <button class="btn btn-primary" type="submit">
+    TAMBAHKAN VIDEO
+  </button>
+</form>
+
+<p id="upload-message"></p>
 
     <p id="login-message"></p>
   </div>
