@@ -218,6 +218,12 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+  const supabaseClient = window.supabase.createClient(
+    "https://bveboshdyicedisdbdob.supabase.co",
+    "sb_publishable_pM4A-xu8iFnT_hOuuSIZsA_6cWP0ukG"
+  );
+  </script>
+  <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
