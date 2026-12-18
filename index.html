@@ -315,76 +315,85 @@
     adminPanel.hidden = !loggedIn;
   }
 
-  async function loadVideos() {
-    videoList.replaceChildren();
+  
+async function loadVideos() {
+  videoList.replaceChildren();
 
-    const { data, error } = await supabaseClient.storage
-      .from(BUCKET)
-      .list("", { limit: 100, sortBy: { column: "name", order: "desc" } });
+  const { data, error } = await supabaseClient
+    .from("replay_videos")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-    if (error) {
-      videoList.textContent = "Gagal memuat video: " + error.message;
-      return;
-    }
+  if (error) {
+    videoList.textContent = "Gagal memuat video: " + error.message;
+    return;
+  }
 
-    const videos = (data || []).filter(file =>
-      file.name && file.name.toLowerCase().endsWith(".mp4")
+  if (!data || data.length === 0) {
+    videoList.textContent = "Belum ada Replay Show.";
+    return;
+  }
+
+  data.forEach(item => {
+    const match = item.drive_url.match(
+      /(?:\/file\/d\/|[?&]id=)([a-zA-Z0-9_-]+)/
     );
 
-    if (!videos.length) {
-      videoList.textContent = "Belum ada Replay Show.";
-      return;
+    const card = document.createElement("article");
+    card.className = "card";
+    card.style.marginBottom = "20px";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    card.append(title);
+
+    if (match) {
+      const frame = document.createElement("iframe");
+      frame.src = "https://drive.google.com/file/d/" +
+        match[1] + "/preview";
+      frame.width = "100%";
+      frame.height = "300";
+      frame.allowFullscreen = true;
+      frame.style.border = "0";
+      card.append(frame);
+    } else {
+      const link = document.createElement("a");
+      link.href = item.drive_url;
+      link.textContent = "Tonton video di Google Drive";
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.append(link);
     }
 
-    videos.forEach(file => {
-      const path = file.name;
-      const publicUrl = supabaseClient.storage
-        .from(BUCKET)
-        .getPublicUrl(path).data.publicUrl;
+    if (!adminPanel.hidden) {
+      const del = document.createElement("button");
+      del.className = "btn btn-outline";
+      del.textContent = "HAPUS VIDEO";
+      del.style.marginTop = "12px";
 
-      const card = document.createElement("article");
-      card.className = "card";
-      card.style.marginBottom = "16px";
+      del.addEventListener("click", async () => {
+        if (!confirm("Yakin ingin menghapus video ini?")) return;
 
-      const title = document.createElement("h3");
-      title.textContent = path.replace(/^\d+-/, "");
+        const { error } = await supabaseClient
+          .from("replay_videos")
+          .delete()
+          .eq("id", item.id);
 
-      const video = document.createElement("video");
-      video.src = publicUrl;
-      video.controls = true;
-      video.playsInline = true;
-      video.style.width = "100%";
-      video.style.marginTop = "12px";
+        if (error) {
+          alert("Gagal menghapus: " + error.message);
+        } else {
+          alert("Video berhasil dihapus.");
+          loadVideos();
+        }
+      });
 
-      card.append(title, video);
+      card.append(del);
+    }
 
-      if (adminPanel.hidden === false) {
-        const del = document.createElement("button");
-        del.className = "btn btn-outline";
-        del.textContent = "HAPUS VIDEO";
-        del.style.marginTop = "12px";
+    videoList.append(card);
+  });
+}
 
-        del.addEventListener("click", async () => {
-          if (!confirm("Yakin ingin menghapus video ini?")) return;
-
-          const { error } = await supabaseClient.storage
-            .from(BUCKET)
-            .remove([path]);
-
-          if (error) {
-            alert("Gagal menghapus: " + error.message);
-          } else {
-            alert("Video berhasil dihapus.");
-            loadVideos();
-          }
-        });
-
-        card.append(del);
-      }
-
-      videoList.append(card);
-    });
-  }
 
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
