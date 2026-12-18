@@ -418,41 +418,39 @@ async function loadVideos() {
     loadVideos();
   });
 
-  uploadForm.addEventListener("submit", async event => {
-    event.preventDefault();
+  
+uploadForm.addEventListener("submit", async event => {
+  event.preventDefault();
 
-    const title = document.getElementById("replay-title").value.trim();
-    const file = document.getElementById("replay-video").files[0];
+  const title = document.getElementById("replay-title").value.trim();
+  const driveUrl = document.getElementById("replay-drive-link").value.trim();
 
-    if (!file || !title) return;
+  if (!title || !driveUrl) {
+    message("upload-message", "Judul dan link wajib diisi.");
+    return;
+  }
 
-    if (file.type !== "video/mp4") {
-      message("upload-message", "File harus berformat MP4.");
-      return;
-    }
+  if (!driveUrl.includes("drive.google.com")) {
+    message("upload-message", "Masukkan link Google Drive yang benar.");
+    return;
+  }
 
-    const safeTitle = title.replace(/[^a-zA-Z0-9_-]/g, "_");
-    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-    const path = Date.now() + "-" + safeTitle + "-" + safeName;
+  message("upload-message", "Sedang menyimpan data...");
 
-    message("upload-message", "Sedang mengupload...");
+  const { error } = await supabaseClient
+    .from("replay_videos")
+    .insert([{ title, drive_url: driveUrl }]);
 
-    const { error } = await supabaseClient.storage
-      .from(BUCKET)
-      .upload(path, file, {
-        contentType: "video/mp4",
-        upsert: false
-      });
+  if (error) {
+    message("upload-message", "Gagal: " + error.message);
+    return;
+  }
 
-    if (error) {
-      message("upload-message", "Upload gagal: " + error.message);
-      return;
-    }
+  message("upload-message", "Replay Show berhasil ditambahkan!");
+  uploadForm.reset();
+  await loadVideos();
+});
 
-    message("upload-message", "Upload berhasil!");
-    uploadForm.reset();
-    loadVideos();
-  });
   
   document.getElementById("admin-logout").addEventListener("click", async () => {
     await supabaseClient.auth.signOut();
