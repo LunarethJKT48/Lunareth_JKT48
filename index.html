@@ -340,7 +340,8 @@ async function loadVideos() {
         match[1] + "/preview";
       frame.width = "100%";
       frame.height = "300";
-      frame.allowFullscreen = true;
+      frame.setAttribute("allowfullscreen", "");
+frame.setAttribute("allow", "autoplay; fullscreen; picture-in-picture");
       frame.style.border = "0";
       card.append(frame);
     } else {
