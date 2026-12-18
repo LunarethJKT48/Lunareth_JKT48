@@ -1,0 +1,34 @@
+
+name: LUNARETH AUTO UPDATE
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lunareth-auto-update
+  cancel-in-progress: false
+
+jobs:
+  auto-update:
+    name: Prepare Auto Update
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Check updater script
+        run: |
+          if [ -f "scripts/auto_update.py" ]; then
+            echo "Updater script ditemukan."
+          else
+            echo "Updater belum dipasang."
+            echo "Menunggu tahap konfigurasi berikutnya."
+          fi
