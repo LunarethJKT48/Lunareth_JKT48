@@ -197,18 +197,85 @@
       <div class="notice">Jadwal dapat berubah. Pastikan untuk memeriksa kanal resmi JKT48 sebelum menghadiri acara.</div>
     </section>
 
-    <section class="section" id="update">
-      <div class="section-head">
-        <div class="section-kicker">The latest stories</div>
-        <h2>Update Terbaru</h2>
-        <p class="section-intro">Ikuti kabar dan informasi terbaru seputar JKT48 melalui LUNARETH.</p>
-      </div>
-      <div class="cards">
-        <article class="card"><div class="card-number">✦</div><h3>News & Announcement</h3><p>Berita dan pengumuman akan ditambahkan di sini.</p></article>
-        <article class="card"><div class="card-number">✦</div><h3>Event Information</h3><p>Informasi acara dan aktivitas terbaru JKT48.</p></article>
-        <article class="card"><div class="card-number">✦</div><h3>Community Update</h3><p>Pembaruan seputar kegiatan dan informasi komunitas.</p></article>
-      </div>
-    </section>
+    
+<section class="section" id="replay">
+  <div class="section-head">
+    <div class="section-kicker">Relive the moment</div>
+    <h2>Replay Show</h2>
+    <p class="section-intro">
+      Arsip pertunjukan dan dokumentasi show.
+    </p>
+  </div>
+
+  <div class="card" id="replay-login">
+    <h3>Admin Login</h3>
+    <p>Masuk untuk mengelola Replay Show.</p>
+
+    <form id="admin-login-form">
+      <input
+        type="email"
+        id="admin-email"
+        placeholder="Email admin"
+        required
+        style="width:100%;padding:12px;margin:10px 0;"
+      >
+
+      <input
+        type="password"
+        id="admin-password"
+        placeholder="Password"
+        required
+        style="width:100%;padding:12px;margin:10px 0;"
+      >
+
+      <button class="btn btn-primary" type="submit">
+        LOGIN ADMIN
+      </button>
+    </form>
+
+    <p id="login-message"></p>
+  </div>
+
+  <div class="card" id="replay-admin-panel" hidden>
+    <h3>Upload Replay Show</h3>
+
+    <form id="replay-upload-form">
+      <input
+        type="text"
+        id="replay-title"
+        placeholder="Judul Replay Show"
+        required
+        style="width:100%;padding:12px;margin:10px 0;"
+      >
+
+      <input
+        type="file"
+        id="replay-video"
+        accept="video/mp4"
+        required
+        style="width:100%;margin:10px 0;"
+      >
+
+      <button class="btn btn-primary" type="submit">
+        UPLOAD VIDEO
+      </button>
+    </form>
+
+    <p id="upload-message"></p>
+
+    <button class="btn btn-outline" id="admin-logout" type="button">
+      LOGOUT
+    </button>
+  </div>
+
+  <div style="margin-top:30px;">
+    <h3>Daftar Replay Show</h3>
+    <div id="replay-video-list">
+      <p class="section-intro">Memuat daftar video...</p>
+    </div>
+  </div>
+</section>
+
   </main>
 
   <footer>
