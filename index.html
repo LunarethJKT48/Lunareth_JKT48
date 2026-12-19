@@ -9,6 +9,9 @@
   <meta property="og:title" content="LUNARETH JKT48 — The Golden Stage">
   <meta property="og:description" content="Portal informasi JKT48 dengan nuansa premium navy dan gold.">
   <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <title>LUNARETH JKT48 — The Golden Stage</title>
   <style>
     :root {
@@ -33,7 +36,7 @@
         radial-gradient(ellipse at 80% 5%, rgba(167,126,51,.15), transparent 32%),
         radial-gradient(ellipse at 10% 35%, rgba(37,66,111,.2), transparent 36%),
         var(--navy);
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      font-family: "Manrope", Inter, "Segoe UI", Arial, sans-serif;
       line-height: 1.6;
     }
 
@@ -76,14 +79,14 @@
       transform: rotate(45deg);
       border-radius: 9px;
       flex: 0 0 auto;
-      font-family: Georgia, serif;
-      font-size: 19px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
     }
     .brand-mark span { transform: rotate(-45deg); }
     .brand-name {
-      font-family: Georgia, "Times New Roman", serif;
-      letter-spacing: 2px;
-      font-size: 17px;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      letter-spacing: 2.5px;
+      font-size: 20px;
       font-weight: 700;
     }
     .brand-sub { color: var(--gold); font-size: 9px; letter-spacing: 3px; margin-top: -3px; }
@@ -112,17 +115,18 @@
     .hero::before {
       content: "";
       position: absolute;
-      width: 390px;
-      height: 390px;
+      width: 410px;
+      height: 410px;
       right: 7%;
       top: 50%;
       transform: translateY(-50%);
-      border: 1px solid rgba(216,181,107,.13);
+      border: 1px solid rgba(231,195,119,.22);
       border-radius: 50%;
       box-shadow:
-        0 0 0 28px rgba(216,181,107,.025),
-        0 0 0 58px rgba(216,181,107,.018),
-        inset 0 0 70px rgba(216,181,107,.045);
+        0 0 0 30px rgba(216,181,107,.045),
+        0 0 0 62px rgba(216,181,107,.03),
+        0 0 55px rgba(216,181,107,.08),
+        inset 0 0 85px rgba(216,181,107,.075);
       z-index: -1;
     }
 
@@ -131,13 +135,13 @@
       position: absolute;
       right: 13%;
       top: 8%;
-      font: 350px/1 Georgia, serif;
-      color: rgba(216,181,107,.055);
+      font: 350px/1 "Cormorant Garamond", Georgia, serif;
+      color: rgba(216,181,107,.075);
       pointer-events: none;
       z-index: -1;
     }
 
-    .hero-content { max-width: 700px; position: relative; z-index: 1; }
+    .hero-content { max-width: 760px; position: relative; z-index: 1; }
     .eyebrow, .section-kicker {
       color: var(--gold);
       letter-spacing: 4px;
@@ -146,12 +150,21 @@
     }
 
     h1 {
-      font: clamp(42px, 7vw, 76px)/1.04 Georgia, "Times New Roman", serif;
-      letter-spacing: 1px;
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7.3vw, 82px);
+      font-weight: 600;
+      line-height: .98;
+      letter-spacing: .2px;
       margin: 20px 0;
+      text-wrap: balance;
     }
-    h1 em { color: var(--gold-light); font-style: normal; }
-    .hero p { color: var(--muted); max-width: 540px; font-size: 16px; }
+    h1 em {
+      color: var(--gold-light);
+      font-style: italic;
+      font-weight: 500;
+      text-shadow: 0 0 28px rgba(243,223,170,.12);
+    }
+    .hero p { color: var(--muted); max-width: 540px; font-size: 15px; }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .btn {
@@ -179,7 +192,7 @@
     .section { max-width: var(--content); margin: auto; padding: 68px 22px; }
     .section-head { margin-bottom: 27px; }
     .section-kicker { font-size: 10px; letter-spacing: 3px; }
-    h2 { font: 34px/1.2 Georgia, serif; margin: 8px 0; }
+    h2 { font: 600 36px/1.2 "Cormorant Garamond", Georgia, serif; margin: 8px 0; }
     .section-intro { color: var(--muted); margin: 0; max-width: 600px; font-size: 14px; }
 
     .feature {
@@ -203,7 +216,7 @@
       padding: 25px;
       background: radial-gradient(circle, rgba(216,181,107,.1), transparent 65%), #0c1426;
     }
-    .feature-symbol { font: 82px Georgia, serif; color: var(--gold); line-height: 1; }
+    .feature-symbol { font: 82px "Cormorant Garamond", Georgia, serif; color: var(--gold); line-height: 1; }
     .feature-panel small { color: var(--muted); letter-spacing: 3px; font-size: 9px; }
     .feature-copy p { color: var(--muted); font-size: 14px; }
 
@@ -228,9 +241,9 @@
         linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.82));
     }
     .replay-preview-copy { max-width: 650px; }
-    .replay-preview-copy h3 { margin: 0 0 9px; font: 25px Georgia, serif; }
+    .replay-preview-copy h3 { margin: 0 0 9px; font: 600 28px "Cormorant Garamond", Georgia, serif; }
     .replay-preview-copy p { color: var(--muted); margin: 0; font-size: 14px; }
-    .replay-preview-mark { color: rgba(216,181,107,.8); font: 65px Georgia, serif; flex: 0 0 auto; }
+    .replay-preview-mark { color: rgba(216,181,107,.8); font: 65px "Cormorant Garamond", Georgia, serif; flex: 0 0 auto; }
 
     .update-preview {
       display: grid;
@@ -242,7 +255,7 @@
       border-radius: 8px;
       background: linear-gradient(135deg, rgba(24,37,62,.76), rgba(12,19,35,.82));
     }
-    .update-preview h3 { margin: 0 0 7px; font: 23px Georgia, serif; color: var(--gold-light); }
+    .update-preview h3 { margin: 0 0 7px; font: 600 27px "Cormorant Garamond", Georgia, serif; color: var(--gold-light); }
     .update-preview p { margin: 0; color: var(--muted); font-size: 14px; }
 
     footer {
@@ -270,23 +283,25 @@
         scrollbar-width: thin;
       }
       nav a { font-size: 11px; padding: 3px 2px; }
-      .hero { min-height: 510px; padding: 75px 18px 65px; }
-      .hero::before { width: 260px; height: 260px; right: -16%; top: 54%; }
+      .hero { min-height: 570px; padding: 75px 18px 65px; }
+      .hero::before { width: 280px; height: 280px; right: -16%; top: 54%; }
       .hero::after { right: -5%; top: 23%; font-size: 260px; }
+      h1 { font-size: clamp(45px, 11vw, 64px); line-height: 1.02; }
       .hero p { font-size: 14px; }
       .section { padding: 52px 18px; }
       .feature-inner { grid-template-columns: 1fr; gap: 25px; }
       .replay-preview { align-items: flex-start; flex-direction: column; padding: 24px; gap: 15px; }
       .replay-preview-mark { display: none; }
       .update-preview { grid-template-columns: 1fr; padding: 24px; }
-      h2 { font-size: 30px; }
+      h2 { font-size: 32px; }
     }
 
     @media (max-width: 380px) {
-      .brand-name { font-size: 15px; }
+      .brand-name { font-size: 17px; }
       .brand-sub { font-size: 8px; letter-spacing: 2px; }
       nav a { font-size: 10px; }
       .hero-actions .btn { width: 100%; }
+      h1 { font-size: 43px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -320,7 +335,7 @@
     <section class="hero" id="home">
       <div class="hero-content">
         <div class="eyebrow">A fan space dedicated to JKT48</div>
-        <h1>Where Every Stage<br>Becomes <em>a Story.</em></h1>
+        <h1>Every Idol Has a <em>Story.</em><br>Every Stage Has<br><em>a Memory.</em></h1>
         <p>Selamat datang di LUNARETH JKT48 — ruang informasi untuk mengikuti pertunjukan, mengenal para member, melihat jadwal, dan menemukan kabar terbaru JKT48.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="update.html">JELAJAHI UPDATE</a>
