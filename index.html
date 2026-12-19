@@ -513,12 +513,14 @@
 
         slider.innerHTML = `
           <div class="youtube-slide active">
-            <a href="${video.url}" target="_blank" rel="noopener noreferrer">
-              <img class="youtube-thumbnail"
-                   src="${video.thumbnail}"
-                   alt="${video.title}"
-                   loading="lazy">
-            </a>
+            <iframe
+  class="youtube-thumbnail"
+  src="https://www.youtube.com/embed/${video.video_id}"
+  title="${video.title}"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen>
+</iframe>
             <h3 class="youtube-title">${video.title}</h3>
           </div>
 
