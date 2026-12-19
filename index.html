@@ -441,7 +441,12 @@ const showDate = document.getElementById("replay-show-date").value;
 
   const { error } = await supabaseClient
     .from("replay_videos")
-    .insert([{ title, drive_url: driveUrl }]);
+    .insert([{
+  title,
+  drive_url: driveUrl,
+  category,
+  show_date: showDate
+}]);
 
   if (error) {
     message("upload-message", "Gagal: " + error.message);
