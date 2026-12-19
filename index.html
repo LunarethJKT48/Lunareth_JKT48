@@ -576,62 +576,77 @@
       if (!videos.length) {
         slider.innerHTML = '<p class="youtube-loading">Belum ada video terbaru.</p>';
         return;
-      }
 
-      let currentIndex = 0;
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
 
-      function renderSlider() {
-        const video = videos[currentIndex];
+async function loadYoutubeVideos() {
+  const slider = document.getElementById("youtube-slider");
 
-        slider.innerHTML = `
-          <div class="youtube-slide active">
-            <a href="${video.url}" target="_blank" rel="noopener noreferrer">
-              <img class="youtube-thumbnail"
-                   src="${video.thumbnail}"
-                   alt="${video.title}"
-                   loading="lazy">
-            </a>
-            <h3 class="youtube-title">${video.title}</h3>
-          </div>
+  try {
+    const response = await fetch("./data/videos.json");
 
-          <div class="youtube-controls">
-            <button id="youtube-prev" ${currentIndex === 0 ? "disabled" : ""}>
-              ← Sebelumnya
-            </button>
-            <span class="youtube-counter">
-              ${currentIndex + 1} / ${videos.length}
-            </span>
-            <button id="youtube-next" ${currentIndex === videos.length - 1 ? "disabled" : ""}>
-              Berikutnya →
-            </button>
-          </div>
-        `;
-
-        document.getElementById("youtube-prev").addEventListener("click", () => {
-          if (currentIndex > 0) {
-            currentIndex--;
-            renderSlider();
-          }
-        });
-
-        document.getElementById("youtube-next").addEventListener("click", () => {
-          if (currentIndex < videos.length - 1) {
-            currentIndex++;
-            renderSlider();
-          }
-        });
-      }
-
-      renderSlider();
-
-    } catch (error) {
-      slider.innerHTML = '<p class="youtube-loading">Video belum dapat dimuat. Silakan coba lagi nanti.</p>';
-      console.error("LUNARETH YouTube:", error);
+    if (!response.ok) {
+      throw new Error("Gagal mengambil data video: " + response.status);
     }
-  }
 
-  loadYoutubeVideos();
+    const data = await response.json();
+    const videos = data.items || [];
+
+    if (!videos.length) {
+      slider.innerHTML = '<p class="youtube-loading">Belum ada video terbaru.</p>';
+      return;
+    }
+
+    let currentIndex = 0;
+
+    function renderSlider() {
+      const video = videos[currentIndex];
+
+      slider.innerHTML = `
+        <div class="youtube-slide active">
+          <a href="${video.url}" target="_blank" rel="noopener noreferrer">
+            <img class="youtube-thumbnail"
+                 src="${video.thumbnail}"
+                 alt="${video.title}"
+                 loading="lazy">
+          </a>
+          <h3 class="youtube-title">${video.title}</h3>
+        </div>
+
+        <div class="youtube-controls">
+          <button id="youtube-prev" ${currentIndex === 0 ? "disabled" : ""}>← Sebelumnya</button>
+          <span class="youtube-counter">${currentIndex + 1} / ${videos.length}</span>
+          <button id="youtube-next" ${currentIndex === videos.length - 1 ? "disabled" : ""}>Berikutnya →</button>
+        </div>
+      `;
+
+      document.getElementById("youtube-prev").onclick = () => {
+        if (currentIndex > 0) {
+          currentIndex--;
+          renderSlider();
+        }
+      };
+
+      document.getElementById("youtube-next").onclick = () => {
+        if (currentIndex < videos.length - 1) {
+          currentIndex++;
+          renderSlider();
+        }
+      };
+    }
+
+    renderSlider();
+
+  } catch (error) {
+    slider.innerHTML = '<p class="youtube-loading">Video gagal dimuat. Silakan coba lagi nanti.</p>';
+    console.error("LUNARETH YouTube:", error);
+  }
+}
+
+loadYoutubeVideos();
 </script>
+
 
 </body>
 </html>
