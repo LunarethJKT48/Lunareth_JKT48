@@ -245,45 +245,26 @@
 </footer>
 
 <script>
-  // Data berikut masih merupakan profil uji; tambahkan member lain setelah datanya siap.
-  const members = [
-    {
-      name: "Catherina Vallencia",
-      nickname: "",
-      generation: "Generasi 12",
-      team: "Passion",
-      photo: "https://cdn.imagetourls.com/uploads/tyImg/fQO1kUW5.jpg"
-    },
-    {
-      name: "Adeline Wijaya",
-      nickname: "Delynn",
-      generation: "Generasi 12",
-      team: "Dream",
-      photo: "https://cdn.imagetourls.com/uploads/tyImg/boyIjWN2.jpg"
-    },
-    {
-      name: "Nur Intan",
-      nickname: "Intan",
-      generation: "Generasi 13",
-      team: "Trainee",
-      photo: "https://cdn.imagetourls.com/uploads/tyImg/GS13RA7j.jpg"
-    }
-  ];
-
+  let members = [];
   let selectedTeam = "all";
   const memberList = document.getElementById("member-list");
   const searchInput = document.getElementById("search");
 
   function renderMembers() {
     const keyword = searchInput.value.trim().toLowerCase();
+
     const filtered = members.filter(member => {
-      const teamMatch = selectedTeam === "all" || member.team === selectedTeam;
-      const nameMatch = member.name.toLowerCase().includes(keyword) ||
-        member.nickname.toLowerCase().includes(keyword);
+      const team = (member.team || "").trim();
+      const teamMatch = selectedTeam === "all" || team.toLowerCase() === selectedTeam.toLowerCase();
+      const name = (member.name || "").toLowerCase();
+      const nickname = (member.nickname || "").toLowerCase();
+      const nicknames = Array.isArray(member.nicknames) ? member.nicknames.join(" ").toLowerCase() : "";
+      const nameMatch = name.includes(keyword) || nickname.includes(keyword) || nicknames.includes(keyword);
       return teamMatch && nameMatch;
     });
 
     memberList.innerHTML = "";
+
     if (filtered.length === 0) {
       memberList.innerHTML = '<div class="empty">Member tidak ditemukan.</div>';
       return;
@@ -296,7 +277,7 @@
       if (member.photo) {
         const img = document.createElement("img");
         img.src = member.photo;
-        img.alt = "Foto " + member.name;
+        img.alt = "Foto " + (member.name || "member JKT48");
         img.loading = "lazy";
         img.onerror = function() {
           this.remove();
@@ -308,7 +289,7 @@
       info.className = "member-info";
 
       const name = document.createElement("h3");
-      name.textContent = member.name;
+      name.textContent = member.name || "Nama belum tersedia";
       info.appendChild(name);
 
       if (member.nickname) {
@@ -320,19 +301,58 @@
 
       const meta = document.createElement("div");
       meta.className = "member-meta";
+      let hasMeta = false;
 
-      const generation = document.createElement("span");
-      generation.textContent = member.generation;
+      if (member.generation) {
+        const generation = document.createElement("span");
+        generation.textContent = member.generation;
+        meta.appendChild(generation);
+        hasMeta = true;
+      }
 
-      const team = document.createElement("span");
-      team.className = "team";
-      team.textContent = member.team === "Trainee" ? "Trainee" : "Team " + member.team;
+      if (member.team) {
+        const team = document.createElement("span");
+        team.className = "team";
+        team.textContent = member.team.toLowerCase() === "trainee" ? "Trainee" : "Team " + member.team;
+        meta.appendChild(team);
+        hasMeta = true;
+      }
 
-      meta.append(generation, team);
-      info.appendChild(meta);
+      if (hasMeta) info.appendChild(meta);
       card.appendChild(info);
       memberList.appendChild(card);
     });
+  }
+
+  async function loadMembers() {
+    memberList.innerHTML = '<div class="empty">Memuat data member...</div>';
+
+    try {
+      const response = await fetch("data/members.json", { cache: "no-store" });
+
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+
+      const data = await response.json();
+
+      if (!data || !Array.isArray(data.items)) {
+        throw new Error("Format data member tidak sesuai.");
+      }
+
+      members = data.items.filter(member =>
+        member && member.is_graduate !== true && member.name
+      );
+
+      renderMembers();
+
+      if (data.updated_at) {
+        console.info("Data member diperbarui:", data.updated_at);
+      }
+    } catch (error) {
+      console.error("Gagal memuat data member:", error);
+      memberList.innerHTML = '<div class="empty">Data member belum dapat dimuat. Coba muat ulang halaman beberapa saat lagi.</div>';
+    }
   }
 
   document.querySelectorAll(".filters button").forEach(button => {
@@ -346,7 +366,7 @@
 
   searchInput.addEventListener("input", renderMembers);
   document.getElementById("year").textContent = new Date().getFullYear();
-  renderMembers();
+  loadMembers();
 </script>
 </body>
 </html>
