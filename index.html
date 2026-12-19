@@ -559,8 +559,9 @@
   }
 
   loadYoutubeVideos();
-</script>
 
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
 
   async function loadYoutubeVideos() {
     const slider = document.getElementById("youtube-slider");
@@ -630,7 +631,7 @@
   }
 
   loadYoutubeVideos();
+</script>
 
-  </script>
 </body>
 </html>
