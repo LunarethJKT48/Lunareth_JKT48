@@ -315,7 +315,9 @@
       if (member.team) {
         const team = document.createElement("span");
         team.className = "team";
-        team.textContent = member.team.toLowerCase() === "trainee" ? "Trainee" : "Team " + member.team;
+        team.textContent = member.team.toLowerCase() === "trainee"
+  ? "Trainee"
+  : member.team;
         meta.appendChild(team);
         hasMeta = true;
       }
