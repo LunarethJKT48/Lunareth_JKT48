@@ -342,55 +342,113 @@
   }
 
   
+
 async function loadVideos() {
   videoList.replaceChildren();
 
   const { data, error } = await supabaseClient
     .from("replay_videos")
     .select("*")
-    .order("created_at", { ascending: false });
+    .order("show_date", { ascending: false });
 
   if (error) {
     videoList.textContent = "Gagal memuat video: " + error.message;
     return;
   }
 
-  if (!data || data.length === 0) {
-    videoList.textContent = "Belum ada Replay Show.";
+  const categoryValue =
+    document.getElementById("filter-category").value;
+  const monthValue =
+    document.getElementById("filter-month").value;
+
+  const filteredVideos = (data || []).filter(item => {
+    const categoryMatch =
+      categoryValue === "all" ||
+      item.category === categoryValue;
+
+    const monthMatch =
+      monthValue === "all" ||
+      (item.show_date &&
+       item.show_date.substring(5, 7) === monthValue);
+
+    return categoryMatch && monthMatch;
+  });
+
+  if (filteredVideos.length === 0) {
+    videoList.textContent = "Belum ada Replay Show untuk filter ini.";
     return;
   }
 
-  data.forEach(item => {
+  filteredVideos.forEach(item => {
     const card = document.createElement("article");
-card.className = "card";
-card.style.marginBottom = "20px";
+    card.className = "card";
+    card.style.marginBottom = "20px";
 
-const title = document.createElement("h3");
-title.textContent = item.title;
-card.append(title);
-const youtubeMatch = item.drive_url.match(
-  /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
-);
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    card.append(title);
 
-if (youtubeMatch) {
-  const frame = document.createElement("iframe");
-  frame.src = "https://www.youtube.com/embed/" +
-    youtubeMatch[1] + "?rel=0&playsinline=1&fs=1";
-  frame.width = "100%";
-  frame.height = "300";
-  frame.setAttribute("allowfullscreen", "");
-  frame.setAttribute(
-    "allow",
-    "autoplay; encrypted-media; picture-in-picture; fullscreen"
-  );
-  frame.style.border = "0";
-  card.append(frame);
-} else {
-  const notice = document.createElement("p");
-  notice.textContent = "Link YouTube tidak valid.";
-  card.append(notice);
-}
+    const category = document.createElement("p");
+    category.textContent = item.category || "Kategori tidak tersedia";
+    category.style.color = "#d8b56b";
+    card.append(category);
 
+    const date = document.createElement("p");
+    date.textContent = item.show_date
+      ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        })
+      : "Tanggal tidak tersedia";
+    card.append(date);
+
+    const youtubeMatch = (item.drive_url || "").match(
+      /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
+    );
+
+    if (youtubeMatch) {
+      const videoId = youtubeMatch[1];
+
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.style.width = "100%";
+      playButton.style.padding = "0";
+      playButton.style.border = "0";
+      playButton.style.background = "transparent";
+      playButton.style.cursor = "pointer";
+
+      const thumbnail = document.createElement("img");
+      thumbnail.src = "https://img.youtube.com/vi/" +
+        videoId + "/hqdefault.jpg";
+      thumbnail.alt = "Putar " + item.title;
+      thumbnail.style.width = "100%";
+      thumbnail.style.display = "block";
+      thumbnail.style.borderRadius = "6px";
+
+      playButton.append(thumbnail);
+
+      playButton.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+        frame.src = "https://www.youtube.com/embed/" +
+          videoId + "?autoplay=1&rel=0&playsinline=1";
+        frame.width = "100%";
+        frame.height = "300";
+        frame.setAttribute("allowfullscreen", "");
+        frame.setAttribute(
+          "allow",
+          "autoplay; encrypted-media; picture-in-picture; fullscreen"
+        );
+        frame.style.border = "0";
+        playButton.replaceWith(frame);
+      });
+
+      card.append(playButton);
+    } else {
+      const notice = document.createElement("p");
+      notice.textContent = "Link YouTube tidak valid.";
+      card.append(notice);
+    }
 
     if (!adminPanel.hidden) {
       const del = document.createElement("button");
@@ -420,6 +478,7 @@ if (youtubeMatch) {
     videoList.append(card);
   });
 }
+
 
 
   loginForm.addEventListener("submit", async event => {
