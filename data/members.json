@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T12:36:23.429633+00:00",
-  "checked_at": "2026-12-19T12:36:23.429647+00:00",
+  "updated_at": "2026-12-19T12:57:26.842350+00:00",
+  "checked_at": "2026-12-19T12:57:26.842362+00:00",
   "items": [
     {
       "member_id": "1",
@@ -10,7 +10,7 @@
         "Aralie"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/abigail_rachel.jpg",
       "profile_url": "abigail-rachel",
       "is_graduate": false
@@ -23,7 +23,7 @@
         "Delynn"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/adeline_wijaya.jpg",
       "profile_url": "adeline-wijaya",
       "is_graduate": false
@@ -36,7 +36,7 @@
         "Fera"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/afera_thalia.jpg",
       "profile_url": "afera-thalia",
       "is_graduate": false
@@ -49,7 +49,7 @@
         "Christy"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/angelina_christy.jpg",
       "profile_url": "angelina-christy",
       "is_graduate": false
@@ -62,7 +62,7 @@
         "Anindya"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/anindya_ramadhani.jpg",
       "profile_url": "anindya-ramadhani",
       "is_graduate": false
@@ -75,7 +75,7 @@
         "Virgi"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Astrella_Virgiananda.jpg",
       "profile_url": "astrella-virgiananda",
       "is_graduate": false
@@ -88,7 +88,7 @@
         "Lia"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/aurellia.jpg",
       "profile_url": "aurellia",
       "is_graduate": false
@@ -101,7 +101,7 @@
         "Lana"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/aurhel_alana.jpg",
       "profile_url": "aurhel-alana",
       "is_graduate": false
@@ -114,7 +114,7 @@
         "Rilly"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Bong_Aprilli.jpg",
       "profile_url": "bong-aprilli",
       "is_graduate": false
@@ -127,7 +127,7 @@
         "Carissa"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/carissa_dini.jpg",
       "profile_url": "carissa-dini",
       "is_graduate": false
@@ -140,7 +140,7 @@
         "Erine"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/catherina_vallencia.jpg",
       "profile_url": "catherina-vallencia",
       "is_graduate": false
@@ -153,7 +153,7 @@
         "Elin"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/celline_thefani.jpg",
       "profile_url": "celline-thefani",
       "is_graduate": false
@@ -166,7 +166,7 @@
         "Bella"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/christabella_bonita.jpg",
       "profile_url": "christabella-bonita",
       "is_graduate": false
@@ -179,7 +179,7 @@
         "Oniel"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/cornelia_vanisa.jpg",
       "profile_url": "cornelia-vanisa",
       "is_graduate": false
@@ -192,7 +192,7 @@
         "Cynthia"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/cynthia_yaputera.jpg",
       "profile_url": "cynthia-yaputera",
       "is_graduate": false
@@ -205,7 +205,7 @@
         "Danella"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/dena_natalia.jpg",
       "profile_url": "dena-natalia",
       "is_graduate": false
@@ -218,7 +218,7 @@
         "Daisy"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/desy_natalia.jpg",
       "profile_url": "desy-natalia",
       "is_graduate": false
@@ -231,7 +231,7 @@
         "Fahira"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fahira_putri.jpg",
       "profile_url": "fahira-putri",
       "is_graduate": false
@@ -244,7 +244,7 @@
         "Rara"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fatimah_azzahra.jpg",
       "profile_url": "fatimah-azzahra",
       "is_graduate": false
@@ -257,7 +257,7 @@
         "Olla"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/febriola_sinambela.jpg",
       "profile_url": "febriola-sinambela",
       "is_graduate": false
@@ -270,7 +270,7 @@
         "Feni"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/2026/10/fenifitriyantiphoto-1-942dd7.jpg",
       "profile_url": "feni-fitriyanti",
       "is_graduate": false
@@ -283,7 +283,7 @@
         "Fiony"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fiony_alveria.jpg",
       "profile_url": "fiony-alveria",
       "is_graduate": false
@@ -296,7 +296,7 @@
         "Freya"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/freya_jayawardana.jpg",
       "profile_url": "freya-jayawardana",
       "is_graduate": false
@@ -309,7 +309,7 @@
         "Fritzy"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fritzy_rosmerian.jpg",
       "profile_url": "fritzy-rosmerian",
       "is_graduate": false
@@ -322,7 +322,7 @@
         "Ella"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/gabriela_abigail.jpg",
       "profile_url": "gabriela-abigail",
       "is_graduate": false
@@ -335,7 +335,7 @@
         "Gita"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/gita_sekar_andarini.jpg",
       "profile_url": "gita-sekar-andarini",
       "is_graduate": false
@@ -348,7 +348,7 @@
         "Gracie"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/grace_octaviani.jpg",
       "profile_url": "grace-octaviani",
       "is_graduate": false
@@ -361,7 +361,7 @@
         "Greesel"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/greesella_adhalia.jpg",
       "profile_url": "greesella-adhalia",
       "is_graduate": false
@@ -374,7 +374,7 @@
         "Giaa"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Hagia_Sopia.jpg",
       "profile_url": "hagia-sopia",
       "is_graduate": false
@@ -387,7 +387,7 @@
         "Heidi"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/heidi_suyangga.jpg",
       "profile_url": "heidi-suyangga",
       "is_graduate": false
@@ -400,7 +400,7 @@
         "Eli"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/helisma_putri.jpg",
       "profile_url": "helisma-putri",
       "is_graduate": false
@@ -413,7 +413,7 @@
         "Lily"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/hillary_abigail.jpg",
       "profile_url": "hillary-abigail",
       "is_graduate": false
@@ -426,7 +426,7 @@
         "Maira"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Humaira_Ramadhani.jpg",
       "profile_url": "humaira-ramadhani",
       "is_graduate": false
@@ -439,7 +439,7 @@
         "Indah"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/indah_cahya.jpg",
       "profile_url": "indah-cahya",
       "is_graduate": false
@@ -452,7 +452,7 @@
         "Ekin"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Jacqueline_Immanuela.jpg",
       "profile_url": "jacqueline-immanuela",
       "is_graduate": false
@@ -465,7 +465,7 @@
         "Trisha"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/jazzlyn_trisha.jpg",
       "profile_url": "jazzlyn-trisha",
       "is_graduate": false
@@ -478,7 +478,7 @@
         "Jemima"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Jemima_Evodie.jpg",
       "profile_url": "jemima-evodie",
       "is_graduate": false
@@ -491,7 +491,7 @@
         "Jessi"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/jessica_chandra.jpg",
       "profile_url": "jessica-chandra",
       "is_graduate": false
@@ -504,7 +504,7 @@
         "Lyn"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/jesslyn_elly.jpg",
       "profile_url": "jesslyn-elly",
       "is_graduate": false
@@ -517,7 +517,7 @@
         "Kathrina"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/kathrina_irene.jpg",
       "profile_url": "kathrina-irene",
       "is_graduate": false
@@ -530,7 +530,7 @@
         "Lulu"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/lulu_salsabila.jpg",
       "profile_url": "lulu-salsabila",
       "is_graduate": false
@@ -543,7 +543,7 @@
         "Marsha"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/marsha_lenathea.jpg",
       "profile_url": "marsha-lenathea",
       "is_graduate": false
@@ -556,7 +556,7 @@
         "Maxine"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/maxine_faye_lee.jpg",
       "profile_url": "maxine-faye",
       "is_graduate": false
@@ -569,7 +569,7 @@
         "Michie"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/michelle_alexandra.jpg",
       "profile_url": "michelle-alexandra",
       "is_graduate": false
@@ -582,7 +582,7 @@
         "Levi"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/michelle_levia.jpg",
       "profile_url": "michelle-levia",
       "is_graduate": false
@@ -595,7 +595,7 @@
         "Mikaela"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Mikaela_Kusjanto.jpg",
       "profile_url": "mikaela-kusjanto",
       "is_graduate": false
@@ -608,7 +608,7 @@
         "Muthe"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/mutiara_azzahra.jpg",
       "profile_url": "mutiara-azzahra",
       "is_graduate": false
@@ -621,7 +621,7 @@
         "Nayla"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Love",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/nayla_suji.jpg",
       "profile_url": "nayla-suji",
       "is_graduate": false
@@ -634,7 +634,7 @@
         "Nachia"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/nina_tutachia.jpg",
       "profile_url": "nina-tutachia",
       "is_graduate": false
@@ -647,7 +647,7 @@
         "Intan"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Nur_Intan.jpg",
       "profile_url": "nur-intan",
       "is_graduate": false
@@ -660,7 +660,7 @@
         "Oline"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/oline_manuel.jpg",
       "profile_url": "oline-manuel",
       "is_graduate": false
@@ -673,7 +673,7 @@
         "Jazzy"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/putry_jazyta.jpg",
       "profile_url": "putry-jazyta",
       "is_graduate": false
@@ -686,7 +686,7 @@
         "Raisha"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/raisha_syifa.jpg",
       "profile_url": "raisha-syifa",
       "is_graduate": false
@@ -699,7 +699,7 @@
         "Ralyne"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/ralyne_van_irwan.jpg",
       "profile_url": "ralyne-van-irwan",
       "is_graduate": false
@@ -712,7 +712,7 @@
         "Ribka"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/ribka_budiman.jpg",
       "profile_url": "ribka-budiman",
       "is_graduate": false
@@ -725,7 +725,7 @@
         "Nala"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Dream",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/shabilqis_naila.jpg",
       "profile_url": "shabilqis-naila",
       "is_graduate": false
@@ -738,7 +738,7 @@
         "Sona"
       ],
       "generation": "",
-      "team": "",
+      "team": "Trainee",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/sona_kalyana.jpg",
       "profile_url": "sona-kalyana",
       "is_graduate": false
@@ -751,7 +751,7 @@
         "Kimmy"
       ],
       "generation": "",
-      "team": "",
+      "team": "Team Passion",
       "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/victoria_kimberly.jpg",
       "profile_url": "victoria-kimberly",
       "is_graduate": false
