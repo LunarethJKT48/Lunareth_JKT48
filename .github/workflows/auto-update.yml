@@ -4,7 +4,6 @@ name: LUNARETH AUTO UPDATE
 on:
   schedule:
     - cron: "0 */12 * * *"
-
   workflow_dispatch:
 
 permissions:
@@ -24,15 +23,10 @@ jobs:
       - name: Get repository
         uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
       - name: Run auto update script
         env:
-          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          JKT48CONNECT_API_KEY: ${{ secrets.JKT48CONNECT_API_KEY }}
+          YOUTUBE_API_KEY: "${{ secrets.YOUTUBE_API_KEY }}"
+          JKT48CONNECT_API_KEY: "${{ secrets.JKT48CONNECT_API_KEY }}"
         run: python scripts/auto_update.py
 
       - name: Save generated data
