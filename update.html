@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="description" content="Berita dan informasi JKT48 di LUNARETH JKT48, proyek fan independen.">
+  <title>Update JKT48 | LUNARETH</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080d1b;
+      color: #f5f5f5;
+    }
+
+    header {
+      background: #0d1629;
+      border-bottom: 1px solid #b99a52;
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .logo {
+      color: #d8b96b;
+      font-size: 23px;
+      font-weight: bold;
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+
+    nav { display: flex; flex-wrap: wrap; gap: 18px; }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover, nav a.active { color: #d8b96b; }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+    }
+
+    .hero h1 {
+      color: #d8b96b;
+      font-size: 36px;
+      margin: 0 0 12px;
+      letter-spacing: 1px;
+    }
+
+    .hero p { color: #aeb8ca; line-height: 1.6; }
+
+    .content {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .notice {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      padding: 14px 17px;
+      border: 1px solid #46516a;
+      border-radius: 7px;
+      background: #101b30;
+      color: #b9c2d1;
+      font-size: 13px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0 25px;
+    }
+
+    .filters button {
+      padding: 11px 20px;
+      border: 1px solid #b99a52;
+      border-radius: 5px;
+      background: #101b30;
+      color: #eee;
+      cursor: pointer;
+    }
+
+    .filters button.active, .filters button:hover {
+      background: #b99a52;
+      color: #080d1b;
+    }
+
+    #news-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin: 20px 0 35px;
+    }
+
+    .news-card {
+      background: #101b30;
+      border: 1px solid #283650;
+      border-radius: 9px;
+      padding: 19px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .news-card:hover {
+      transform: translateY(-3px);
+      border-color: #b99a52;
+    }
+
+    .news-category {
+      display: inline-block;
+      padding: 5px 10px;
+      border: 1px solid #b99a52;
+      border-radius: 20px;
+      color: #e4c779;
+      font-size: 11px;
+      margin-bottom: 12px;
+    }
+
+    .news-card h2 {
+      color: #f0d58d;
+      font-size: 18px;
+      margin: 0 0 10px;
+      line-height: 1.45;
+    }
+
+    .news-date {
+      color: #8792a6;
+      font-size: 12px;
+      margin: 0 0 12px;
+    }
+
+    .news-summary {
+      color: #b9c2d1;
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .source-link {
+      display: inline-block;
+      margin-top: 14px;
+      color: #e4c779;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .source-link:hover { text-decoration: underline; }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #aeb8ca;
+      padding: 42px 18px;
+      border: 1px dashed #46516a;
+      border-radius: 8px;
+      line-height: 1.7;
+    }
+
+    .update-info {
+      text-align: center;
+      color: #8792a6;
+      font-size: 12px;
+      margin: 25px 0 55px;
+      line-height: 1.7;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #8792a6;
+      border-top: 1px solid #283650;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header { justify-content: center; }
+      nav { justify-content: center; gap: 13px; }
+      .hero { padding-top: 48px; }
+      .hero h1 { font-size: 29px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">LUNARETH</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="replay.html">Replay Show</a>
+    <a href="member.html">Member</a>
+    <a href="jadwal.html">Jadwal</a>
+    <a class="active" href="update.html">Update</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>JKT48 UPDATE</h1>
+  <p>Kumpulan berita, pengumuman, dan informasi terbaru JKT48.</p>
+</section>
+
+<main class="content">
+  <div class="notice">
+    LUNARETH JKT48 adalah proyek fan independen dan bukan situs resmi JKT48.
+    Baca informasi lengkap melalui tautan sumber yang dicantumkan pada setiap update.
+  </div>
+
+  <div class="filters" id="category-filters" aria-label="Filter kategori update"></div>
+
+  <section>
+    <div id="news-list">
+      <div class="empty">Memuat informasi terbaru...</div>
+    </div>
+  </section>
+
+  <div class="update-info">
+    <div id="source-info">Sumber data: menunggu informasi.</div>
+    <div id="status-info"></div>
+    <div id="updated-info"></div>
+  </div>
+</main>
+
+<footer>
+  © 2026 LUNARETH JKT48 — Independent Fan Project
+</footer>
+
+<script>
+  const newsList = document.getElementById("news-list");
+  const categoryFilters = document.getElementById("category-filters");
+  const sourceInfo = document.getElementById("source-info");
+  const statusInfo = document.getElementById("status-info");
+  const updatedInfo = document.getElementById("updated-info");
+
+  let newsItems = [];
+  let selectedCategory = null;
+
+  function safeText(value, fallback = "") {
+    return typeof value === "string" && value.trim() ? value.trim() : fallback;
+  }
+
+  function formatDate(value) {
+    if (!value) return "Tanggal belum tersedia";
+
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return value;
+
+    return new Intl.DateTimeFormat("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(date);
+  }
+
+  function getCategory(item) {
+    return safeText(item.category || item.type, "Update");
+  }
+
+  function createNewsCard(item) {
+    const card = document.createElement("article");
+    card.className = "news-card";
+
+    const category = document.createElement("span");
+    category.className = "news-category";
+    category.textContent = getCategory(item);
+
+    const title = document.createElement("h2");
+    title.textContent = safeText(item.title || item.name, "Informasi JKT48");
+
+    const date = document.createElement("p");
+    date.className = "news-date";
+    date.textContent = formatDate(item.published_at || item.date || item.created_at);
+
+    card.append(category, title, date);
+
+    const summaryText = safeText(item.summary || item.description || item.content);
+    if (summaryText) {
+      const summary = document.createElement("p");
+      summary.className = "news-summary";
+      summary.textContent = summaryText;
+      card.appendChild(summary);
+    }
+
+    const sourceUrl = item.source_url || item.url;
+    if (sourceUrl) {
+      try {
+        const parsedUrl = new URL(sourceUrl);
+        if (parsedUrl.protocol === "https:" || parsedUrl.protocol === "http:") {
+          const link = document.createElement("a");
+          link.className = "source-link";
+          link.href = parsedUrl.href;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Baca sumber informasi ↗";
+          card.appendChild(link);
+        }
+      } catch (error) {
+        // Abaikan tautan sumber yang tidak valid.
+      }
+    }
+
+    return card;
+  }
+
+  function renderFilters() {
+    categoryFilters.innerHTML = "";
+
+    const categories = [...new Set(newsItems.map(getCategory))];
+
+    if (categories.length === 0) return;
+
+    categories.forEach(categoryName => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = categoryName;
+      button.classList.toggle("active", selectedCategory === categoryName);
+
+      button.addEventListener("click", () => {
+        selectedCategory = selectedCategory === categoryName ? null : categoryName;
+        renderFilters();
+        renderNews();
+      });
+
+      categoryFilters.appendChild(button);
+    });
+  }
+
+  function renderNews() {
+    const filtered = selectedCategory
+      ? newsItems.filter(item => getCategory(item) === selectedCategory)
+      : newsItems;
+
+    newsList.innerHTML = "";
+
+    if (filtered.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = newsItems.length === 0
+        ? "Belum ada update tersedia. Silakan cek kembali nanti."
+        : "Belum ada informasi dalam kategori ini.";
+      newsList.appendChild(empty);
+      return;
+    }
+
+    const sorted = [...filtered].sort((a, b) => {
+      const dateA = new Date(a.published_at || a.date || a.created_at || 0);
+      const dateB = new Date(b.published_at || b.date || b.created_at || 0);
+      return dateB - dateA;
+    });
+
+    sorted.forEach(item => newsList.appendChild(createNewsCard(item)));
+  }
+
+  async function loadNews() {
+    try {
+      const response = await fetch("data/news.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("File berita tidak ditemukan");
+
+      const data = await response.json();
+      newsItems = Array.isArray(data.items) ? data.items : [];
+      selectedCategory = null;
+
+      sourceInfo.textContent = "Sumber data: " + safeText(data.source, "Belum dicantumkan");
+      statusInfo.textContent = "Status: " + safeText(data.status, "Belum tersedia");
+      updatedInfo.textContent = data.updated_at
+        ? "Terakhir diperbarui: " + formatDate(data.updated_at)
+        : "Waktu pembaruan belum tersedia.";
+
+      renderFilters();
+      renderNews();
+    } catch (error) {
+      newsItems = [];
+      categoryFilters.innerHTML = "";
+      newsList.innerHTML =
+        '<div class="empty">Data update belum dapat dimuat. Pastikan file <strong>data/news.json</strong> tersedia di repository.</div>';
+      sourceInfo.textContent = "Sumber data: belum dapat dibaca.";
+      statusInfo.textContent = "";
+      updatedInfo.textContent = "";
+    }
+  }
+
+  loadNews();
+</script>
+
+</body>
+</html>
