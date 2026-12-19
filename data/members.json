@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T11:41:12.574475+00:00",
-  "checked_at": "2026-12-19T11:41:12.574490+00:00",
+  "updated_at": "2026-12-19T12:25:57.339487+00:00",
+  "checked_at": "2026-12-19T12:25:57.339503+00:00",
   "items": [
     {
       "member_id": "1",
@@ -757,6 +757,6 @@
       "is_graduate": false
     }
   ],
-  "source": "JKT48Connect API - /api/member",
+  "source": "JKT48Connect API - /api/member + data/member_details.json",
   "status": "Berhasil diperbarui"
 }
