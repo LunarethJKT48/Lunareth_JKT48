@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: "3.12"
 
-            - name: Run auto update script
+      - name: Run auto update script
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           JKT48CONNECT_API_KEY: ${{ secrets.JKT48CONNECT_API_KEY }}
