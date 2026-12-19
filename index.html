@@ -259,6 +259,73 @@
     .update-preview h3 { margin: 0 0 7px; font: 600 27px "Cormorant Garamond", Georgia, serif; color: var(--gold-light); }
     .update-preview p { margin: 0; color: var(--muted); font-size: 14px; }
 
+.youtube-slider {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.youtube-loading {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+.youtube-slide {
+  display: none;
+}
+
+.youtube-slide.active {
+  display: block;
+}
+
+.youtube-thumbnail {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.youtube-title {
+  color: var(--gold-light);
+  font-size: 15px;
+  font-weight: 700;
+  margin: 13px 0;
+}
+
+.youtube-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.youtube-controls button {
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: 9px 17px;
+  border-radius: 3px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.youtube-controls button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.youtube-counter {
+  color: var(--muted);
+  font-size: 12px;
+}
+
     footer {
       border-top: 1px solid var(--line);
       padding: 28px 22px;
