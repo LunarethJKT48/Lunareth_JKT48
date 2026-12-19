@@ -425,7 +425,8 @@ uploadForm.addEventListener("submit", async event => {
 
   const title = document.getElementById("replay-title").value.trim();
   const driveUrl = document.getElementById("replay-drive-link").value.trim();
-
+const category = document.getElementById("replay-category").value;
+const showDate = document.getElementById("replay-show-date").value;
   if (!title || !driveUrl) {
     message("upload-message", "Judul dan link wajib diisi.");
     return;
