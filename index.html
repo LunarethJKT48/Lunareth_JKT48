@@ -560,22 +560,7 @@
 
   loadYoutubeVideos();
 
-<script>
-  document.getElementById("year").textContent = new Date().getFullYear();
 
-  async function loadYoutubeVideos() {
-    const slider = document.getElementById("youtube-slider");
-
-    try {
-      const response = await fetch("data/videos.json");
-      if (!response.ok) throw new Error("Gagal mengambil data video");
-
-      const data = await response.json();
-      const videos = data.items || [];
-
-      if (!videos.length) {
-        slider.innerHTML = '<p class="youtube-loading">Belum ada video terbaru.</p>';
-        return;
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
