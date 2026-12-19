@@ -479,7 +479,8 @@ async function loadVideos() {
   });
 }
 
-
+document.getElementById("filter-category").addEventListener("change", loadVideos);
+document.getElementById("filter-month").addEventListener("change", loadVideos);
 
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
