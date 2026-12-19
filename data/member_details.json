@@ -1,5 +1,238 @@
 {
-  "updated_at": null,
-  "items": {},
-  "note": "Data generasi dan team manual. Gunakan member_id sebagai key."
+  "updated_at": "2026-12-19",
+  "items": {
+    "1": {
+      "generation": "Generasi 12",
+      "team": "Team Passion"
+    },
+    "2": {
+      "generation": "Generasi 12",
+      "team": "Team Dream"
+    },
+    "6": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "22": {
+      "generation": "Generasi 7",
+      "team": "Team Passion"
+    },
+    "26": {
+      "generation": "Generasi 11",
+      "team": "Team Love"
+    },
+    "28": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "31": {
+      "generation": "Generasi 10",
+      "team": "Team Love"
+    },
+    "33": {
+      "generation": "Generasi 12",
+      "team": "Team Love"
+    },
+    "39": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "43": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "44": {
+      "generation": "Generasi 12",
+      "team": "Team Passion"
+    },
+    "46": {
+      "generation": "Generasi 11",
+      "team": "Team Love"
+    },
+    "52": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "59": {
+      "generation": "Generasi 8",
+      "team": "Team Passion"
+    },
+    "60": {
+      "generation": "Generasi 11",
+      "team": "Team Love"
+    },
+    "64": {
+      "generation": "Generasi 11",
+      "team": "Team Passion"
+    },
+    "67": {
+      "generation": "Generasi 11",
+      "team": "Team Passion"
+    },
+    "82": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "85": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "88": {
+      "generation": "Generasi 7",
+      "team": "Team Dream"
+    },
+    "89": {
+      "generation": "Generasi 3",
+      "team": "Team Passion"
+    },
+    "91": {
+      "generation": "Generasi 8",
+      "team": "Team Love"
+    },
+    "94": {
+      "generation": "Generasi 7",
+      "team": "Team Dream"
+    },
+    "96": {
+      "generation": "Generasi 12",
+      "team": "Team Love"
+    },
+    "97": {
+      "generation": "Generasi 10",
+      "team": "Team Dream"
+    },
+    "104": {
+      "generation": "Generasi 6",
+      "team": "Team Dream"
+    },
+    "105": {
+      "generation": "Generasi 11",
+      "team": "Team Love"
+    },
+    "107": {
+      "generation": "Generasi 11",
+      "team": "Team Dream"
+    },
+    "108": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "111": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "112": {
+      "generation": "Generasi 7",
+      "team": "Team Dream"
+    },
+    "114": {
+      "generation": "Generasi 12",
+      "team": "Team Love"
+    },
+    "115": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "116": {
+      "generation": "Generasi 9",
+      "team": "Team Love"
+    },
+    "120": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "121": {
+      "generation": "Generasi 12",
+      "team": "Team Love"
+    },
+    "123": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "127": {
+      "generation": "Generasi 7",
+      "team": "Team Passion"
+    },
+    "131": {
+      "generation": "Generasi 10",
+      "team": "Team Dream"
+    },
+    "143": {
+      "generation": "Generasi 9",
+      "team": "Team Passion"
+    },
+    "148": {
+      "generation": "Generasi 8",
+      "team": "Team Passion"
+    },
+    "152": {
+      "generation": "Generasi 9",
+      "team": "Team Dream"
+    },
+    "155": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "159": {
+      "generation": "Generasi 11",
+      "team": "Team Love"
+    },
+    "161": {
+      "generation": "Generasi 12",
+      "team": "Team Passion"
+    },
+    "162": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "166": {
+      "generation": "Generasi 7",
+      "team": "Team Passion"
+    },
+    "175": {
+      "generation": "Generasi 12",
+      "team": "Team Love"
+    },
+    "178": {
+      "generation": "Generasi 12",
+      "team": "Team Dream"
+    },
+    "182": {
+      "generation": "Generasi 13",
+      "team": "Trainee"
+    },
+    "185": {
+      "generation": "Generasi 12",
+      "team": "Team Dream"
+    },
+    "194": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "195": {
+      "generation": "Generasi 10",
+      "team": "Team Passion"
+    },
+    "196": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "204": {
+      "generation": "Generasi 12",
+      "team": "Team Passion"
+    },
+    "221": {
+      "generation": "Generasi 12",
+      "team": "Team Dream"
+    },
+    "231": {
+      "generation": "Generasi 14",
+      "team": "Trainee"
+    },
+    "244": {
+      "generation": "Generasi 12",
+      "team": "Team Passion"
+    }
+  },
+  "note": "Data manual 58 member aktif. Team mengikuti roster resmi per 19 Desember 2026; generasi mengikuti daftar generasi JKT48. Promosi Generasi 13 ke tim berlaku mulai 1 Januari 2027."
 }
