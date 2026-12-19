@@ -1,29 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="Replay Show JKT48 — arsip pertunjukan di LUNARETH JKT48.">
-  <title>Replay Show | LUNARETH JKT48</title>
-
+  <meta name="description" content="LUNARETH JKT48 — informasi, replay show, profil member, jadwal, dan update terbaru seputar JKT48.">
+  <meta name="keywords" content="LUNARETH JKT48, JKT48, replay show JKT48, member JKT48, jadwal JKT48, update JKT48">
+  <meta property="og:title" content="LUNARETH JKT48 — The Golden Stage">
+  <meta property="og:description" content="Portal informasi JKT48 dengan nuansa premium navy dan gold.">
+  <meta property="og:type" content="website">
+  <title>LUNARETH JKT48 — The Golden Stage</title>
   <style>
     :root {
       --navy: #080d1b;
       --navy-2: #101a30;
+      --panel: rgba(19, 30, 52, .78);
       --gold: #d8b56b;
       --gold-light: #f3dfaa;
       --text: #f5f1e8;
       --muted: #aab3c4;
       --line: rgba(216,181,107,.22);
     }
-
     * { box-sizing: border-box; }
-
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      color: var(--text);
+      margin: 0; color: var(--text);
       background:
         radial-gradient(ellipse at 80% 5%, rgba(167,126,51,.15), transparent 32%),
         radial-gradient(ellipse at 10% 35%, rgba(37,66,111,.2), transparent 36%),
@@ -31,726 +32,196 @@
       font-family: Inter, "Segoe UI", Arial, sans-serif;
       line-height: 1.6;
     }
-
     a { color: inherit; text-decoration: none; }
-
-    .topline {
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-
+    .topline { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(8,13,27,.92);
-      backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,13,27,.88); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
     }
-
     .nav-wrap {
-      max-width: 1120px;
-      margin: auto;
-      padding: 15px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
+      max-width: 1120px; margin: auto; padding: 15px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      display: grid;
-      place-items: center;
-      transform: rotate(45deg);
-      border-radius: 9px;
-      font-family: Georgia, serif;
-      font-size: 19px;
+      width: 38px; height: 38px; border: 1px solid var(--gold);
+      color: var(--gold-light); display: grid; place-items: center;
+      transform: rotate(45deg); border-radius: 9px; flex: 0 0 auto;
+      font-family: Georgia, serif; font-size: 19px;
     }
-
     .brand-mark span { transform: rotate(-45deg); }
-
-    .brand-name {
-      font-family: Georgia, serif;
-      letter-spacing: 2px;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .brand-sub {
-      color: var(--gold);
-      font-size: 9px;
-      letter-spacing: 3px;
-      margin-top: -3px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    nav a {
-      color: #c6ccda;
-      font-size: 13px;
-      transition: color .2s;
-    }
-
-    nav a:hover,
-    nav a:focus { color: var(--gold-light); }
-
+    .brand-name { font-family: Georgia, "Times New Roman", serif; letter-spacing: 2px; font-size: 17px; font-weight: 700; }
+    .brand-sub { color: var(--gold); font-size: 9px; letter-spacing: 3px; margin-top: -3px; }
+    nav { display: flex; align-items: center; gap: 25px; }
+    nav a { color: #c6ccda; font-size: 13px; transition: color .2s; }
+    nav a:hover, nav a:focus { color: var(--gold-light); }
     .hero {
-      text-align: center;
-      padding: 75px 20px 45px;
+      max-width: 1120px; min-height: 570px; margin: auto; padding: 100px 22px 85px;
+      display: flex; align-items: center; position: relative; overflow: hidden;
     }
-
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 11px;
-      text-transform: uppercase;
+    .hero::after {
+      content: "L"; position: absolute; right: 8%; top: 5%;
+      font: 390px/1 Georgia, serif; color: rgba(216,181,107,.045);
+      pointer-events: none;
     }
-
+    .hero-content { max-width: 700px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); letter-spacing: 4px; font-size: 11px; text-transform: uppercase; }
     h1 {
-      color: var(--gold-light);
-      font: clamp(36px, 6vw, 58px)/1.1 Georgia, serif;
-      margin: 18px 0;
+      font: clamp(42px, 7vw, 76px)/1.04 Georgia, "Times New Roman", serif;
+      letter-spacing: 1px; margin: 20px 0;
     }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 580px;
-      margin: auto;
-      font-size: 14px;
-    }
-
-    main {
-      max-width: 1120px;
-      margin: auto;
-      padding: 15px 22px 70px;
-    }
-
-    .panel {
-      padding: 25px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.85));
-      border-radius: 7px;
-      margin-bottom: 25px;
-    }
-
-    .panel h2 {
-      color: var(--gold-light);
-      font: 25px Georgia, serif;
-      margin: 0 0 8px;
-    }
-
-    .panel p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .field {
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      background: var(--navy-2);
-      border: 1px solid #34415a;
-      border-radius: 5px;
-      color: white;
-      font: inherit;
-      outline: none;
-    }
-
-    .field:focus { border-color: var(--gold); }
-
+    h1 em { color: var(--gold-light); font-style: normal; }
+    .hero p { color: var(--muted); max-width: 540px; font-size: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 43px;
-      padding: 0 20px;
-      border-radius: 4px;
-      font-size: 12px;
-      letter-spacing: 1px;
-      font-weight: 700;
-      cursor: pointer;
-      border: 1px solid var(--gold);
-      transition: .2s;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 21px; border-radius: 3px;
+      font-size: 12px; letter-spacing: 1px; font-weight: 700;
+      border: 1px solid var(--gold); transition: .2s;
     }
-
-    .btn-primary {
-      color: #151321;
-      background: linear-gradient(135deg, var(--gold-light), #bd9146);
+    .btn-primary { color: #151321; background: linear-gradient(135deg, var(--gold-light), #bd9146); }
+    .btn-outline { color: var(--gold-light); background: transparent; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .ornament { width: 100px; height: 1px; background: var(--gold); margin: 28px 0 0; opacity: .7; }
+    section { scroll-margin-top: 85px; }
+    .section { max-width: 1120px; margin: auto; padding: 68px 22px; }
+    .section-head { margin-bottom: 27px; }
+    .section-kicker { color: var(--gold); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; }
+    h2 { font: 34px/1.2 Georgia, serif; margin: 8px 0; }
+    .section-intro { color: var(--muted); margin: 0; max-width: 600px; font-size: 14px; }
+    .card {
+      padding: 24px; min-height: 190px; border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.72));
+      border-radius: 7px; position: relative; overflow: hidden;
     }
-
-    .btn-outline {
-      color: var(--gold-light);
-      background: transparent;
+    .card::after { content: ""; position: absolute; width: 90px; height: 90px; border: 1px solid rgba(216,181,107,.12); transform: rotate(45deg); right: -48px; bottom: -48px; }
+    .card h3 { margin: 14px 0 7px; font: 21px Georgia, serif; }
+    .card p { color: var(--muted); font-size: 13px; margin: 0; }
+    .feature { background: rgba(16,26,48,.55); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .feature-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: center; }
+    .feature-panel {
+      min-height: 245px; border: 1px solid var(--line); border-radius: 8px;
+      display: grid; place-items: center; text-align: center; padding: 25px;
+      background: radial-gradient(circle, rgba(216,181,107,.1), transparent 65%), #0c1426;
     }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.08);
+    .feature-symbol { font: 82px Georgia, serif; color: var(--gold); line-height: 1; }
+    .feature-panel small { color: var(--muted); letter-spacing: 3px; font-size: 9px; }
+    .feature-copy p { color: var(--muted); font-size: 14px; }
+    .replay-preview {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 28px; padding: 30px; border: 1px solid var(--line);
+      border-radius: 8px;
+      background: radial-gradient(ellipse at 85% 50%, rgba(216,181,107,.12), transparent 42%),
+                  linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.82));
     }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin: 20px 0;
-    }
-
-    .filters select {
-      flex: 1;
-      min-width: 180px;
-      padding: 12px;
-      color: var(--text);
-      background: var(--navy-2);
-      border: 1px solid var(--line);
-      border-radius: 5px;
-    }
-
-    .filters option {
-      background: var(--navy-2);
-      color: var(--text);
-    }
-
-    #replay-video-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .video-card {
-      padding: 17px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.85));
-      border-radius: 7px;
-      min-width: 0;
-    }
-
-    .video-card h3 {
-      color: var(--gold-light);
-      font: 20px Georgia, serif;
-      margin: 0 0 8px;
-    }
-
-    .video-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 6px 0;
-    }
-
-    .video-category {
-      color: var(--gold) !important;
-    }
-
-    .thumbnail-button {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      margin-top: 14px;
-    }
-
-    .thumbnail-button img {
-      display: block;
-      width: 100%;
-      border-radius: 5px;
-    }
-
-    .video-card iframe {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 5px;
-      margin-top: 14px;
-    }
-
-    .delete-button { margin-top: 13px; }
-
-    .message {
-      color: var(--gold-light);
-      font-size: 13px;
-      min-height: 20px;
-    }
-
-    .empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 35px 15px;
-      border: 1px dashed #46516a;
-      border-radius: 7px;
-      color: var(--muted);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 28px 22px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    footer strong {
-      color: var(--gold-light);
-      letter-spacing: 2px;
-    }
-
+    .replay-preview-copy { max-width: 650px; }
+    .replay-preview-copy h3 { margin: 0 0 9px; font: 25px Georgia, serif; }
+    .replay-preview-copy p { color: var(--muted); margin: 0; font-size: 14px; }
+    .replay-preview-mark { color: rgba(216,181,107,.8); font: 65px Georgia, serif; flex: 0 0 auto; }
+    .notice { color: #d9d1bd; background: rgba(216,181,107,.07); border-left: 2px solid var(--gold); padding: 13px 16px; font-size: 12px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 22px; text-align: center; color: var(--muted); font-size: 11px; }
+    footer strong { color: var(--gold-light); letter-spacing: 2px; }
     @media (max-width: 760px) {
-      .nav-wrap {
-        padding: 13px 16px;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      nav {
-        width: 100%;
-        gap: 0;
-        justify-content: space-between;
-        overflow-x: auto;
-      }
-
-      nav a {
-        white-space: nowrap;
-        font-size: 11px;
-      }
-
-      .hero { padding-top: 55px; }
-      main { padding: 10px 16px 55px; }
-      .panel { padding: 18px; }
+      .nav-wrap { padding: 13px 16px; align-items: flex-start; flex-direction: column; gap: 12px; }
+      nav { width: 100%; gap: 0; justify-content: space-between; overflow-x: auto; padding-bottom: 2px; }
+      nav a { white-space: nowrap; font-size: 11px; }
+      .hero { min-height: 510px; padding-top: 75px; }
+      .hero::after { right: -8%; top: 19%; font-size: 280px; }
+      .hero p { font-size: 14px; }
+      .section { padding: 52px 18px; }
+      .feature-inner { grid-template-columns: 1fr; gap: 25px; }
+      .replay-preview { align-items: flex-start; flex-direction: column; padding: 24px; gap: 15px; }
+      .replay-preview-mark { display: none; }
+      h2 { font-size: 30px; }
     }
   </style>
 </head>
-
 <body>
+  <div class="topline"></div>
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="index.html" aria-label="LUNARETH JKT48 beranda">
+        <div class="brand-mark"><span>L</span></div>
+        <div>
+          <div class="brand-name">LUNARETH</div>
+          <div class="brand-sub">JKT48 • THE GOLDEN STAGE</div>
+        </div>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a href="index.html">Home</a>
+        <a href="replay.html">Replay Show</a>
+        <a href="member.html">Member</a>
+        <a href="jadwal.html">Jadwal</a>
+        <a href="update.html">Update</a>
+      </nav>
+    </div>
+  </header>
 
-<div class="topline"></div>
-
-<header>
-  <div class="nav-wrap">
-    <a class="brand" href="index.html">
-      <div class="brand-mark"><span>L</span></div>
-      <div>
-        <div class="brand-name">LUNARETH</div>
-        <div class="brand-sub">JKT48 • THE GOLDEN STAGE</div>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">A fan space dedicated to JKT48</div>
+        <h1>Where Every Stage<br>Becomes <em>a Story.</em></h1>
+        <p>Selamat datang di LUNARETH JKT48 — ruang informasi untuk mengikuti pertunjukan, mengenal para member, melihat jadwal, dan menemukan kabar terbaru JKT48.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="update.html">JELAJAHI UPDATE</a>
+          <a class="btn btn-outline" href="member.html">KENALI MEMBER</a>
+        </div>
+        <div class="ornament"></div>
       </div>
-    </a>
+    </section>
 
-    <nav aria-label="Navigasi utama">
-      <a href="index.html">Home</a>
-      <a href="replay.html">Replay Show</a>
-      <a href="member.html">Member</a>
-      <a href="jadwal.html">Jadwal</a>
-      <a href="update.html">Update</a>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="eyebrow">Relive the moment</div>
-  <h1>Replay Show</h1>
-  <p>
-    Arsip pertunjukan dan dokumentasi show JKT48.
-    Nikmati kembali momen-momen di atas panggung.
-  </p>
-</section>
-
-<main>
-
-  <section class="panel" id="replay-login">
-    <h2>Admin Login</h2>
-    <p>Masuk untuk mengelola Replay Show.</p>
-
-    <form id="admin-login-form">
-      <input class="field"
-        type="email"
-        id="admin-email"
-        placeholder="Email admin"
-        required>
-
-      <input class="field"
-        type="password"
-        id="admin-password"
-        placeholder="Password"
-        required>
-
-      <button class="btn btn-primary" type="submit">
-        LOGIN ADMIN
-      </button>
-    </form>
-
-    <p class="message" id="login-message"></p>
-  </section>
-
-  <section class="panel" id="replay-admin-panel" hidden>
-    <h2>Tambah Replay Show</h2>
-    <p>Masukkan informasi video YouTube yang ingin ditambahkan.</p>
-
-    <form id="replay-upload-form">
-      <input class="field"
-        type="text"
-        id="replay-title"
-        placeholder="Judul Replay Show"
-        required>
-
-      <input class="field"
-        type="url"
-        id="replay-drive-link"
-        placeholder="Link YouTube"
-        required>
-
-      <select class="field" id="replay-category" required>
-        <option value="">Pilih Kategori</option>
-        <option value="Theater">Theater</option>
-        <option value="Konser">Konser</option>
-        <option value="Special">Special</option>
-      </select>
-
-      <input class="field"
-        type="date"
-        id="replay-show-date"
-        required>
-
-      <button class="btn btn-primary" type="submit">
-        TAMBAHKAN VIDEO
-      </button>
-    </form>
-
-    <p class="message" id="upload-message"></p>
-
-    <button class="btn btn-outline" id="admin-logout" type="button">
-      LOGOUT
-    </button>
-  </section>
-
-  <section class="panel">
-    <h2>Daftar Replay Show</h2>
-    <p>Pilih kategori atau bulan untuk mencari arsip pertunjukan.</p>
-
-    <div class="filters">
-      <select id="filter-category">
-        <option value="all">Semua Kategori</option>
-        <option value="Theater">Theater</option>
-        <option value="Konser">Konser</option>
-        <option value="Special">Special</option>
-      </select>
-
-      <select id="filter-month">
-        <option value="all">Semua Bulan</option>
-        <option value="01">Januari</option>
-        <option value="02">Februari</option>
-        <option value="03">Maret</option>
-        <option value="04">April</option>
-        <option value="05">Mei</option>
-        <option value="06">Juni</option>
-        <option value="07">Juli</option>
-        <option value="08">Agustus</option>
-        <option value="09">September</option>
-        <option value="10">Oktober</option>
-        <option value="11">November</option>
-        <option value="12">Desember</option>
-      </select>
+    <div class="feature">
+      <section class="section feature-inner" id="member">
+        <div class="feature-copy">
+          <div class="section-kicker">Meet the stars</div>
+          <h2>Member JKT48</h2>
+          <p>Kenali para member, perjalanan, dan aktivitas mereka. Temukan profil member melalui halaman khusus LUNARETH JKT48.</p>
+          <a class="btn btn-outline" href="member.html">LIHAT MEMBER</a>
+        </div>
+        <div class="feature-panel"><div><div class="feature-symbol">✧</div><small>PASSION • TALENT • DREAMS</small></div></div>
+      </section>
     </div>
 
-    <div id="replay-video-list">
-      <div class="empty">Memuat daftar video...</div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <strong>LUNARETH JKT48</strong>
-  <div>Fan-made information website. Tidak berafiliasi secara resmi dengan JKT48.</div>
-  <div>© <span id="year">2026</span> LUNARETH. All rights reserved.</div>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const supabaseClient = window.supabase.createClient(
-  "https://bveboshdyicedisdbdob.supabase.co",
-  "sb_publishable_pM4A-xu8iFnT_hOuuSIZsA_6cWP0ukG"
-);
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-(async function () {
-  const loginForm = document.getElementById("admin-login-form");
-  const uploadForm = document.getElementById("replay-upload-form");
-  const loginBox = document.getElementById("replay-login");
-  const adminPanel = document.getElementById("replay-admin-panel");
-  const videoList = document.getElementById("replay-video-list");
-
-  function message(id, text) {
-    document.getElementById(id).textContent = text;
-  }
-
-  function showAdmin(loggedIn) {
-    loginBox.hidden = loggedIn;
-    adminPanel.hidden = !loggedIn;
-  }
-
-  async function loadVideos() {
-    videoList.replaceChildren();
-
-    const loading = document.createElement("div");
-    loading.className = "empty";
-    loading.textContent = "Memuat Replay Show...";
-    videoList.appendChild(loading);
-
-    const { data, error } = await supabaseClient
-      .from("replay_videos")
-      .select("*")
-      .order("show_date", { ascending: false });
-
-    if (error) {
-      videoList.textContent = "Gagal memuat video: " + error.message;
-      return;
-    }
-
-    const categoryValue =
-      document.getElementById("filter-category").value;
-
-    const monthValue =
-      document.getElementById("filter-month").value;
-
-    const filteredVideos = (data || []).filter(item => {
-      const categoryMatch =
-        categoryValue === "all" ||
-        item.category === categoryValue;
-
-      const monthMatch =
-        monthValue === "all" ||
-        (item.show_date &&
-         item.show_date.substring(5, 7) === monthValue);
-
-      return categoryMatch && monthMatch;
-    });
-
-    videoList.replaceChildren();
-
-    if (filteredVideos.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Belum ada Replay Show untuk filter ini.";
-      videoList.appendChild(empty);
-      return;
-    }
-
-    filteredVideos.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "video-card";
-
-      const title = document.createElement("h3");
-      title.textContent = item.title;
-      card.appendChild(title);
-
-      const category = document.createElement("p");
-      category.className = "video-category";
-      category.textContent = item.category || "Kategori tidak tersedia";
-      card.appendChild(category);
-
-      const date = document.createElement("p");
-      date.textContent = item.show_date
-        ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          })
-        : "Tanggal tidak tersedia";
-
-      card.appendChild(date);
-
-      const youtubeMatch = (item.drive_url || "").match(
-        /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
-      );
-
-      if (youtubeMatch) {
-        const videoId = youtubeMatch[1];
-
-        const playButton = document.createElement("button");
-        playButton.type = "button";
-        playButton.className = "thumbnail-button";
-        playButton.setAttribute("aria-label", "Putar " + item.title);
-
-        const thumbnail = document.createElement("img");
-        thumbnail.src =
-          "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
-        thumbnail.alt = "Thumbnail " + item.title;
-        thumbnail.loading = "lazy";
-
-        playButton.appendChild(thumbnail);
-
-        playButton.addEventListener("click", () => {
-          const frame = document.createElement("iframe");
-
-          frame.src =
-            "https://www.youtube.com/embed/" +
-            videoId + "?autoplay=1&rel=0&playsinline=1";
-
-          frame.title = item.title;
-          frame.allowFullscreen = true;
-          frame.setAttribute(
-            "allow",
-            "autoplay; encrypted-media; picture-in-picture; fullscreen"
-          );
-
-          playButton.replaceWith(frame);
-        });
-
-        card.appendChild(playButton);
-      } else {
-        const notice = document.createElement("p");
-        notice.textContent = "Link YouTube tidak valid.";
-        card.appendChild(notice);
-      }
-
-      if (!adminPanel.hidden) {
-        const del = document.createElement("button");
-        del.className = "btn btn-outline delete-button";
-        del.textContent = "HAPUS VIDEO";
-
-        del.addEventListener("click", async () => {
-          if (!confirm("Yakin ingin menghapus video ini?")) return;
-
-          const { error } = await supabaseClient
-            .from("replay_videos")
-            .delete()
-            .eq("id", item.id);
-
-          if (error) {
-            alert("Gagal menghapus: " + error.message);
-          } else {
-            alert("Video berhasil dihapus.");
-            await loadVideos();
-          }
-        });
-
-        card.appendChild(del);
-      }
-
-      videoList.appendChild(card);
-    });
-  }
-
-  document.getElementById("filter-category")
-    .addEventListener("change", loadVideos);
-
-  document.getElementById("filter-month")
-    .addEventListener("change", loadVideos);
-
-  loginForm.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const email = document.getElementById("admin-email").value;
-    const password = document.getElementById("admin-password").value;
-
-    message("login-message", "Sedang login...");
-
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      message("login-message", "Login gagal: " + error.message);
-      return;
-    }
-
-    message("login-message", "Login berhasil.");
-    showAdmin(true);
-    await loadVideos();
-  });
-
-  uploadForm.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    const title =
-      document.getElementById("replay-title").value.trim();
-
-    const driveUrl =
-      document.getElementById("replay-drive-link").value.trim();
-
-    const category =
-      document.getElementById("replay-category").value;
-
-    const showDate =
-      document.getElementById("replay-show-date").value;
-
-    if (!title || !driveUrl || !category || !showDate) {
-      message("upload-message", "Semua kolom wajib diisi.");
-      return;
-    }
-
-    if (!/(youtu\.be\/|youtube\.com\/)/.test(driveUrl)) {
-      message("upload-message", "Masukkan link YouTube yang benar.");
-      return;
-    }
-
-    message("upload-message", "Sedang menyimpan data...");
-
-    const { error } = await supabaseClient
-      .from("replay_videos")
-      .insert([{
-        title,
-        drive_url: driveUrl,
-        category,
-        show_date: showDate
-      }]);
-
-    if (error) {
-      message("upload-message", "Gagal: " + error.message);
-      return;
-    }
-
-    message("upload-message", "Replay Show berhasil ditambahkan!");
-    uploadForm.reset();
-    await loadVideos();
-  });
-
-  document.getElementById("admin-logout")
-    .addEventListener("click", async () => {
-      const { error } = await supabaseClient.auth.signOut();
-
-      if (error) {
-        message("login-message", "Logout gagal: " + error.message);
-        return;
-      }
-
-      showAdmin(false);
-      await loadVideos();
-      message("login-message", "Kamu sudah logout.");
-    });
-
-  const { data: { session } } =
-    await supabaseClient.auth.getSession();
-
-  showAdmin(!!session);
-  await loadVideos();
-
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
-    showAdmin(!!session);
-    loadVideos();
-  });
-})();
-</script>
-
+    <section class="section" id="jadwal">
+      <div class="section-head">
+        <div class="section-kicker">Mark your calendar</div>
+        <h2>Jadwal</h2>
+        <p class="section-intro">Informasi jadwal pertunjukan dan kegiatan JKT48 dapat kamu temukan di halaman Jadwal.</p>
+      </div>
+      <div class="notice">Jadwal dapat berubah. Pastikan untuk memeriksa kanal resmi JKT48 sebelum menghadiri acara.</div>
+      <div style="margin-top:20px;">
+        <a class="btn btn-outline" href="jadwal.html">LIHAT JADWAL</a>
+      </div>
+    </section>
+
+    <section class="section" id="replay">
+      <div class="section-head">
+        <div class="section-kicker">Relive the moment</div>
+        <h2>Replay Show</h2>
+        <p class="section-intro">Kembali menikmati momen pertunjukan dan temukan arsip Replay Show JKT48.</p>
+      </div>
+      <div class="replay-preview">
+        <div class="replay-preview-copy">
+          <h3>Every performance has a story.</h3>
+          <p>Jelajahi koleksi Replay Show berdasarkan kategori dan tanggal. Buka halaman Replay Show untuk melihat video dan menikmati kembali momen panggung favoritmu.</p>
+          <div style="margin-top:22px;">
+            <a class="btn btn-primary" href="replay.html">LIHAT SEMUA REPLAY</a>
+          </div>
+        </div>
+        <div class="replay-preview-mark" aria-hidden="true">✧</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>LUNARETH JKT48</strong>
+    <div>Fan-made information website. Tidak berafiliasi secara resmi dengan JKT48.</div>
+    <div>© <span id="year">2026</span> LUNARETH. All rights reserved.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
