@@ -1,6 +1,762 @@
 {
-  "updated_at": "2026-12-18T15:23:06.009773+00:00",
-  "items": [],
-  "source": "Belum terhubung",
-  "status": "Menunggu sumber resmi"
+  "updated_at": "2026-12-19T11:41:12.574475+00:00",
+  "checked_at": "2026-12-19T11:41:12.574490+00:00",
+  "items": [
+    {
+      "member_id": "1",
+      "name": "Abigail Rachel",
+      "nickname": "Aralie",
+      "nicknames": [
+        "Aralie"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/abigail_rachel.jpg",
+      "profile_url": "abigail-rachel",
+      "is_graduate": false
+    },
+    {
+      "member_id": "2",
+      "name": "Adeline Wijaya",
+      "nickname": "Delynn",
+      "nicknames": [
+        "Delynn"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/adeline_wijaya.jpg",
+      "profile_url": "adeline-wijaya",
+      "is_graduate": false
+    },
+    {
+      "member_id": "6",
+      "name": "Afera Thalia",
+      "nickname": "Fera",
+      "nicknames": [
+        "Fera"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/afera_thalia.jpg",
+      "profile_url": "afera-thalia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "22",
+      "name": "Angelina Christy",
+      "nickname": "Christy",
+      "nicknames": [
+        "Christy"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/angelina_christy.jpg",
+      "profile_url": "angelina-christy",
+      "is_graduate": false
+    },
+    {
+      "member_id": "26",
+      "name": "Anindya Ramadhani",
+      "nickname": "Anindya",
+      "nicknames": [
+        "Anindya"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/anindya_ramadhani.jpg",
+      "profile_url": "anindya-ramadhani",
+      "is_graduate": false
+    },
+    {
+      "member_id": "28",
+      "name": "Astrella Virgiananda",
+      "nickname": "Virgi",
+      "nicknames": [
+        "Virgi"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Astrella_Virgiananda.jpg",
+      "profile_url": "astrella-virgiananda",
+      "is_graduate": false
+    },
+    {
+      "member_id": "31",
+      "name": "Aurellia",
+      "nickname": "Lia",
+      "nicknames": [
+        "Lia"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/aurellia.jpg",
+      "profile_url": "aurellia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "33",
+      "name": "Aurhel Alana",
+      "nickname": "Lana",
+      "nicknames": [
+        "Lana"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/aurhel_alana.jpg",
+      "profile_url": "aurhel-alana",
+      "is_graduate": false
+    },
+    {
+      "member_id": "39",
+      "name": "Bong Aprilli",
+      "nickname": "Rilly",
+      "nicknames": [
+        "Rilly"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Bong_Aprilli.jpg",
+      "profile_url": "bong-aprilli",
+      "is_graduate": false
+    },
+    {
+      "member_id": "43",
+      "name": "Carissa Dini",
+      "nickname": "Carissa",
+      "nicknames": [
+        "Carissa"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/carissa_dini.jpg",
+      "profile_url": "carissa-dini",
+      "is_graduate": false
+    },
+    {
+      "member_id": "44",
+      "name": "Catherina Vallencia",
+      "nickname": "Erine",
+      "nicknames": [
+        "Erine"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/catherina_vallencia.jpg",
+      "profile_url": "catherina-vallencia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "46",
+      "name": "Celline Thefani",
+      "nickname": "Elin",
+      "nicknames": [
+        "Elin"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/celline_thefani.jpg",
+      "profile_url": "celline-thefani",
+      "is_graduate": false
+    },
+    {
+      "member_id": "52",
+      "name": "Christabella Bonita",
+      "nickname": "Bella",
+      "nicknames": [
+        "Bella"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/christabella_bonita.jpg",
+      "profile_url": "christabella-bonita",
+      "is_graduate": false
+    },
+    {
+      "member_id": "59",
+      "name": "Cornelia Vanisa",
+      "nickname": "Oniel",
+      "nicknames": [
+        "Oniel"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/cornelia_vanisa.jpg",
+      "profile_url": "cornelia-vanisa",
+      "is_graduate": false
+    },
+    {
+      "member_id": "60",
+      "name": "Cynthia Yaputera",
+      "nickname": "Cynthia",
+      "nicknames": [
+        "Cynthia"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/cynthia_yaputera.jpg",
+      "profile_url": "cynthia-yaputera",
+      "is_graduate": false
+    },
+    {
+      "member_id": "64",
+      "name": "Dena Natalia",
+      "nickname": "Danella",
+      "nicknames": [
+        "Danella"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/dena_natalia.jpg",
+      "profile_url": "dena-natalia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "67",
+      "name": "Desy Natalia",
+      "nickname": "Daisy",
+      "nicknames": [
+        "Daisy"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/desy_natalia.jpg",
+      "profile_url": "desy-natalia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "82",
+      "name": "Fahira Putri",
+      "nickname": "Fahira",
+      "nicknames": [
+        "Fahira"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fahira_putri.jpg",
+      "profile_url": "fahira-putri",
+      "is_graduate": false
+    },
+    {
+      "member_id": "85",
+      "name": "Fatimah Azzahra",
+      "nickname": "Rara",
+      "nicknames": [
+        "Rara"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fatimah_azzahra.jpg",
+      "profile_url": "fatimah-azzahra",
+      "is_graduate": false
+    },
+    {
+      "member_id": "88",
+      "name": "Febriola Sinambela",
+      "nickname": "Olla",
+      "nicknames": [
+        "Olla"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/febriola_sinambela.jpg",
+      "profile_url": "febriola-sinambela",
+      "is_graduate": false
+    },
+    {
+      "member_id": "89",
+      "name": "Feni Fitriyanti",
+      "nickname": "Feni",
+      "nicknames": [
+        "Feni"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/2026/10/fenifitriyantiphoto-1-942dd7.jpg",
+      "profile_url": "feni-fitriyanti",
+      "is_graduate": false
+    },
+    {
+      "member_id": "91",
+      "name": "Fiony Alveria",
+      "nickname": "Fiony",
+      "nicknames": [
+        "Fiony"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fiony_alveria.jpg",
+      "profile_url": "fiony-alveria",
+      "is_graduate": false
+    },
+    {
+      "member_id": "94",
+      "name": "Freya Jayawardana",
+      "nickname": "Freya",
+      "nicknames": [
+        "Freya"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/freya_jayawardana.jpg",
+      "profile_url": "freya-jayawardana",
+      "is_graduate": false
+    },
+    {
+      "member_id": "96",
+      "name": "Fritzy Rosmerian",
+      "nickname": "Fritzy",
+      "nicknames": [
+        "Fritzy"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/fritzy_rosmerian.jpg",
+      "profile_url": "fritzy-rosmerian",
+      "is_graduate": false
+    },
+    {
+      "member_id": "97",
+      "name": "Gabriela Abigail",
+      "nickname": "Ella",
+      "nicknames": [
+        "Ella"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/gabriela_abigail.jpg",
+      "profile_url": "gabriela-abigail",
+      "is_graduate": false
+    },
+    {
+      "member_id": "104",
+      "name": "Gita Sekar Andarini",
+      "nickname": "Gita",
+      "nicknames": [
+        "Gita"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/gita_sekar_andarini.jpg",
+      "profile_url": "gita-sekar-andarini",
+      "is_graduate": false
+    },
+    {
+      "member_id": "105",
+      "name": "Grace Octaviani",
+      "nickname": "Gracie",
+      "nicknames": [
+        "Gracie"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/grace_octaviani.jpg",
+      "profile_url": "grace-octaviani",
+      "is_graduate": false
+    },
+    {
+      "member_id": "107",
+      "name": "Greesella Adhalia",
+      "nickname": "Greesel",
+      "nicknames": [
+        "Greesel"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/greesella_adhalia.jpg",
+      "profile_url": "greesella-adhalia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "108",
+      "name": "Hagia Sopia",
+      "nickname": "Giaa",
+      "nicknames": [
+        "Giaa"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Hagia_Sopia.jpg",
+      "profile_url": "hagia-sopia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "111",
+      "name": "Heidi Suyangga",
+      "nickname": "Heidi",
+      "nicknames": [
+        "Heidi"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/heidi_suyangga.jpg",
+      "profile_url": "heidi-suyangga",
+      "is_graduate": false
+    },
+    {
+      "member_id": "112",
+      "name": "Helisma Putri",
+      "nickname": "Eli",
+      "nicknames": [
+        "Eli"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/helisma_putri.jpg",
+      "profile_url": "helisma-putri",
+      "is_graduate": false
+    },
+    {
+      "member_id": "114",
+      "name": "Hillary Abigail",
+      "nickname": "Lily",
+      "nicknames": [
+        "Lily"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/hillary_abigail.jpg",
+      "profile_url": "hillary-abigail",
+      "is_graduate": false
+    },
+    {
+      "member_id": "115",
+      "name": "Humaira Ramadhani",
+      "nickname": "Maira",
+      "nicknames": [
+        "Maira"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Humaira_Ramadhani.jpg",
+      "profile_url": "humaira-ramadhani",
+      "is_graduate": false
+    },
+    {
+      "member_id": "116",
+      "name": "Indah Cahya",
+      "nickname": "Indah",
+      "nicknames": [
+        "Indah"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/indah_cahya.jpg",
+      "profile_url": "indah-cahya",
+      "is_graduate": false
+    },
+    {
+      "member_id": "120",
+      "name": "Jacqueline Immanuela",
+      "nickname": "Ekin",
+      "nicknames": [
+        "Ekin"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Jacqueline_Immanuela.jpg",
+      "profile_url": "jacqueline-immanuela",
+      "is_graduate": false
+    },
+    {
+      "member_id": "121",
+      "name": "Jazzlyn Trisha",
+      "nickname": "Trisha",
+      "nicknames": [
+        "Trisha"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/jazzlyn_trisha.jpg",
+      "profile_url": "jazzlyn-trisha",
+      "is_graduate": false
+    },
+    {
+      "member_id": "123",
+      "name": "Jemima Evodie",
+      "nickname": "Jemima",
+      "nicknames": [
+        "Jemima"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Jemima_Evodie.jpg",
+      "profile_url": "jemima-evodie",
+      "is_graduate": false
+    },
+    {
+      "member_id": "127",
+      "name": "Jessica Chandra",
+      "nickname": "Jessi",
+      "nicknames": [
+        "Jessi"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/jessica_chandra.jpg",
+      "profile_url": "jessica-chandra",
+      "is_graduate": false
+    },
+    {
+      "member_id": "131",
+      "name": "Jesslyn Elly",
+      "nickname": "Lyn",
+      "nicknames": [
+        "Lyn"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/jesslyn_elly.jpg",
+      "profile_url": "jesslyn-elly",
+      "is_graduate": false
+    },
+    {
+      "member_id": "143",
+      "name": "Kathrina Irene",
+      "nickname": "Kathrina",
+      "nicknames": [
+        "Kathrina"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/kathrina_irene.jpg",
+      "profile_url": "kathrina-irene",
+      "is_graduate": false
+    },
+    {
+      "member_id": "148",
+      "name": "Lulu Salsabila",
+      "nickname": "Lulu",
+      "nicknames": [
+        "Lulu"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/lulu_salsabila.jpg",
+      "profile_url": "lulu-salsabila",
+      "is_graduate": false
+    },
+    {
+      "member_id": "152",
+      "name": "Marsha Lenathea",
+      "nickname": "Marsha",
+      "nicknames": [
+        "Marsha"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/marsha_lenathea.jpg",
+      "profile_url": "marsha-lenathea",
+      "is_graduate": false
+    },
+    {
+      "member_id": "155",
+      "name": "Maxine Faye",
+      "nickname": "Maxine",
+      "nicknames": [
+        "Maxine"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/maxine_faye_lee.jpg",
+      "profile_url": "maxine-faye",
+      "is_graduate": false
+    },
+    {
+      "member_id": "159",
+      "name": "Michelle Alexandra",
+      "nickname": "Michie",
+      "nicknames": [
+        "Michie"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/michelle_alexandra.jpg",
+      "profile_url": "michelle-alexandra",
+      "is_graduate": false
+    },
+    {
+      "member_id": "161",
+      "name": "Michelle Levia",
+      "nickname": "Levi",
+      "nicknames": [
+        "Levi"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/michelle_levia.jpg",
+      "profile_url": "michelle-levia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "162",
+      "name": "Mikaela Kusjanto",
+      "nickname": "Mikaela",
+      "nicknames": [
+        "Mikaela"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Mikaela_Kusjanto.jpg",
+      "profile_url": "mikaela-kusjanto",
+      "is_graduate": false
+    },
+    {
+      "member_id": "166",
+      "name": "Mutiara Azzahra",
+      "nickname": "Muthe",
+      "nicknames": [
+        "Muthe"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/mutiara_azzahra.jpg",
+      "profile_url": "mutiara-azzahra",
+      "is_graduate": false
+    },
+    {
+      "member_id": "175",
+      "name": "Nayla Suji",
+      "nickname": "Nayla",
+      "nicknames": [
+        "Nayla"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/nayla_suji.jpg",
+      "profile_url": "nayla-suji",
+      "is_graduate": false
+    },
+    {
+      "member_id": "178",
+      "name": "Nina Tutachia",
+      "nickname": "Nachia",
+      "nicknames": [
+        "Nachia"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/nina_tutachia.jpg",
+      "profile_url": "nina-tutachia",
+      "is_graduate": false
+    },
+    {
+      "member_id": "182",
+      "name": "Nur Intan",
+      "nickname": "Intan",
+      "nicknames": [
+        "Intan"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/Nur_Intan.jpg",
+      "profile_url": "nur-intan",
+      "is_graduate": false
+    },
+    {
+      "member_id": "185",
+      "name": "Oline Manuel",
+      "nickname": "Oline",
+      "nicknames": [
+        "Oline"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/oline_manuel.jpg",
+      "profile_url": "oline-manuel",
+      "is_graduate": false
+    },
+    {
+      "member_id": "194",
+      "name": "Putry Jazyta",
+      "nickname": "Jazzy",
+      "nicknames": [
+        "Jazzy"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/putry_jazyta.jpg",
+      "profile_url": "putry-jazyta",
+      "is_graduate": false
+    },
+    {
+      "member_id": "195",
+      "name": "Raisha Syifa",
+      "nickname": "Raisha",
+      "nicknames": [
+        "Raisha"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/raisha_syifa.jpg",
+      "profile_url": "raisha-syifa",
+      "is_graduate": false
+    },
+    {
+      "member_id": "196",
+      "name": "Ralyne Van Irwan",
+      "nickname": "Ralyne",
+      "nicknames": [
+        "Ralyne"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/ralyne_van_irwan.jpg",
+      "profile_url": "ralyne-van-irwan",
+      "is_graduate": false
+    },
+    {
+      "member_id": "204",
+      "name": "Ribka Budiman",
+      "nickname": "Ribka",
+      "nicknames": [
+        "Ribka"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/ribka_budiman.jpg",
+      "profile_url": "ribka-budiman",
+      "is_graduate": false
+    },
+    {
+      "member_id": "221",
+      "name": "Shabilqis Naila",
+      "nickname": "Nala",
+      "nicknames": [
+        "Nala"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/shabilqis_naila.jpg",
+      "profile_url": "shabilqis-naila",
+      "is_graduate": false
+    },
+    {
+      "member_id": "231",
+      "name": "Sona Kalyana",
+      "nickname": "Sona",
+      "nicknames": [
+        "Sona"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/sona_kalyana.jpg",
+      "profile_url": "sona-kalyana",
+      "is_graduate": false
+    },
+    {
+      "member_id": "244",
+      "name": "Victoria Kimberly",
+      "nickname": "Kimmy",
+      "nicknames": [
+        "Kimmy"
+      ],
+      "generation": "",
+      "team": "",
+      "photo": "https://api.jkt48connect.app/media/jkt48/media/jkt48-member/victoria_kimberly.jpg",
+      "profile_url": "victoria-kimberly",
+      "is_graduate": false
+    }
+  ],
+  "source": "JKT48Connect API - /api/member",
+  "status": "Berhasil diperbarui"
 }
