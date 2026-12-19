@@ -1,4 +1,3 @@
-
 import json
 import os
 import urllib.parse
@@ -13,9 +12,11 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 
 YOUTUBE_API_KEY = os.environ.get("YOUTUBE_API_KEY")
+JKT48CONNECT_API_KEY = os.environ.get("JKT48CONNECT_API_KEY")
 
 CHANNEL_ID = "UCaIbbu5Xg3DpHsn_3Zw2m9w"
 API_BASE = "https://www.googleapis.com/youtube/v3"
+JKT48CONNECT_BASE = "https://api.jkt48connect.app"
 
 
 def now():
@@ -82,6 +83,94 @@ def youtube_request(endpoint, params):
 
     with urllib.request.urlopen(request, timeout=25) as response:
         return json.loads(response.read().decode("utf-8"))
+
+
+def jkt48connect_request(endpoint):
+    if not JKT48CONNECT_API_KEY:
+        raise ValueError("GitHub Secret JKT48CONNECT_API_KEY belum tersedia.")
+
+    url = JKT48CONNECT_BASE + endpoint
+
+    request = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "LUNARETH-JKT48/1.0",
+            "X-API-Key": JKT48CONNECT_API_KEY
+        }
+    )
+
+    with urllib.request.urlopen(request, timeout=25) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def update_members():
+    path = DATA_DIR / "members.json"
+
+    try:
+        response_data = jkt48connect_request("/api/member")
+
+        if not isinstance(response_data, list):
+            raise ValueError("Format response member API tidak sesuai.")
+
+        members = []
+
+        for member in response_data:
+            if not isinstance(member, dict):
+                continue
+
+            # Halaman Member LUNARETH menampilkan anggota yang masih aktif.
+            if member.get("is_graduate") is True:
+                continue
+
+            nicknames = member.get("nicknames") or []
+            nickname = nicknames[0] if isinstance(nicknames, list) and nicknames else ""
+
+            members.append({
+                "member_id": str(member.get("jkt48_id", "")),
+                "name": member.get("name", ""),
+                "nickname": nickname,
+                "nicknames": nicknames if isinstance(nicknames, list) else [],
+                "generation": "",
+                "team": "",
+                "photo": member.get("img") or member.get("img_alt") or "",
+                "profile_url": member.get("url", ""),
+                "is_graduate": False
+            })
+
+        if not members:
+            raise ValueError("API tidak mengembalikan anggota aktif. Data lama dipertahankan.")
+
+        data = {
+            "updated_at": now(),
+            "checked_at": now(),
+            "items": members,
+            "source": "JKT48Connect API - /api/member",
+            "status": "Berhasil diperbarui"
+        }
+
+        save_json(path, data)
+        print(f"Berhasil memperbarui {len(members)} data member JKT48.")
+
+    except Exception as error:
+        print(f"Gagal memperbarui member: {type(error).__name__}")
+
+        try:
+            old_data = load_json(path)
+
+            if old_data is None:
+                old_data = {
+                    "updated_at": None,
+                    "items": [],
+                    "source": "JKT48Connect API"
+                }
+
+            old_data["checked_at"] = now()
+            old_data["status"] = "Gagal diperbarui. Data sebelumnya dipertahankan."
+
+            save_json(path, old_data)
+
+        except Exception:
+            print("JSON member lama tidak dapat dibaca. File tidak ditimpa.")
 
 
 def update_videos():
@@ -181,6 +270,7 @@ def update_videos():
 def main():
     prepare_files()
     update_videos()
+    update_members()
 
     print("Proses LUNARETH selesai.")
 
