@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lunarethjkt48.github.io/Lunareth_JKT48/sitemap.xml
