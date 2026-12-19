@@ -499,7 +499,24 @@
       if (!response.ok) throw new Error("Gagal mengambil data video");
 
       const data = await response.json();
-      const videos = data.items || [];
+const videos = data.items || [];
+
+const updatedElement = document.getElementById("youtube-updated");
+
+if (updatedElement && data.checked_at) {
+  const updatedDate = new Date(data.checked_at);
+
+  updatedElement.textContent =
+    "Terakhir diperbarui: " +
+    updatedDate.toLocaleString("id-ID", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: "Asia/Jakarta"
+    }) + " WIB";
+}
 
       if (!videos.length) {
         slider.innerHTML = '<p class="youtube-loading">Belum ada video terbaru.</p>';
