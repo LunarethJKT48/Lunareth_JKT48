@@ -2,7 +2,6 @@ import json
 import os
 import urllib.parse
 import urllib.request
-import urllib.error
 
 from pathlib import Path
 from datetime import datetime, timezone
@@ -70,6 +69,16 @@ def prepare_files():
 
             print(f"Berhasil membuat {filename}")
 
+    # File detail manual tidak dibuat ulang jika sudah ada.
+    details_path = DATA_DIR / "member_details.json"
+    if not details_path.exists():
+        save_json(details_path, {
+            "updated_at": None,
+            "items": {},
+            "note": "Data generasi dan team manual. Gunakan member_id sebagai key."
+        })
+        print("Berhasil membuat member_details.json")
+
 
 def youtube_request(endpoint, params):
     params["key"] = YOUTUBE_API_KEY
@@ -103,6 +112,24 @@ def jkt48connect_request(endpoint):
         return json.loads(response.read().decode("utf-8"))
 
 
+def load_manual_member_details():
+    path = DATA_DIR / "member_details.json"
+
+    if not path.exists():
+        print("member_details.json belum ada; detail manual dikosongkan.")
+        return {}
+
+    data = load_json(path)
+    if data is None:
+        return {}
+
+    items = data.get("items", {})
+    if not isinstance(items, dict):
+        raise ValueError("Format items pada member_details.json harus berupa object.")
+
+    return items
+
+
 def update_members():
     path = DATA_DIR / "members.json"
 
@@ -111,6 +138,20 @@ def update_members():
 
         if not isinstance(response_data, list):
             raise ValueError("Format response member API tidak sesuai.")
+
+        manual_details = load_manual_member_details()
+
+        # Cadangan: pertahankan detail yang sudah ada pada members.json.
+        old_data = load_json(path)
+        old_items = old_data.get("items", []) if isinstance(old_data, dict) else []
+        old_details = {}
+
+        if isinstance(old_items, list):
+            for old_member in old_items:
+                if isinstance(old_member, dict):
+                    old_id = str(old_member.get("member_id", "")).strip()
+                    if old_id:
+                        old_details[old_id] = old_member
 
         members = []
 
@@ -122,16 +163,28 @@ def update_members():
             if member.get("is_graduate") is True:
                 continue
 
+            member_id = str(member.get("jkt48_id", "")).strip()
+            manual = manual_details.get(member_id, {})
+            previous = old_details.get(member_id, {})
+
+            if not isinstance(manual, dict):
+                manual = {}
+
             nicknames = member.get("nicknames") or []
             nickname = nicknames[0] if isinstance(nicknames, list) and nicknames else ""
 
+            # Data manual memiliki prioritas; jika belum diisi, pertahankan
+            # data lama bila tersedia, selain itu biarkan kosong.
+            generation = manual.get("generation") or previous.get("generation") or ""
+            team = manual.get("team") or previous.get("team") or ""
+
             members.append({
-                "member_id": str(member.get("jkt48_id", "")),
+                "member_id": member_id,
                 "name": member.get("name", ""),
                 "nickname": nickname,
                 "nicknames": nicknames if isinstance(nicknames, list) else [],
-                "generation": "",
-                "team": "",
+                "generation": generation,
+                "team": team,
                 "photo": member.get("img") or member.get("img_alt") or "",
                 "profile_url": member.get("url", ""),
                 "is_graduate": False
@@ -144,7 +197,7 @@ def update_members():
             "updated_at": now(),
             "checked_at": now(),
             "items": members,
-            "source": "JKT48Connect API - /api/member",
+            "source": "JKT48Connect API - /api/member + data/member_details.json",
             "status": "Berhasil diperbarui"
         }
 
