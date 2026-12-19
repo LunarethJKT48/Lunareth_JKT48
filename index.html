@@ -91,6 +91,32 @@
     h2 { font: 34px/1.2 Georgia, serif; margin: 8px 0; }
     .section-intro { color: var(--muted); margin: 0; max-width: 600px; font-size: 14px; }
     .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .replay-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.replay-filters select {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--navy-2);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  outline: none;
+}
+
+.replay-filters select:focus {
+  border-color: var(--gold);
+}
+
+.replay-filters option {
+  background: var(--navy-2);
+  color: var(--text);
+}
     .card {
       padding: 24px; min-height: 190px; border: 1px solid var(--line);
       background: linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.72));
