@@ -303,13 +303,42 @@ nav a.active {
       font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header { justify-content: center; }
-      nav { justify-content: center; gap: 13px; }
-      .hero { padding-top: 48px; }
-      .hero h1 { font-size: 34px; }
-      .section-heading { align-items: start; }
-    }
+    
+@media (max-width: 760px) {
+  .nav-wrap {
+    padding: 13px 16px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+    overflow-x: auto;
+    padding: 5px 2px 7px;
+    scrollbar-width: thin;
+  }
+
+  nav a {
+    font-size: 11px;
+    padding: 3px 2px;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .section-heading {
+    align-items: start;
+  }
+}
+
   </style>
 </head>
 <body>
