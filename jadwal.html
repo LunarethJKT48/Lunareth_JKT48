@@ -336,7 +336,14 @@
     filtered.forEach(item => {
       const card = document.createElement("article");
       card.className = "schedule-card";
-
+      if (item.thumbnail) {
+        const thumbnail = document.createElement("img");
+        thumbnail.className = "schedule-thumbnail";
+        thumbnail.src = item.thumbnail;
+        thumbnail.alt = safeText(item.title || item.name, "Poster jadwal JKT48");
+        thumbnail.loading = "lazy";
+        card.appendChild(thumbnail);
+      }
       const category = normalizeType(item.category || item.type);
       const badge = document.createElement("span");
       badge.className = "schedule-type";
