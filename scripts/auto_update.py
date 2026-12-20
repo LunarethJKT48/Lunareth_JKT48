@@ -534,6 +534,87 @@ def update_schedule():
             title = event.get("title", "")
             event_category = str(event.get("category", "")).lower()
 
+
+def update_schedule():
+    path = DATA_DIR / "schedule.json"
+
+    try:
+        response_data = schedule_api_request("/api/next_schedule")
+
+        if not isinstance(response_data, dict):
+            raise ValueError("Format respons jadwal tidak sesuai.")
+
+        theater_data = response_data.get("theater", {})
+        other_data = response_data.get("other_schedule", [])
+
+        if not isinstance(theater_data, dict):
+            raise ValueError("Format data Theater tidak sesuai.")
+
+        if not isinstance(other_data, list):
+            raise ValueError("Format data Event tidak sesuai.")
+
+        jakarta_tz = timezone(timedelta(hours=7))
+        today = datetime.now(jakarta_tz).date()
+
+        schedules = []
+
+        def parse_date(value):
+            if not value:
+                return None
+
+            try:
+                parsed = datetime.fromisoformat(
+                    str(value).replace("Z", "+00:00")
+                )
+
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=jakarta_tz)
+
+                return parsed.astimezone(jakarta_tz)
+
+            except (ValueError, TypeError):
+                return None
+
+        # Theater mendatang.
+        upcoming = theater_data.get("upcoming", [])
+
+        if not isinstance(upcoming, list):
+            raise ValueError("Daftar Theater upcoming tidak sesuai.")
+
+        for show in upcoming:
+            if not isinstance(show, dict):
+                continue
+
+            show_date = parse_date(show.get("date"))
+
+            if not show_date or show_date.date() < today:
+                continue
+
+            start_time = parse_date(show.get("start_date"))
+
+            schedules.append({
+                "category": "theater",
+                "title": show.get("title", ""),
+                "date": show_date.date().isoformat(),
+                "time": start_time.strftime("%H:%M") if start_time else "",
+                "venue": show.get("team", ""),
+                "description": show.get("title", ""),
+                "source_url": ""
+            })
+
+        # Event dan konser mendatang.
+        for event in other_data:
+            if not isinstance(event, dict):
+                continue
+
+            event_date = parse_date(event.get("date"))
+
+            if not event_date or event_date.date() < today:
+                continue
+
+            title = event.get("title", "")
+            event_category = str(event.get("category", "")).lower()
+
             text_value = (str(title) + " " + event_category).lower()
 
             if "konser" in text_value or "concert" in text_value:
@@ -596,6 +677,7 @@ def update_schedule():
 
         except Exception:
             print("JSON jadwal lama tidak dapat dibaca. File tidak ditimpa.")
+
 
 
 
