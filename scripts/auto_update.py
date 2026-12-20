@@ -451,9 +451,177 @@ def update_schedule():
 
         data = {
             "updated_at": now(),
+
+def update_schedule():
+    path = DATA_DIR / "schedule.json"
+
+    try:
+        jakarta_tz = timezone(timedelta(hours=7))
+        today = datetime.now(jakarta_tz).date()
+        schedules = []
+
+        def fetch_all(endpoint, key):
+            results = []
+            page = 1
+            perpage = 100
+
+            while page <= 20:
+                separator = "&" if "?" in endpoint else "?"
+                response = schedule_api_request(
+                    f"{endpoint}{separator}page={page}&perpage={perpage}"
+                )
+
+                if not isinstance(response, dict):
+                    raise ValueError(
+                        f"Format respons {endpoint} tidak sesuai."
+                    )
+
+                items = response.get(key, [])
+
+                if not isinstance(items, list):
+                    raise ValueError(
+                        f"Format daftar {key} tidak sesuai."
+                    )
+
+                results.extend(items)
+
+                total = response.get("total_count")
+
+                if total is None:
+                    if len(items) < perpage:
+                        break
+                elif len(results) >= int(total):
+                    break
+
+                if not items:
+                    break
+
+                page += 1
+
+            return results
+
+        def parse_date(value):
+            if not value:
+                return None
+
+            try:
+                parsed = datetime.fromisoformat(
+                    str(value).replace("Z", "+00:00")
+                )
+
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=jakarta_tz)
+
+                return parsed.astimezone(jakarta_tz)
+
+            except (ValueError, TypeError):
+                return None
+
+        def add_schedule(
+            item, category, date_value,
+            time_value=None, venue="", description=""
+        ):
+            if not isinstance(item, dict):
+                return
+
+            event_date = parse_date(date_value)
+
+            if not event_date or event_date.date() < today:
+                return
+
+            start_time = parse_date(time_value) if time_value else event_date
+
+            title = str(item.get("title") or "").strip()
+
+            if not title:
+                return
+
+            source_url = item.get("url", "")
+
+            if not str(source_url).startswith("http"):
+                source_url = ""
+
+            schedules.append({
+                "category": category,
+                "title": title,
+                "date": event_date.date().isoformat(),
+                "time": start_time.strftime("%H:%M") if start_time else "",
+                "venue": venue,
+                "description": description,
+                "source_url": source_url
+            })
+
+        # Ambil data Theater.
+        theaters = fetch_all("/api/theater", "shows")
+
+        for show in theaters:
+            add_schedule(
+                show,
+                "theater",
+                show.get("date"),
+                show.get("date"),
+                show.get("team", ""),
+                show.get("title", "")
+            )
+
+        # Ambil Event umum.
+        events = fetch_all("/api/event", "events")
+
+        # Ambil Event khusus JKT48.
+        jkt48_events = fetch_all("/api/jkt48event", "events")
+
+        all_events = events + jkt48_events
+
+        for event in all_events:
+            title = event.get("title", "")
+            event_category = str(
+                event.get("category", "")
+            ).lower()
+
+            text_value = (str(title) + " " + event_category).lower()
+
+            if "konser" in text_value or "concert" in text_value:
+                category = "concert"
+            else:
+                category = "event"
+
+            add_schedule(
+                event,
+                category,
+                event.get("date"),
+                event.get("date"),
+                "",
+                event_category
+            )
+
+        # Hilangkan jadwal duplikat.
+        unique = {}
+
+        for item in schedules:
+            key = (
+                item["category"],
+                item["title"],
+                item["date"],
+                item["time"]
+            )
+            unique[key] = item
+
+        schedules = list(unique.values())
+
+        schedules.sort(
+            key=lambda item: (
+                item.get("date") or "",
+                item.get("time") or ""
+            )
+        )
+
+        data = {
+            "updated_at": now(),
             "checked_at": now(),
             "items": schedules,
-            "source": "JKT48Connect API - Next Schedule",
+            "source": (
+                "JKT48Connect API - Theater, Event, JKT48 Event"
+            ),
             "status": "Berhasil diperbarui"
         }
 
@@ -486,7 +654,10 @@ def update_schedule():
             save_json(path, old_data)
 
         except Exception:
-            print("JSON jadwal lama tidak dapat dibaca. File tidak ditimpa.")
+            print(
+                "JSON jadwal lama tidak dapat dibaca. File tidak ditimpa."
+            )
+
 
 
 
