@@ -227,13 +227,26 @@ nav a.active {
       background: #b99a52;
       color: #080d1b;
     }
-
     
 #schedule-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 13px;
   margin: 20px 0 35px;
+}
+
+@media (min-width: 600px) {
+  #schedule-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+}
+
+@media (min-width: 900px) {
+  #schedule-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
 }
 
     .schedule-card {
