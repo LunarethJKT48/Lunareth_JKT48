@@ -551,6 +551,37 @@ nav a.active {
   const sourceInfo = document.getElementById("source-info");
   const updatedInfo = document.getElementById("updated-info");
 
+const photoViewer = document.getElementById("photo-viewer");
+const photoViewerImage = document.getElementById("photo-viewer-image");
+const photoViewerClose = document.getElementById("photo-viewer-close");
+
+function openPhotoViewer(src, alt) {
+  photoViewerImage.src = src;
+  photoViewerImage.alt = alt || "Foto JKT48";
+  photoViewer.classList.add("active");
+  photoViewer.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closePhotoViewer() {
+  photoViewer.classList.remove("active");
+  photoViewer.setAttribute("aria-hidden", "true");
+  photoViewerImage.src = "";
+  document.body.style.overflow = "";
+}
+
+photoViewerClose.addEventListener("click", closePhotoViewer);
+
+photoViewer.addEventListener("click", event => {
+  if (event.target === photoViewer) closePhotoViewer();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && photoViewer.classList.contains("active")) {
+    closePhotoViewer();
+  }
+});
+
   let schedules = [];
   let selectedFilter = "all";
 
