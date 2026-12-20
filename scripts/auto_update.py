@@ -320,19 +320,19 @@ def update_videos():
             print("JSON lama tidak dapat dibaca. File tidak ditimpa.")
 
 
+
 def schedule_api_request(endpoint):
     if not JKT48CONNECT_API_KEY:
-        raise ValueError("API Key belum tersedia.")
+        raise ValueError("GitHub Secret JKT48CONNECT_API_KEY belum tersedia.")
 
-    params = urllib.parse.urlencode({
-        "apikey": JKT48CONNECT_API_KEY
-    })
-
-    url = f"https://v2.jkt48connect.com/api/jkt48/{endpoint}?{params}"
+    url = JKT48CONNECT_BASE + endpoint
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "LUNARETH-JKT48/1.0"}
+        headers={
+            "User-Agent": "LUNARETH-JKT48/1.0",
+            "X-API-Key": JKT48CONNECT_API_KEY
+        }
     )
 
     with urllib.request.urlopen(request, timeout=30) as response:
