@@ -460,14 +460,14 @@ def update_schedule():
 
         print(f"DEBUG Theater: {len(theaters)} data")
 
-        for show in theaters:
+                for show in theaters:
             add_schedule(
                 show,
                 "theater",
                 show.get("date") or show.get("start_date"),
                 show.get("start_date"),
-                show.get("team", ""),
-                show.get("title", "")
+                "JKT48 Theater",
+                "Tim: " + str(show.get("team") or "JKT48")
             )
 
         # Ambil Event umum.
