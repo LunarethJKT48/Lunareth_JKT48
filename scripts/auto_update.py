@@ -436,7 +436,15 @@ def update_schedule():
 
             if not str(source_url).startswith("http"):
                 source_url = ""
+            thumbnail = ""
 
+            if category == "theater":
+                thumbnail = (
+                    item.get("schedule_designs", {})
+                    .get("jkt48connect", {})
+                    .get("portrait", {})
+                    .get("url", "")
+                )
             schedules.append({
                 "category": category,
                 "title": title,
