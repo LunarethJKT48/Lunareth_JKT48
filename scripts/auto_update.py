@@ -452,7 +452,8 @@ def update_schedule():
                 "time": start_time.strftime("%H:%M") if start_time else "",
                 "venue": venue,
                 "description": description,
-                "source_url": source_url
+                                "source_url": source_url,
+                "thumbnail": thumbnail
             })
 
         # Ambil data Theater tanpa parameter pagination.
