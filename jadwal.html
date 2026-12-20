@@ -236,11 +236,18 @@ nav a.active {
     }
 
     .schedule-card {
-      background: #101b30;
-      border: 1px solid #283650;
-      border-radius: 9px;
-      padding: 19px;
-      transition: transform .2s, border-color .2s;
+  position: relative;
+  background: rgba(16, 27, 48, 0.88);
+  border: 1px solid rgba(216, 181, 107, 0.28);
+  border-radius: 18px;
+  padding: 19px;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
     }
     .schedule-thumbnail {
       display: block;
