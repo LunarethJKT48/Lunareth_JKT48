@@ -40,9 +40,26 @@
     body {
   margin: 0;
   font-family: "Manrope", sans-serif;
-  background: #080d1b;
+  background: transparent;
   color: #f5f5f5;
-    }
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      rgba(8, 13, 27, 0.76),
+      rgba(8, 13, 27, 0.84)
+    ),
+    url("jadwal-bg.jpg") center center / cover no-repeat;
+}
 
     
 .topline {
