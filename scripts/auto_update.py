@@ -463,10 +463,10 @@ def update_schedule():
             f"Berhasil memperbarui {len(schedules)} jadwal JKT48."
         )
 
-    except Exception as error:
+        except Exception as error:
         print(
-            f"Gagal memperbarui jadwal: {type(error).__name__}"
-        )
+            f"Gagal memperbarui jadwal: {type(error).__name__}: {error}"
+    )
 
         try:
             old_data = load_json(path)
