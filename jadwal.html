@@ -248,29 +248,28 @@ nav a.active {
     transform 0.35s ease,
     border-color 0.35s ease,
     box-shadow 0.35s ease;
-    }
-    
+    }   
+
 .schedule-thumbnail {
   display: block;
   cursor: zoom-in;
   -webkit-tap-highlight-color: transparent;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  max-height: 245px;
+  width: calc(100% + 38px);
+  aspect-ratio: 9 / 10;
+  max-height: none;
   object-fit: cover;
-  border-radius: 12px;
-  margin: 0 auto 13px;
+  border-radius: 17px 17px 0 0;
+  margin: -19px -19px 16px;
   background: #0d1629;
-  border: 1px solid rgba(216, 181, 107, 0.3);
-  box-shadow:
-    0 8px 20px rgba(0, 0, 0, 0.32),
-    0 0 12px rgba(216, 181, 107, 0.08);
+  border: none;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
   transform: perspective(900px) translateZ(0);
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease,
     filter 0.4s ease;
 }
+
 
 .schedule-card:hover {
   transform: translateY(-5px);
