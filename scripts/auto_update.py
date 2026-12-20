@@ -447,7 +447,7 @@ def update_schedule():
                 "source_url": source_url
             })
 
-             # Ambil data Theater tanpa parameter pagination.
+        # Ambil data Theater tanpa parameter pagination.
         theater_response = schedule_api_request("/api/theater")
 
         if not isinstance(theater_response, dict):
