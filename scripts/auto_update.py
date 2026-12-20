@@ -454,8 +454,7 @@ def update_schedule():
         if not isinstance(theater_response, dict):
             raise ValueError("Format respons Theater tidak sesuai.")
 
-        theaters = theater_response.get("shows", [])
-
+        theaters = theater_response.get("theater", [])
         if not isinstance(theaters, list):
             raise ValueError("Format daftar Theater tidak sesuai.")
 
