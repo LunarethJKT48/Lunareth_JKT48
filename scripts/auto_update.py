@@ -577,6 +577,98 @@ def update_schedule():
 
 
 
+def update_news():
+    path = DATA_DIR / "news.json"
+
+    try:
+        news_items = []
+        page = 1
+        perpage = 30
+
+        while True:
+            response = schedule_api_request(
+                f"/api/news?page={page}&perpage={perpage}"
+            )
+
+            if not isinstance(response, dict):
+                raise ValueError("Format respons News tidak sesuai.")
+
+            batch = response.get("news", [])
+
+            if not isinstance(batch, list):
+                raise ValueError("Format daftar News tidak sesuai.")
+
+            news_items.extend(batch)
+
+            total_count = int(response.get("total_count", 0))
+
+            if not batch or len(news_items) >= total_count:
+                break
+
+            page += 1
+
+        items = []
+
+        for item in news_items:
+            if not isinstance(item, dict):
+                continue
+
+            title = str(item.get("title") or "").strip()
+            if not title:
+                continue
+
+            url = str(item.get("url") or "").strip()
+
+            if not url.startswith("https://"):
+                continue
+
+            items.append({
+                "id": str(item.get("id") or ""),
+                "title": title,
+                "category": str(item.get("category") or "Update"),
+                "date": str(item.get("date") or ""),
+                "url": url
+            })
+
+        data = {
+            "updated_at": now(),
+            "checked_at": now(),
+            "items": items,
+            "source": "JKT48Connect API - News",
+            "status": "Berhasil diperbarui"
+        }
+
+        save_json(path, data)
+
+        print(f"Berhasil memperbarui {len(items)} berita JKT48.")
+
+    except Exception as error:
+        print(
+            f"Gagal memperbarui berita: {type(error).__name__}: {error}"
+        )
+
+        try:
+            old_data = load_json(path)
+
+            if old_data is None:
+                old_data = {
+                    "updated_at": None,
+                    "items": [],
+                    "source": "JKT48Connect API"
+                }
+
+            old_data["checked_at"] = now()
+            old_data["status"] = (
+                "Gagal diperbarui. Data sebelumnya dipertahankan."
+            )
+
+            save_json(path, old_data)
+
+        except Exception:
+            print(
+                "JSON berita lama tidak dapat dibaca. File tidak ditimpa."
+            )
+
 def main():
     prepare_files()
     update_videos()
