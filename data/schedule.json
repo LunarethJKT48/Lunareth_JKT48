@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-20T06:41:52.600874+00:00",
-  "checked_at": "2026-12-20T06:41:52.600887+00:00",
+  "updated_at": "2026-12-20T06:57:33.520966+00:00",
+  "checked_at": "2026-12-20T06:57:33.520980+00:00",
   "items": [
     {
       "category": "theater",
       "title": "KIRA-KIRA GIRLS",
       "date": "2026-12-23",
       "time": "19:00",
-      "venue": "TRAINEE",
-      "description": "KIRA-KIRA GIRLS",
+      "venue": "JKT48 Theater",
+      "description": "Tim: TRAINEE",
       "source_url": ""
     },
     {
@@ -16,8 +16,8 @@
       "title": "KIRA-KIRA GIRLS",
       "date": "2026-12-26",
       "time": "14:00",
-      "venue": "TRAINEE",
-      "description": "KIRA-KIRA GIRLS",
+      "venue": "JKT48 Theater",
+      "description": "Tim: TRAINEE",
       "source_url": ""
     },
     {
@@ -25,8 +25,8 @@
       "title": "Pertaruhan Cinta",
       "date": "2026-12-26",
       "time": "19:00",
-      "venue": "JKT48",
-      "description": "Pertaruhan Cinta",
+      "venue": "JKT48 Theater",
+      "description": "Tim: JKT48",
       "source_url": ""
     },
     {
@@ -34,8 +34,8 @@
       "title": "Pajama Drive",
       "date": "2026-12-27",
       "time": "16:00",
-      "venue": "TRAINEE",
-      "description": "Pajama Drive",
+      "venue": "JKT48 Theater",
+      "description": "Tim: TRAINEE",
       "source_url": ""
     },
     {
@@ -43,8 +43,8 @@
       "title": "Pertaruhan Cinta",
       "date": "2026-12-28",
       "time": "19:00",
-      "venue": "JKT48",
-      "description": "Pertaruhan Cinta",
+      "venue": "JKT48 Theater",
+      "description": "Tim: JKT48",
       "source_url": ""
     }
   ],
