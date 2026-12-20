@@ -656,6 +656,22 @@ document.addEventListener("keydown", event => {
         thumbnail.src = item.thumbnail;
         thumbnail.alt = safeText(item.title || item.name, "Poster jadwal JKT48");
         thumbnail.loading = "lazy";
+        
+thumbnail.tabIndex = 0;
+thumbnail.setAttribute("role", "button");
+thumbnail.setAttribute("aria-label", "Perbesar foto: " + thumbnail.alt);
+
+thumbnail.addEventListener("click", () => {
+  openPhotoViewer(thumbnail.src, thumbnail.alt);
+});
+
+thumbnail.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
+    openPhotoViewer(thumbnail.src, thumbnail.alt);
+  }
+});
+
         card.appendChild(thumbnail);
       }
       const category = normalizeType(item.category || item.type);
