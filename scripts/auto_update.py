@@ -339,6 +339,7 @@ def schedule_api_request(endpoint):
         return json.loads(response.read().decode("utf-8"))
 
 
+
 def update_schedule():
     path = DATA_DIR / "schedule.json"
 
@@ -352,14 +353,32 @@ def update_schedule():
         if not isinstance(events_data, list):
             raise ValueError("Format data Events tidak sesuai.")
 
+        # Tanggal hari ini berdasarkan zona waktu Jakarta.
+        jakarta_now = datetime.now(
+            timezone(timedelta(hours=7))
+        )
+        today = jakarta_now.date()
+
         schedules = []
 
-        # Ambil jadwal Theater yang akan datang.
+        # Jadwal Theater mendatang.
         for show in theater_data:
             if not isinstance(show, dict):
                 continue
 
             if show.get("is_upcoming") is not True:
+                continue
+
+            date_value = str(show.get("date") or "")[:10]
+
+            try:
+                show_date = datetime.strptime(
+                    date_value, "%Y-%m-%d"
+                ).date()
+            except ValueError:
+                continue
+
+            if show_date < today:
                 continue
 
             schedules.append({
@@ -372,17 +391,31 @@ def update_schedule():
                 "source_url": ""
             })
 
-        # Ambil jadwal Event dan Konser.
+        # Jadwal Event dan Konser mendatang.
         for event in events_data:
             if not isinstance(event, dict):
+                continue
+
+            date_value = str(event.get("date") or "")[:10]
+
+            try:
+                event_date = datetime.strptime(
+                    date_value, "%Y-%m-%d"
+                ).date()
+            except ValueError:
+                continue
+
+            if event_date < today:
                 continue
 
             title = event.get("title", "")
             description = event.get("description", "")
 
-            text = (str(title) + " " + str(description)).lower()
+            text_value = (
+                str(title) + " " + str(description)
+            ).lower()
 
-            if "konser" in text or "concert" in text:
+            if "konser" in text_value or "concert" in text_value:
                 category = "concert"
             else:
                 category = "event"
@@ -397,7 +430,7 @@ def update_schedule():
                 "source_url": event.get("url", "")
             })
 
-        # Urutkan berdasarkan tanggal.
+        # Urutkan berdasarkan tanggal dan waktu.
         schedules.sort(
             key=lambda item: (
                 item.get("date") or "",
@@ -443,6 +476,7 @@ def update_schedule():
 
         except Exception:
             print("JSON jadwal lama tidak dapat dibaca. File tidak ditimpa.")
+
 
 def main():
     prepare_files()
