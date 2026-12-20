@@ -448,6 +448,7 @@ def main():
     prepare_files()
     update_videos()
     update_members()
+    update_schedule()
 
     print("Proses LUNARETH selesai.")
 
