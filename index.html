@@ -686,7 +686,96 @@ if (updatedElement && data.checked_at) {
       console.error("LUNARETH YouTube:", error);
     }
   }
+  async function loadOshiHariIni() {
+    const photo = document.getElementById("oshi-photo");
+    const name = document.getElementById("oshi-name");
+    const teamElement = document.getElementById("oshi-team");
 
+    const teams = [
+      { name: "Team Dream", key: "dream" },
+      { name: "Team Love", key: "love" },
+      { name: "Team Passion", key: "passion" },
+      { name: "Team Trainee", key: "trainee" }
+    ];
+
+    try {
+      const response = await fetch("data/members.json");
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data member");
+      }
+
+      const data = await response.json();
+      const members = data.items || [];
+
+      const activeMembers = members.filter(member =>
+        member &&
+        member.is_graduate !== true &&
+        member.name &&
+        member.photo &&
+        member.team
+      );
+
+      if (!activeMembers.length) {
+        throw new Error("Data member aktif tidak tersedia");
+      }
+
+      // Menggunakan tanggal WIB agar rotasi sama untuk pengunjung.
+      const dateParts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Jakarta",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+
+      const dateValue = {};
+      dateParts.forEach(part => {
+        dateValue[part.type] = part.value;
+      });
+
+      const todayNumber = Math.floor(
+        Date.UTC(
+          Number(dateValue.year),
+          Number(dateValue.month) - 1,
+          Number(dateValue.day)
+        ) / 86400000
+      );
+
+      // Satu tim berganti setiap hari.
+      const teamIndex = todayNumber % teams.length;
+      const selectedTeam = teams[teamIndex];
+
+      const teamMembers = activeMembers.filter(member =>
+        String(member.team).toLowerCase().includes(selectedTeam.key)
+      );
+
+      if (!teamMembers.length) {
+        throw new Error("Member untuk tim hari ini tidak tersedia");
+      }
+
+      // Member berganti setiap kali timnya mendapat giliran.
+      const memberIndex =
+        Math.floor(todayNumber / teams.length) % teamMembers.length;
+
+      const selectedMember = teamMembers[memberIndex];
+
+      photo.src = selectedMember.photo;
+      photo.alt = selectedMember.name;
+      name.textContent = selectedMember.name;
+      teamElement.textContent = selectedTeam.name;
+
+      photo.onerror = () => {
+        photo.style.display = "none";
+      };
+
+    } catch (error) {
+      name.textContent = "Oshi hari ini belum tersedia";
+      teamElement.textContent = "";
+      console.error("LUNARETH Oshi:", error);
+    }
+  }
+
+  loadOshiHariIni();
   loadYoutubeVideos();
 </script>
 
