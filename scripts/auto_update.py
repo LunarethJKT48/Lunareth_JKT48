@@ -447,12 +447,18 @@ def update_schedule():
                 "source_url": source_url
             })
 
-                # Ambil data Theater.
-        theaters = fetch_all("/api/theater", "shows")
+                        # Ambil data Theater tanpa parameter pagination.
+        theater_response = schedule_api_request("/api/theater")
+
+        if not isinstance(theater_response, dict):
+            raise ValueError("Format respons Theater tidak sesuai.")
+
+        theaters = theater_response.get("shows", [])
+
+        if not isinstance(theaters, list):
+            raise ValueError("Format daftar Theater tidak sesuai.")
 
         print(f"DEBUG Theater: {len(theaters)} data")
-        if theaters:
-            print(f"DEBUG Theater pertama: {theaters[0]}")
 
         for show in theaters:
             add_schedule(
