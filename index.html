@@ -236,6 +236,84 @@
     }
     .feature-symbol { font: 82px "Cormorant Garamond", Georgia, serif; color: var(--gold); line-height: 1; }
     .feature-panel small { color: var(--muted); letter-spacing: 3px; font-size: 9px; }
+    /* OSHI HARI INI */
+.oshi-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  position: relative;
+}
+
+.oshi-heading {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px rgba(216,181,107,.45);
+}
+
+.oshi-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.oshi-photo {
+  width: 145px;
+  height: 165px;
+  object-fit: cover;
+  object-position: center top;
+  border: 2px solid var(--gold);
+  border-radius: 9px;
+  box-shadow: 0 0 15px rgba(216,181,107,.25);
+  animation: oshiFloat 3s ease-in-out infinite,
+             oshiGlow 2.5s ease-in-out infinite alternate;
+}
+
+.oshi-name {
+  color: #f3dfaa;
+  font: 600 22px "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.oshi-team {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.oshi-slogan {
+  color: #f3dfaa;
+  font: 600 19px "Cormorant Garamond", Georgia, serif;
+  letter-spacing: 3px;
+  text-shadow: 0 0 14px rgba(216,181,107,.4);
+  animation: oshiSloganGlow 3s ease-in-out infinite alternate;
+}
+
+.oshi-slogan span {
+  color: var(--gold);
+}
+
+@keyframes oshiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes oshiGlow {
+  from { box-shadow: 0 0 12px rgba(216,181,107,.2); }
+  to { box-shadow: 0 0 25px rgba(216,181,107,.65); }
+}
+
+@keyframes oshiSloganGlow {
+  from { text-shadow: 0 0 8px rgba(216,181,107,.2); }
+  to { text-shadow: 0 0 18px rgba(216,181,107,.65); }
+}
     .feature-copy p { color: var(--muted); font-size: 14px; }
 
     .notice {
