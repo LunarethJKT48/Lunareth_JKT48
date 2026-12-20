@@ -203,8 +203,8 @@ def update_members():
 
         save_json(path, data)
         print(f"Berhasil memperbarui {len(members)} data member JKT48.")
-
-        except Exception as error:
+        
+    except Exception as error:
         print(f"Gagal memperbarui member: {type(error).__name__}")
     
         try:
