@@ -449,7 +449,8 @@ def update_schedule():
 
         # Ambil data Theater tanpa parameter pagination.
         theater_response = schedule_api_request("/api/theater")
-
+        print(f"DEBUG Theater keys: {list(theater_response.keys())}")
+        print(f"DEBUG Theater response: {json.dumps(theater_response, ensure_ascii=False)[:3000]}")
         if not isinstance(theater_response, dict):
             raise ValueError("Format respons Theater tidak sesuai.")
 
