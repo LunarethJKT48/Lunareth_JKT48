@@ -1,6 +1,344 @@
 {
-  "updated_at": "2026-12-18T15:23:06.005938+00:00",
-  "items": [],
-  "source": "Belum terhubung",
-  "status": "Menunggu sumber resmi"
+  "updated_at": "2026-12-20T07:40:31.656116+00:00",
+  "checked_at": "2026-12-20T07:40:31.656133+00:00",
+  "items": [
+    {
+      "id": "1894",
+      "title": "Pengumuman Merchandise dan Pengambilan Benefit AYO SENYUMLAH | JKT48 15th Anniversary Concert",
+      "category": "Goods",
+      "date": "2026-12-17T21:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-merchandise-dan-pengambilan-benefit-ayo-senyumlah-jkt48-15th-anniversary-concert"
+    },
+    {
+      "id": "1893",
+      "title": "Pengumuman Mengenai Live Streaming AYO SENYUMLAH | JKT48 15th Anniversary Concert",
+      "category": "Event",
+      "date": "2026-12-07T20:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-live-streaming-ayo-senyumlah-jkt48-15th-anniversary-concert"
+    },
+    {
+      "id": "1892",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online bulan Desember dengan Chekicha",
+      "category": "Theater",
+      "date": "2026-12-02T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-bulan-desember-dengan-chekicha"
+    },
+    {
+      "id": "1891",
+      "title": "Pengumuman Mengenai Pre-Order JKT48 Digital Photobook “Smile Carnival ” dengan bonus Video Call with JKT48",
+      "category": "Theater",
+      "date": "2026-12-02T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pre-order-jkt48-digital-photobook-smile-carnival-dengan-bonus-video-call-with-jk"
+    },
+    {
+      "id": "1890",
+      "title": "Pengumuman Mengenai Peraturan AYO SENYUMLAH | JKT48 15th Anniversary Personal Meet and Greet Event",
+      "category": "Event",
+      "date": "2026-11-21T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-peraturan-ayo-senyumlah-jkt48-15th-anniversary-personal-meet-and-greet-event"
+    },
+    {
+      "id": "1888",
+      "title": "Pengumuman Mengenai Gerakan “Tularkan Senyum Bersama JKT48”",
+      "category": "Event",
+      "date": "2026-11-20T19:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-gerakan-tularkan-senyum-bersama-jkt48"
+    },
+    {
+      "id": "1889",
+      "title": "Pengumuman Mengenai JKT48 2nd Generation Special Stage “HOMECOMING: Then, Now, Always.”",
+      "category": "Theater",
+      "date": "2026-11-20T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-2nd-generation-special-stage-homecoming-then-now-always"
+    },
+    {
+      "id": "1887",
+      "title": "Pengumuman Mengenai Audisi JKT48 Generasi Ke-15",
+      "category": "Other",
+      "date": "2026-11-12T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-audisi-jkt48-generasi-ke-15"
+    },
+    {
+      "id": "1886",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online bulan November dengan Chekicha",
+      "category": "Theater",
+      "date": "2026-11-11T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-bulan-november-dengan-chekicha"
+    },
+    {
+      "id": "1884",
+      "title": "Pengumuman Mengenai AYO SENYUMLAH | JKT48 15th Anniversary Concert",
+      "category": "Theater",
+      "date": "2026-11-08T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-ayo-senyumlah-jkt48-15th-anniversary-concert"
+    },
+    {
+      "id": "1885",
+      "title": "Pengumuman Mengenai AYO SENYUMLAH | JKT48 15th Anniversary Personal Meet and Greet Event",
+      "category": "Theater",
+      "date": "2026-11-08T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-ayo-senyumlah-jkt48-15th-anniversary-personal-meet-and-greet-event"
+    },
+    {
+      "id": "1883",
+      "title": "Pengumuman Mengenai Pre-Order JKT48 Digital Photobook “The Smile Collection ” dengan bonus Video Call with JKT48",
+      "category": "Theater",
+      "date": "2026-11-06T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pre-order-jkt48-digital-photobook-the-smile-collection-dengan-bonus-video-call-w"
+    },
+    {
+      "id": "1882",
+      "title": "Pengumuman Mengenai JKT48 Theater Special Charity Show",
+      "category": "Theater",
+      "date": "2026-11-03T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-theater-special-charity-show"
+    },
+    {
+      "id": "1881",
+      "title": "Pengumuman Mengenai JKT48 1st Generation Special Stage “Homecoming: Where It All Began”",
+      "category": "Theater",
+      "date": "2026-10-28T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-1st-generation-special-stage-homecoming-where-it-all-began"
+    },
+    {
+      "id": "1880",
+      "title": "Pengumuman Mengenai Video Call Pengganti Helisma Putri",
+      "category": "Theater",
+      "date": "2026-10-27T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-video-call-pengganti-helisma-putri"
+    },
+    {
+      "id": "1879",
+      "title": "Pengumuman Mengenai JKT48 OFC Event: Sudden Versus #4 - “Mancing Ikuzo!”",
+      "category": "Event",
+      "date": "2026-10-26T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-ofc-event-sudden-versus-4-mancing-ikuzo"
+    },
+    {
+      "id": "1878",
+      "title": "Pengumuman Mengenai Penjualan Tiket 2-Shot JKT48 Mini Tour “Ayo Senyumlah”",
+      "category": "Event",
+      "date": "2026-10-25T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-penjualan-tiket-2-shot-jkt48-mini-tour-ayo-senyumlah"
+    },
+    {
+      "id": "1877",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online bulan Oktober dengan Chekicha",
+      "category": "Birthday",
+      "date": "2026-10-12T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-bulan-oktober-dengan-chekicha"
+    },
+    {
+      "id": "1876",
+      "title": "Pengumuman Mengenai Pre-Order JKT48 Digital Photobook “Smiles Come to You” dengan bonus Video Call with JKT48",
+      "category": "Theater",
+      "date": "2026-10-09T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pre-order-jkt48-digital-photobook-smiles-come-to-you-dengan-bonus-video-call-wit"
+    },
+    {
+      "id": "1874",
+      "title": "Pengumuman Mengenai Donasi JKT48 untuk Korban Bencana di Indonesia",
+      "category": "Theater",
+      "date": "2026-10-06T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-donasi-jkt48-untuk-korban-bencana-di-indonesia"
+    },
+    {
+      "id": "1873",
+      "title": "Pengumuman Mengenai Pertunjukan Teater Pajama Drive 11 Oktober 2026",
+      "category": "Theater",
+      "date": "2026-10-02T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pertunjukan-teater-pajama-drive-11-oktober-2026"
+    },
+    {
+      "id": "1872",
+      "title": "Pengumuman Mengenai Aktivitas Feni Fitriyanti di JKT48",
+      "category": "Other",
+      "date": "2026-09-29T18:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-aktivitas-feni-fitriyanti-di-jkt48"
+    },
+    {
+      "id": "1871",
+      "title": "Pengumuman Mengenai Video Call Pengganti Gabriela Abigail dan Lulu Salsabila",
+      "category": "Theater",
+      "date": "2026-09-23T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-video-call-pengganti-gabriela-abigail-dan-lulu-salsabila"
+    },
+    {
+      "id": "1870",
+      "title": "Pengumuman Mengenai Kategori Tiket Baru JKT48 Theater: FAR dan JKT48 Theater First Experience Campaign",
+      "category": "Theater",
+      "date": "2026-09-20T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-kategori-tiket-baru-jkt48-theater-far-dan-jkt48-theater-first-experience-campaig"
+    },
+    {
+      "id": "1869",
+      "title": "Pengumuman Mengenai Partisipasi Fans dalam Music Video Shooting Single ke-28 “Ayo Senyumlah”",
+      "category": "Theater",
+      "date": "2026-09-16T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-partisipasi-fans-dalam-music-video-shooting-single-ke-28-ayo-senyumlah"
+    },
+    {
+      "id": "1867",
+      "title": "Pengumuman Mengenai Peraturan JKT48 & AKB48 Personal Meet and Greet Festival “Ayo Senyumlah”",
+      "category": "Event",
+      "date": "2026-09-12T01:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-peraturan-jkt48-akb48-personal-meet-and-greet-festival-ayo-senyumlah"
+    },
+    {
+      "id": "1868",
+      "title": "Pengumuman Mengenai Jadwal Penjualan & Timetable JKT48 & AKB48 Personal Meet & Greet Festival “Ayo Senyumlah”",
+      "category": "Event",
+      "date": "2026-09-11T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jadwal-penjualan-timetable-jkt48-akb48-personal-meet-greet-festival-ayo-senyumla"
+    },
+    {
+      "id": "1866",
+      "title": "Pengumuman Mengenai Pre-Order JKT48 Digital Photobook “Cheerful Little Wishes” dengan bonus Video Call with JKT48",
+      "category": "Theater",
+      "date": "2026-09-06T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pre-order-jkt48-digital-photobook-cheerful-little-wishes-dengan-bonus-video-call"
+    },
+    {
+      "id": "1865",
+      "title": "Pengumuman Mengenai JKT48 Personal Meet & Greet Festival Oktober 2026",
+      "category": "Event",
+      "date": "2026-09-01T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-personal-meet-greet-festival-oktober-2026"
+    },
+    {
+      "id": "1864",
+      "title": "Pengumuman Mengenai Graduation 2-Shot Online Alya Amanda dengan Chekicha",
+      "category": "Graduation 2-Shot",
+      "date": "2026-08-30T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-graduation-2-shot-online-alya-amanda-dengan-chekicha"
+    },
+    {
+      "id": "1863",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online bulan September dengan Chekicha",
+      "category": "Birthday",
+      "date": "2026-08-30T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-bulan-september-dengan-chekicha"
+    },
+    {
+      "id": "1862",
+      "title": "Pengumuman Mengenai Pengunduran Diri Aulia Riza dari JKT48",
+      "category": "Other",
+      "date": "2026-08-29T00:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pengunduran-diri-aulia-riza-dari-jkt48"
+    },
+    {
+      "id": "1861",
+      "title": "Pengumuman Mengenai JKT48 Theater 14th Anniversary “TEAM ON!”",
+      "category": "Theater",
+      "date": "2026-08-27T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-theater-14th-anniversary-team-on"
+    },
+    {
+      "id": "1860",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online dengan Chekicha Pengganti untuk Alya Amanda",
+      "category": "Birthday",
+      "date": "2026-08-25T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-dengan-chekicha-pengganti-untuk-alya-amanda"
+    },
+    {
+      "id": "1859",
+      "title": "Pengumuman Mengenai Video Call Pengganti Lulu Salsabila",
+      "category": "Theater",
+      "date": "2026-08-17T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-video-call-pengganti-lulu-salsabila"
+    },
+    {
+      "id": "1858",
+      "title": "Pengumuman Mengenai Pertunjukan Teater Kelulusan dan Prosesi Pelepasan Kabesha Alya Amanda",
+      "category": "Theater",
+      "date": "2026-08-13T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pertunjukan-teater-kelulusan-dan-prosesi-pelepasan-kabesha-alya-amanda"
+    },
+    {
+      "id": "1857",
+      "title": "Pengumuman Mengenai JKT48 OFC Event “Namanya Juga Vacation! #2”",
+      "category": "Event",
+      "date": "2026-08-11T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-ofc-event-namanya-juga-vacation-2"
+    },
+    {
+      "id": "1856",
+      "title": "Pengumuman Mengenai Pre-Order JKT48 Digital Photobook “Theater Sementara 2026” dengan bonus Video Call with JKT48",
+      "category": "Theater",
+      "date": "2026-08-08T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pre-order-jkt48-digital-photobook-theater-sementara-2026-dengan-bonus-video-call"
+    },
+    {
+      "id": "1853",
+      "title": "Pengumuman Mengenai Graduation 2-Shot Online Cathleen Nixie dengan Chekicha",
+      "category": "Graduation 2-Shot",
+      "date": "2026-08-03T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-graduation-2-shot-online-cathleen-nixie-dengan-chekicha"
+    },
+    {
+      "id": "1852",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online bulan Agustus dengan Chekicha",
+      "category": "Birthday",
+      "date": "2026-08-03T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-bulan-agustus-dengan-chekicha"
+    },
+    {
+      "id": "1850",
+      "title": "Pengumuman Mengenai Pertunjukan Teater Kelulusan dan Prosesi Pelepasan Kabesha Cathleen Nixie",
+      "category": "Theater",
+      "date": "2026-07-25T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pertunjukan-teater-kelulusan-dan-prosesi-pelepasan-kabesha-cathleen-nixie"
+    },
+    {
+      "id": "1851",
+      "title": "Pengumuman Mengenai JKT48 Vocal Project “REVOICE”",
+      "category": "Release",
+      "date": "2026-07-25T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-vocal-project-revoice"
+    },
+    {
+      "id": "1849",
+      "title": "Pengumuman Mengenai Pengunduran Diri Gendis Mayrannisa dari JKT48",
+      "category": "Other",
+      "date": "2026-07-23T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pengunduran-diri-gendis-mayrannisa-dari-jkt48"
+    },
+    {
+      "id": "1848",
+      "title": "Pengumuman Berakhirnya Operasional Proyek JKT48 Virtual",
+      "category": "Other",
+      "date": "2026-07-20T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-berakhirnya-operasional-proyek-jkt48-virtual"
+    },
+    {
+      "id": "1847",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online dengan Chekicha Pengganti untuk Cornelia Vanisa, Kathrina Irene dan Fritzy Rosmerian",
+      "category": "Birthday",
+      "date": "2026-07-18T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-dengan-chekicha-pengganti-untuk-cornelia-vanisa-kathrina-"
+    },
+    {
+      "id": "1846",
+      "title": "Pengumuman Mengenai Pre-Order JKT48 Digital Photobook “JKT48 Request Hour 2026 Setlist Best 40” dengan bonus Video Call with JKT48",
+      "category": "Theater",
+      "date": "2026-07-13T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pre-order-jkt48-digital-photobook-jkt48-request-hour-2026-setlist-best-40-dengan"
+    },
+    {
+      "id": "1845",
+      "title": "Pengumuman Mengenai Birthday 2-Shot Online bulan Juli dengan Chekicha",
+      "category": "Birthday",
+      "date": "2026-07-07T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-birthday-2-shot-online-bulan-juli-dengan-chekicha"
+    },
+    {
+      "id": "1844",
+      "title": "Pengumuman Mengenai JKT48 OFC Event “FUN ON BOARD #3: Fun Board Games with JKT48 Trainee”",
+      "category": "Event",
+      "date": "2026-06-22T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-jkt48-ofc-event-fun-on-board-3-fun-board-games-with-jkt48-trainee"
+    }
+  ],
+  "source": "JKT48Connect API - News",
+  "status": "Berhasil diperbarui"
 }
