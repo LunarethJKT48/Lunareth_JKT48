@@ -1,7 +1,53 @@
 {
-  "updated_at": "2026-12-20T06:26:03.491202+00:00",
-  "checked_at": "2026-12-20T06:26:03.491214+00:00",
-  "items": [],
+  "updated_at": "2026-12-20T06:41:52.600874+00:00",
+  "checked_at": "2026-12-20T06:41:52.600887+00:00",
+  "items": [
+    {
+      "category": "theater",
+      "title": "KIRA-KIRA GIRLS",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "venue": "TRAINEE",
+      "description": "KIRA-KIRA GIRLS",
+      "source_url": ""
+    },
+    {
+      "category": "theater",
+      "title": "KIRA-KIRA GIRLS",
+      "date": "2026-12-26",
+      "time": "14:00",
+      "venue": "TRAINEE",
+      "description": "KIRA-KIRA GIRLS",
+      "source_url": ""
+    },
+    {
+      "category": "theater",
+      "title": "Pertaruhan Cinta",
+      "date": "2026-12-26",
+      "time": "19:00",
+      "venue": "JKT48",
+      "description": "Pertaruhan Cinta",
+      "source_url": ""
+    },
+    {
+      "category": "theater",
+      "title": "Pajama Drive",
+      "date": "2026-12-27",
+      "time": "16:00",
+      "venue": "TRAINEE",
+      "description": "Pajama Drive",
+      "source_url": ""
+    },
+    {
+      "category": "theater",
+      "title": "Pertaruhan Cinta",
+      "date": "2026-12-28",
+      "time": "19:00",
+      "venue": "JKT48",
+      "description": "Pertaruhan Cinta",
+      "source_url": ""
+    }
+  ],
   "source": "JKT48Connect API - Theater, Event, JKT48 Event",
   "status": "Berhasil diperbarui"
 }
