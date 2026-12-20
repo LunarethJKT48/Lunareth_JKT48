@@ -447,11 +447,13 @@ def update_schedule():
                 "source_url": source_url
             })
 
-        # Ambil data Theater.
+                # Ambil data Theater.
         theaters = fetch_all("/api/theater", "shows")
-print(f"DEBUG Theater: {len(theaters)} data")
-if theaters:
-    print(f"DEBUG Theater pertama: {theaters[0]}")
+
+        print(f"DEBUG Theater: {len(theaters)} data")
+        if theaters:
+            print(f"DEBUG Theater pertama: {theaters[0]}")
+
         for show in theaters:
             add_schedule(
                 show,
