@@ -303,11 +303,19 @@ nav a.active {
     0 0 18px rgba(216, 181, 107, 0.22);
 }
 
-.schedule-card:active .schedule-thumbnail {
-  transform: perspective(700px) rotateX(4deg) scale(0.96);
-  filter: brightness(1.1);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.schedule-card:active {
+  transform: translateY(-3px) scale(0.985);
+  border-color: rgba(255, 224, 150, 0.95);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.35),
+    0 0 22px rgba(216, 181, 107, 0.35),
+    0 0 38px rgba(216, 181, 107, 0.16);
 }
+
+.schedule-card:active .schedule-thumbnail {
+  transform: perspective(700px) rotateX(3deg) scale(0.97);
+  filter: brightness(1.12);
+    }
 
 @media (prefers-reduced-motion: reduce) {
   .schedule-card,
