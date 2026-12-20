@@ -249,47 +249,55 @@ nav a.active {
     border-color 0.35s ease,
     box-shadow 0.35s ease;
     }
-    .schedule-thumbnail {
+    
+.schedule-thumbnail {
   display: block;
-      cursor: zoom-in;
--webkit-tap-highlight-color: transparent;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
   width: 100%;
   aspect-ratio: 3 / 4;
-  max-height: 320px;
+  max-height: 245px;
   object-fit: cover;
-  border-radius: 13px;
-  margin-bottom: 17px;
+  border-radius: 12px;
+  margin: 0 auto 13px;
   background: #0d1629;
-  border: 1px solid rgba(216, 181, 107, 0.22);
-  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(216, 181, 107, 0.3);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.32),
+    0 0 12px rgba(216, 181, 107, 0.08);
   transform: perspective(900px) translateZ(0);
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease,
     filter 0.4s ease;
-    }
-    .schedule-card:hover {
+}
+
+.schedule-card:hover {
   transform: translateY(-5px);
   border-color: rgba(216, 181, 107, 0.75);
   box-shadow: 0 16px 35px rgba(0, 0, 0, 0.38);
 }
 
 .schedule-card:hover .schedule-thumbnail {
-  transform: perspective(900px) translateY(-3px) scale(1.015);
-  box-shadow: 0 15px 28px rgba(0, 0, 0, 0.4);
+  transform: perspective(900px) translateY(-3px) scale(1.025);
+  box-shadow:
+    0 15px 28px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(216, 181, 107, 0.22);
 }
 
 .schedule-card:active .schedule-thumbnail {
-  transform: perspective(700px) rotateX(3deg) scale(0.96);
-  filter: brightness(1.08);
+  transform: perspective(700px) rotateX(4deg) scale(0.96);
+  filter: brightness(1.1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
 }
+
 @media (prefers-reduced-motion: reduce) {
   .schedule-card,
   .schedule-thumbnail {
     transition: none;
   }
 }
+
     .schedule-type {
       display: inline-block;
       padding: 5px 10px;
