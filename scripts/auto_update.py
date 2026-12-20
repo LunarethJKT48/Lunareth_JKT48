@@ -674,7 +674,7 @@ def main():
     update_videos()
     update_members()
     update_schedule()
-
+    update_news()
     print("Proses LUNARETH selesai.")
 
 
