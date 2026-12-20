@@ -206,9 +206,7 @@ def update_members():
 
         except Exception as error:
         print(f"Gagal memperbarui member: {type(error).__name__}")
-    except Exception as error:
-        print(f"Gagal memperbarui member: {type(error).__name__}")
-
+    
         try:
             old_data = load_json(path)
 
