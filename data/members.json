@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-20T07:40:27.365577+00:00",
-  "checked_at": "2026-12-20T07:40:27.365594+00:00",
+  "checked_at": "2026-12-20T12:26:04.268399+00:00",
   "items": [
     {
       "member_id": "1",
@@ -758,5 +758,5 @@
     }
   ],
   "source": "JKT48Connect API - /api/member + data/member_details.json",
-  "status": "Berhasil diperbarui"
+  "status": "Gagal diperbarui. Data sebelumnya dipertahankan."
 }
