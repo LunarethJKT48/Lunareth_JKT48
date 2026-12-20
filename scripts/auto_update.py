@@ -460,7 +460,7 @@ def update_schedule():
 
         print(f"DEBUG Theater: {len(theaters)} data")
 
-                for show in theaters:
+         for show in theaters:
             add_schedule(
                 show,
                 "theater",
