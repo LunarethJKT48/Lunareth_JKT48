@@ -320,6 +320,130 @@ def update_videos():
             print("JSON lama tidak dapat dibaca. File tidak ditimpa.")
 
 
+def schedule_api_request(endpoint):
+    if not JKT48CONNECT_API_KEY:
+        raise ValueError("API Key belum tersedia.")
+
+    params = urllib.parse.urlencode({
+        "apikey": JKT48CONNECT_API_KEY
+    })
+
+    url = f"https://v2.jkt48connect.com/api/jkt48/{endpoint}?{params}"
+
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": "LUNARETH-JKT48/1.0"}
+    )
+
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read().decode("utf-8"))
+
+
+def update_schedule():
+    path = DATA_DIR / "schedule.json"
+
+    try:
+        theater_data = schedule_api_request("theater")
+        events_data = schedule_api_request("events")
+
+        if not isinstance(theater_data, list):
+            raise ValueError("Format data Theater tidak sesuai.")
+
+        if not isinstance(events_data, list):
+            raise ValueError("Format data Events tidak sesuai.")
+
+        schedules = []
+
+        # Ambil jadwal Theater yang akan datang.
+        for show in theater_data:
+            if not isinstance(show, dict):
+                continue
+
+            if show.get("is_upcoming") is not True:
+                continue
+
+            schedules.append({
+                "category": "theater",
+                "title": show.get("title") or show.get("setlist", ""),
+                "date": show.get("date", ""),
+                "time": show.get("time", ""),
+                "venue": show.get("venue", ""),
+                "description": show.get("setlist", ""),
+                "source_url": ""
+            })
+
+        # Ambil jadwal Event dan Konser.
+        for event in events_data:
+            if not isinstance(event, dict):
+                continue
+
+            title = event.get("title", "")
+            description = event.get("description", "")
+
+            text = (str(title) + " " + str(description)).lower()
+
+            if "konser" in text or "concert" in text:
+                category = "concert"
+            else:
+                category = "event"
+
+            schedules.append({
+                "category": category,
+                "title": title,
+                "date": event.get("date", ""),
+                "time": event.get("time", ""),
+                "venue": event.get("venue", ""),
+                "description": description,
+                "source_url": event.get("url", "")
+            })
+
+        # Urutkan berdasarkan tanggal.
+        schedules.sort(
+            key=lambda item: (
+                item.get("date") or "",
+                item.get("time") or ""
+            )
+        )
+
+        data = {
+            "updated_at": now(),
+            "checked_at": now(),
+            "items": schedules,
+            "source": "JKT48Connect API - Theater & Events",
+            "status": "Berhasil diperbarui"
+        }
+
+        save_json(path, data)
+
+        print(
+            f"Berhasil memperbarui {len(schedules)} jadwal JKT48."
+        )
+
+    except Exception as error:
+        print(
+            f"Gagal memperbarui jadwal: {type(error).__name__}"
+        )
+
+        try:
+            old_data = load_json(path)
+
+            if old_data is None:
+                old_data = {
+                    "updated_at": None,
+                    "items": [],
+                    "source": "JKT48Connect API"
+                }
+
+            old_data["checked_at"] = now()
+            old_data["status"] = (
+                "Gagal diperbarui. Data sebelumnya dipertahankan."
+            )
+
+            save_json(path, old_data)
+
+        except Exception:
+            print("JSON jadwal lama tidak dapat dibaca. File tidak ditimpa.")
+
 def main():
     prepare_files()
     update_videos()
