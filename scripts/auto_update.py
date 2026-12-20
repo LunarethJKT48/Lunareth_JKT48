@@ -458,9 +458,9 @@ def update_schedule():
         if not isinstance(theaters, list):
             raise ValueError("Format daftar Theater tidak sesuai.")
 
-        print(f"DEBUG Theater: {len(theaters)} data")
+       print(f"DEBUG Theater: {len(theaters)} data")
 
-         for show in theaters:
+       for show in theaters:
             add_schedule(
                 show,
                 "theater",
