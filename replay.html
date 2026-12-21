@@ -289,11 +289,41 @@
       margin-top: 14px;
     }
 
-    .thumbnail-button img {
-      display: block;
-      width: 100%;
-      border-radius: 5px;
-    }
+    .thumbnail-button {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.thumbnail-button::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border: 1px solid rgba(243, 223, 170, 0.85);
+  border-radius: 50%;
+  color: #f3dfaa;
+  background: rgba(8, 13, 27, 0.82);
+  box-shadow:
+    0 0 15px rgba(216, 181, 107, 0.3),
+    0 0 30px rgba(216, 181, 107, 0.15);
+  font-size: 25px;
+  pointer-events: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.thumbnail-button:hover::after {
+  transform: translate(-50%, -50%) scale(1.12);
+  box-shadow:
+    0 0 22px rgba(216, 181, 107, 0.5),
+    0 0 38px rgba(216, 181, 107, 0.25);
+}
 
     .video-card iframe {
       display: block;
