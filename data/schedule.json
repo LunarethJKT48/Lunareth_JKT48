@@ -1,17 +1,7 @@
 {
-  "updated_at": "2026-12-23T12:35:46.113083+00:00",
-  "checked_at": "2026-12-23T12:35:46.113096+00:00",
+  "updated_at": "2026-12-24T00:31:02.077699+00:00",
+  "checked_at": "2026-12-24T00:31:02.077712+00:00",
   "items": [
-    {
-      "category": "theater",
-      "title": "KIRA-KIRA GIRLS",
-      "date": "2026-12-23",
-      "time": "19:00",
-      "venue": "JKT48 Theater",
-      "description": "Tim: TRAINEE",
-      "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHA535/a1b04e92aa532a58a6c7ccb5.png"
-    },
     {
       "category": "theater",
       "title": "KIRA-KIRA GIRLS",
