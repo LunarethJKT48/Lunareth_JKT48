@@ -1,27 +1,7 @@
 {
-  "updated_at": "2026-12-26T12:27:39.141067+00:00",
-  "checked_at": "2026-12-26T12:27:39.141080+00:00",
+  "updated_at": "2026-12-27T00:27:04.491086+00:00",
+  "checked_at": "2026-12-27T00:27:04.491100+00:00",
   "items": [
-    {
-      "category": "theater",
-      "title": "KIRA-KIRA GIRLS",
-      "date": "2026-12-26",
-      "time": "14:00",
-      "venue": "JKT48 Theater",
-      "description": "Tim: TRAINEE",
-      "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHA2AB/6d4c4f79a23de27a8d59c92b.png"
-    },
-    {
-      "category": "theater",
-      "title": "Pertaruhan Cinta",
-      "date": "2026-12-26",
-      "time": "19:00",
-      "venue": "JKT48 Theater",
-      "description": "Tim: JKT48",
-      "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHB3C3/8f696eb6001cae82e369ef25.png"
-    },
     {
       "category": "theater",
       "title": "Pajama Drive",
