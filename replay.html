@@ -758,7 +758,14 @@ async function loadVideos() {
 
   replayData = data || [];
   buildReplayMenus(replayData);
-
+  if (!selectedReplay) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "Pilih Replay Special, Replay Konser, atau arsip Tahun/Bulan untuk melihat video.";
+    videoList.replaceChildren(empty);
+    return;
+  }
   const filteredVideos = replayData.filter(item => {
     if (selectedReplay.type === "video") {
       return String(item.id) === String(selectedReplay.id);
