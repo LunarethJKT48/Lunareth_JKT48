@@ -944,6 +944,22 @@ async function loadVideos() {
     const card = document.createElement("article");
     card.className = "video-card";
 
+    card.addEventListener("touchstart", () => {
+      card.classList.add("is-touching");
+    }, { passive: true });
+
+    card.addEventListener("touchend", () => {
+      card.classList.remove("is-touching");
+    });
+
+    card.addEventListener("touchcancel", () => {
+      card.classList.remove("is-touching");
+    });
+
+    // THUMBNAIL VIDEO
+    const media = document.createElement("div");
+    media.className = "video-card-media";
+
 });
     // THUMBNAIL VIDEO
     const media = document.createElement("div");
