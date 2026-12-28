@@ -643,23 +643,266 @@ document.getElementById("year").textContent =
     adminPanel.hidden = !loggedIn;
   }
 
-  async function loadVideos() {
-    videoList.replaceChildren();
+  
+let selectedReplay = null;
+let replayData = [];
 
-    const loading = document.createElement("div");
-    loading.className = "empty";
-    loading.textContent = "Memuat Replay Show...";
-    videoList.appendChild(loading);
+function closeReplayDropdowns() {
+  document.querySelectorAll(".replay-dropdown").forEach(dropdown => {
+    dropdown.classList.remove("open");
+  });
+}
 
-    const { data, error } = await supabaseClient
-      .from("replay_videos")
-      .select("*")
-      .order("show_date", { ascending: false });
+function addReplayOption(menu, label, callback) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
 
-    if (error) {
-      videoList.textContent = "Gagal memuat video: " + error.message;
-      return;
+  button.addEventListener("click", () => {
+    closeReplayDropdowns();
+    callback();
+  });
+
+  menu.appendChild(button);
+}
+
+function buildReplayMenus(data) {
+  const specialMenu = document.getElementById("special-menu");
+  const konserMenu = document.getElementById("konser-menu");
+  const archiveMenu = document.getElementById("archive-menu");
+
+  specialMenu.replaceChildren();
+  konserMenu.replaceChildren();
+  archiveMenu.replaceChildren();
+
+  data.filter(item => item.category === "Special")
+    .forEach(item => {
+      addReplayOption(specialMenu, item.title, () => {
+        selectedReplay = { type: "video", id: item.id };
+        loadVideos();
+      });
+    });
+
+  data.filter(item => item.category === "Konser")
+    .forEach(item => {
+      addReplayOption(konserMenu, item.title, () => {
+        selectedReplay = { type: "video", id: item.id };
+        loadVideos();
+      });
+    });
+
+  const archives = {};
+
+  data.filter(item => item.show_date).forEach(item => {
+    const year = item.show_date.substring(0, 4);
+    const month = item.show_date.substring(5, 7);
+
+    if (!archives[year]) archives[year] = new Set();
+    archives[year].add(month);
+  });
+
+  Object.keys(archives).sort((a, b) => b.localeCompare(a))
+    .forEach(year => {
+      [...archives[year]].sort((a, b) => b.localeCompare(a))
+        .forEach(month => {
+          const date = new Date(Number(year), Number(month) - 1, 1);
+
+          const label = date.toLocaleDateString("id-ID", {
+            month: "long",
+            year: "numeric"
+          });
+
+          addReplayOption(archiveMenu, label, () => {
+            selectedReplay = {
+              type: "archive",
+              year,
+              month
+            };
+            loadVideos();
+          });
+        });
+    });
+
+  if (!specialMenu.children.length) {
+    addReplayOption(specialMenu, "Belum ada Replay Special", () => {});
+  }
+
+  if (!konserMenu.children.length) {
+    addReplayOption(konserMenu, "Belum ada Replay Konser", () => {});
+  }
+
+  if (!archiveMenu.children.length) {
+    addReplayOption(archiveMenu, "Belum ada arsip", () => {});
+  }
+}
+
+async function loadVideos() {
+  videoList.replaceChildren();
+
+  if (!selectedReplay) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "Pilih Replay Special, Replay Konser, atau arsip Tahun/Bulan untuk melihat video.";
+    videoList.appendChild(empty);
+    return;
+  }
+
+  const loading = document.createElement("div");
+  loading.className = "empty";
+  loading.textContent = "Memuat Replay Show...";
+  videoList.appendChild(loading);
+
+  const { data, error } = await supabaseClient
+    .from("replay_videos")
+    .select("*")
+    .order("show_date", { ascending: false });
+
+  if (error) {
+    videoList.textContent = "Gagal memuat video: " + error.message;
+    return;
+  }
+
+  replayData = data || [];
+  buildReplayMenus(replayData);
+
+  const filteredVideos = replayData.filter(item => {
+    if (selectedReplay.type === "video") {
+      return String(item.id) === String(selectedReplay.id);
     }
+
+    if (selectedReplay.type === "archive") {
+      return item.show_date &&
+        item.show_date.substring(0, 4) === selectedReplay.year &&
+        item.show_date.substring(5, 7) === selectedReplay.month;
+    }
+
+    return false;
+  });
+
+  videoList.replaceChildren();
+
+  if (filteredVideos.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Belum ada Replay Show untuk pilihan ini.";
+    videoList.appendChild(empty);
+    return;
+  }
+
+  filteredVideos.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "video-card";
+
+    const title = document.createElement("h3");
+    title.textContent = item.title;
+    card.appendChild(title);
+
+    const category = document.createElement("p");
+    category.className = "video-category";
+    category.textContent = item.category || "Kategori tidak tersedia";
+    card.appendChild(category);
+
+    const date = document.createElement("p");
+    date.textContent = item.show_date
+      ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        })
+      : "Tanggal tidak tersedia";
+
+    card.appendChild(date);
+
+    const youtubeMatch = (item.drive_url || "").match(
+      /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
+    );
+
+    if (youtubeMatch) {
+      const videoId = youtubeMatch[1];
+
+      const playButton = document.createElement("button");
+      playButton.type = "button";
+      playButton.className = "thumbnail-button";
+      playButton.setAttribute("aria-label", "Putar " + item.title);
+
+      const thumbnail = document.createElement("img");
+      thumbnail.src =
+        "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
+      thumbnail.alt = "Thumbnail " + item.title;
+      thumbnail.loading = "lazy";
+
+      playButton.appendChild(thumbnail);
+
+      playButton.addEventListener("click", () => {
+        const frame = document.createElement("iframe");
+
+        frame.src =
+          "https://www.youtube.com/embed/" +
+          videoId + "?autoplay=1&rel=0&playsinline=1";
+
+        frame.title = item.title;
+        frame.allowFullscreen = true;
+        frame.setAttribute(
+          "allow",
+          "autoplay; encrypted-media; picture-in-picture; fullscreen"
+        );
+
+        playButton.replaceWith(frame);
+      });
+
+      card.appendChild(playButton);
+    } else {
+      const notice = document.createElement("p");
+      notice.textContent = "Link YouTube tidak valid.";
+      card.appendChild(notice);
+    }
+
+    if (!adminPanel.hidden) {
+      const del = document.createElement("button");
+      del.className = "btn btn-outline delete-button";
+      del.textContent = "HAPUS VIDEO";
+
+      del.addEventListener("click", async () => {
+        if (!confirm("Yakin ingin menghapus video ini?")) return;
+
+        const { error } = await supabaseClient
+          .from("replay_videos")
+          .delete()
+          .eq("id", item.id);
+
+        if (error) {
+          alert("Gagal menghapus: " + error.message);
+        } else {
+          alert("Video berhasil dihapus.");
+          await loadVideos();
+        }
+      });
+
+      card.appendChild(del);
+    }
+
+    videoList.appendChild(card);
+  });
+}
+
+document.querySelectorAll(".replay-dropdown-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const dropdown = button.closest(".replay-dropdown");
+    const wasOpen = dropdown.classList.contains("open");
+
+    closeReplayDropdowns();
+
+    if (!wasOpen) dropdown.classList.add("open");
+  });
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".replay-dropdown")) {
+    closeReplayDropdowns();
+  }
+});
+
 const yearFilter = document.getElementById("filter-year");
 const selectedYear = yearFilter.value;
 
@@ -715,111 +958,8 @@ return categoryMatch && monthMatch && yearMatch;
       return;
     }
 
-    filteredVideos.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "video-card";
 
-      const title = document.createElement("h3");
-      title.textContent = item.title;
-      card.appendChild(title);
 
-      const category = document.createElement("p");
-      category.className = "video-category";
-      category.textContent = item.category || "Kategori tidak tersedia";
-      card.appendChild(category);
-
-      const date = document.createElement("p");
-      date.textContent = item.show_date
-        ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
-            day: "numeric",
-            month: "long",
-            year: "numeric"
-          })
-        : "Tanggal tidak tersedia";
-
-      card.appendChild(date);
-
-      const youtubeMatch = (item.drive_url || "").match(
-        /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
-      );
-
-      if (youtubeMatch) {
-        const videoId = youtubeMatch[1];
-
-        const playButton = document.createElement("button");
-        playButton.type = "button";
-        playButton.className = "thumbnail-button";
-        playButton.setAttribute("aria-label", "Putar " + item.title);
-
-        const thumbnail = document.createElement("img");
-        thumbnail.src =
-          "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
-        thumbnail.alt = "Thumbnail " + item.title;
-        thumbnail.loading = "lazy";
-
-        playButton.appendChild(thumbnail);
-
-        playButton.addEventListener("click", () => {
-          const frame = document.createElement("iframe");
-
-          frame.src =
-            "https://www.youtube.com/embed/" +
-            videoId + "?autoplay=1&rel=0&playsinline=1";
-
-          frame.title = item.title;
-          frame.allowFullscreen = true;
-          frame.setAttribute(
-            "allow",
-            "autoplay; encrypted-media; picture-in-picture; fullscreen"
-          );
-
-          playButton.replaceWith(frame);
-        });
-
-        card.appendChild(playButton);
-      } else {
-        const notice = document.createElement("p");
-        notice.textContent = "Link YouTube tidak valid.";
-        card.appendChild(notice);
-      }
-
-      if (!adminPanel.hidden) {
-        const del = document.createElement("button");
-        del.className = "btn btn-outline delete-button";
-        del.textContent = "HAPUS VIDEO";
-
-        del.addEventListener("click", async () => {
-          if (!confirm("Yakin ingin menghapus video ini?")) return;
-
-          const { error } = await supabaseClient
-            .from("replay_videos")
-            .delete()
-            .eq("id", item.id);
-
-          if (error) {
-            alert("Gagal menghapus: " + error.message);
-          } else {
-            alert("Video berhasil dihapus.");
-            await loadVideos();
-          }
-        });
-
-        card.appendChild(del);
-      }
-
-      videoList.appendChild(card);
-    });
-  }
-
-  document.getElementById("filter-category")
-    .addEventListener("change", loadVideos);
-
-  document.getElementById("filter-month")
-    .addEventListener("change", loadVideos);
-document.getElementById("filter-year")
-  .addEventListener("change", loadVideos);
-  loginForm.addEventListener("submit", async event => {
-    event.preventDefault();
 
     const email = document.getElementById("admin-email").value;
     const password = document.getElementById("admin-password").value;
