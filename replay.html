@@ -905,6 +905,9 @@ document.addEventListener("click", event => {
 
 
 
+      loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
     const email = document.getElementById("admin-email").value;
     const password = document.getElementById("admin-password").value;
 
