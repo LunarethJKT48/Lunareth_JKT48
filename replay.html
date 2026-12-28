@@ -903,62 +903,6 @@ document.addEventListener("click", event => {
   }
 });
 
-const yearFilter = document.getElementById("filter-year");
-const selectedYear = yearFilter.value;
-
-const availableYears = [...new Set(
-  (data || [])
-    .filter(item => item.show_date)
-    .map(item => item.show_date.substring(0, 4))
-)].sort((a, b) => b.localeCompare(a));
-
-yearFilter.innerHTML = '<option value="all">Semua Tahun</option>';
-
-availableYears.forEach(year => {
-  const option = document.createElement("option");
-  option.value = year;
-  option.textContent = year;
-  yearFilter.appendChild(option);
-});
-
-yearFilter.value = availableYears.includes(selectedYear)
-  ? selectedYear
-  : "all";
-    const categoryValue =
-      document.getElementById("filter-category").value;
-
-    const monthValue =
-      document.getElementById("filter-month").value;
-const yearValue =
-  document.getElementById("filter-year").value;
-    const filteredVideos = (data || []).filter(item => {
-      const categoryMatch =
-        categoryValue === "all" ||
-        item.category === categoryValue;
-
-      const monthMatch =
-  monthValue === "all" ||
-  (item.show_date &&
-   item.show_date.substring(5, 7) === monthValue);
-
-const yearMatch =
-  yearValue === "all" ||
-  (item.show_date &&
-   item.show_date.substring(0, 4) === yearValue);
-
-return categoryMatch && monthMatch && yearMatch;
-});
-    videoList.replaceChildren();
-
-    if (filteredVideos.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Belum ada Replay Show untuk filter ini.";
-      videoList.appendChild(empty);
-      return;
-    }
-
-
 
 
     const email = document.getElementById("admin-email").value;
