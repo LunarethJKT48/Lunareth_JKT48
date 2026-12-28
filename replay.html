@@ -542,7 +542,10 @@
   <div>© <span id="year">2026</span> LUNARETH. All rights reserved.</div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+  onerror="document.getElementById('replay-video-list').textContent='Library Supabase gagal dimuat. Periksa koneksi atau CDN.'">
+</script>
 
 <script>
 const supabaseClient = window.supabase.createClient(
