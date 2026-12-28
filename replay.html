@@ -739,14 +739,7 @@ function buildReplayMenus(data) {
 async function loadVideos() {
   videoList.replaceChildren();
 
-  if (!selectedReplay) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent =
-      "Pilih Replay Special, Replay Konser, atau arsip Tahun/Bulan untuk melihat video.";
-    videoList.appendChild(empty);
-    return;
-  }
+
 
   const loading = document.createElement("div");
   loading.className = "empty";
