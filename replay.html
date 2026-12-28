@@ -1051,78 +1051,8 @@ filteredVideos.forEach(item => {
 
       const { error } = await supabaseClient
         .from("replay_videos")
-  filteredVideos.forEach(item => {
-    const card = document.createElement("article");
-    card.className = "video-card";
+  
 
-    // AREA THUMBNAIL
-    const media = document.createElement("div");
-    media.className = "video-card-media";
-
-    const youtubeMatch = (item.drive_url || "").match(
-      /(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
-    );
-
-    if (youtubeMatch) {
-      const videoId = youtubeMatch[1];
-
-      const playButton = document.createElement("button");
-      playButton.type = "button";
-      playButton.className = "thumbnail-button";
-      playButton.setAttribute("aria-label", "Putar " + item.title);
-
-      const thumbnail = document.createElement("img");
-      thumbnail.src =
-        "https://img.youtube.com/vi/" + videoId + "/hqdefault.jpg";
-      thumbnail.alt = "Thumbnail " + item.title;
-      thumbnail.loading = "lazy";
-
-      playButton.appendChild(thumbnail);
-
-      playButton.addEventListener("click", () => {
-        const frame = document.createElement("iframe");
-
-        frame.src =
-          "https://www.youtube.com/embed/" +
-          videoId + "?autoplay=1&rel=0&playsinline=1";
-
-        frame.title = item.title;
-        frame.allowFullscreen = true;
-        frame.setAttribute(
-          "allow",
-          "autoplay; encrypted-media; picture-in-picture; fullscreen"
-        );
-
-        playButton.replaceWith(frame);
-      });
-
-      media.appendChild(playButton);
-    } else {
-      const notice = document.createElement("p");
-      notice.textContent = "Link YouTube tidak valid.";
-      media.appendChild(notice);
-    }
-
-    card.appendChild(media);
-
-    // PANEL INFORMASI
-    const info = document.createElement("div");
-    info.className = "video-card-info";
-
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    info.appendChild(title);
-
-    const category = document.createElement("p");
-    category.className = "video-category";
-    category.textContent = item.category || "Kategori tidak tersedia";
-    info.appendChild(category);
-
-    const date = document.createElement("p");
-    date.className = "video-date";
-    date.textContent = item.show_date
-      ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
-          day: "numeric",
 
 }
 
