@@ -412,7 +412,22 @@
     transform: perspective(900px) translateY(0) rotateX(0);
   }
 }
-
+@keyframes replayShimmer {
+  0% {
+    left: -75%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    left: 130%;
+    opacity: 0;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .video-card:hover {
     transform: perspective(900px) translateY(-7px) rotateX(2deg);
