@@ -939,16 +939,7 @@ async function loadVideos() {
   filteredVideos.forEach(item => {
     const card = document.createElement("article");
     card.className = "video-card";
-card.addEventListener("touchstart", () => {
-  card.style.transform = "scale(0.96)";
-}, { passive: true });
 
-card.addEventListener("touchend", () => {
-  card.style.transform = "";
-});
-
-card.addEventListener("touchcancel", () => {
-  card.style.transform = "";
 });
     // THUMBNAIL VIDEO
     const media = document.createElement("div");
