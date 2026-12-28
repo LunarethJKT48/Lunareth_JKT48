@@ -614,7 +614,27 @@ document.getElementById("year").textContent =
       videoList.textContent = "Gagal memuat video: " + error.message;
       return;
     }
+const yearFilter = document.getElementById("filter-year");
+const selectedYear = yearFilter.value;
 
+const availableYears = [...new Set(
+  (data || [])
+    .filter(item => item.show_date)
+    .map(item => item.show_date.substring(0, 4))
+)].sort((a, b) => b.localeCompare(a));
+
+yearFilter.innerHTML = '<option value="all">Semua Tahun</option>';
+
+availableYears.forEach(year => {
+  const option = document.createElement("option");
+  option.value = year;
+  option.textContent = year;
+  yearFilter.appendChild(option);
+});
+
+yearFilter.value = availableYears.includes(selectedYear)
+  ? selectedYear
+  : "all";
     const categoryValue =
       document.getElementById("filter-category").value;
 
