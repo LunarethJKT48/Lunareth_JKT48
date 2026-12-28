@@ -1,17 +1,7 @@
 {
-  "updated_at": "2026-12-27T12:26:48.556113+00:00",
-  "checked_at": "2026-12-27T12:26:48.556122+00:00",
+  "updated_at": "2026-12-28T00:30:30.932546+00:00",
+  "checked_at": "2026-12-28T00:30:30.932557+00:00",
   "items": [
-    {
-      "category": "theater",
-      "title": "Pajama Drive",
-      "date": "2026-12-27",
-      "time": "16:00",
-      "venue": "JKT48 Theater",
-      "description": "Tim: TRAINEE",
-      "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH76CF/8717f17c5eb0727290b3f308.png"
-    },
     {
       "category": "theater",
       "title": "Pertaruhan Cinta",
@@ -21,6 +11,36 @@
       "description": "Tim: JKT48",
       "source_url": "",
       "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH63EB/5a266bcd6a47c2e1fa8a27c9.png"
+    },
+    {
+      "category": "theater",
+      "title": "PASSION 200%",
+      "date": "2027-01-08",
+      "time": "19:00",
+      "venue": "JKT48 Theater",
+      "description": "Tim: PASSION",
+      "source_url": "",
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHFA01/113e904f967d94df646a14c2.png"
+    },
+    {
+      "category": "theater",
+      "title": "Pertaruhan Cinta",
+      "date": "2027-01-09",
+      "time": "16:00",
+      "venue": "JKT48 Theater",
+      "description": "Tim: JKT48",
+      "source_url": "",
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHD1A9/b8f7a0b590afb10a1d243974.png"
+    },
+    {
+      "category": "theater",
+      "title": "DREAM BAKUDAN",
+      "date": "2027-01-10",
+      "time": "14:00",
+      "venue": "JKT48 Theater",
+      "description": "Tim: DREAM",
+      "source_url": "",
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH7C1E/13c79ce46e5fa1eb7a1a910e.png"
     }
   ],
   "source": "JKT48Connect API - Theater, Event, JKT48 Event",
