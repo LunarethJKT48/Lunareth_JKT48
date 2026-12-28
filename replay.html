@@ -628,12 +628,16 @@ const yearValue =
         item.category === categoryValue;
 
       const monthMatch =
-        monthValue === "all" ||
-        (item.show_date &&
-         item.show_date.substring(5, 7) === monthValue);
+  monthValue === "all" ||
+  (item.show_date &&
+   item.show_date.substring(5, 7) === monthValue);
 
-      return categoryMatch && monthMatch;
-    });
+const yearMatch =
+  yearValue === "all" ||
+  (item.show_date &&
+   item.show_date.substring(0, 4) === yearValue);
+
+return categoryMatch && monthMatch && yearMatch;
 
     videoList.replaceChildren();
 
