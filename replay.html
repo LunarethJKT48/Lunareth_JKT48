@@ -620,7 +620,8 @@ document.getElementById("year").textContent =
 
     const monthValue =
       document.getElementById("filter-month").value;
-
+const yearValue =
+  document.getElementById("filter-year").value;
     const filteredVideos = (data || []).filter(item => {
       const categoryMatch =
         categoryValue === "all" ||
