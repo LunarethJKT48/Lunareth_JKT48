@@ -320,44 +320,92 @@
       margin-top: 20px;
     }
 
-    .video-card {
-      padding: 17px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.85));
-      border-radius: 7px;
-      min-width: 0;
-    }
-
-    .video-card h3 {
-      color: var(--gold-light);
-      font: 20px Georgia, serif;
-      margin: 0 0 8px;
-    }
-
-    .video-card p {
-      color: var(--muted);
-      font-size: 13px;
-      margin: 6px 0;
-    }
-
-    .video-category {
-      color: var(--gold) !important;
-    }
-
-    .thumbnail-button {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      margin-top: 14px;
-    }
-
-    .thumbnail-button {
+    
+.video-card {
   position: relative;
+  padding: 17px;
+  border: 1px solid rgba(216, 181, 107, 0.35);
+  background:
+    linear-gradient(145deg, rgba(34, 49, 77, 0.96), rgba(10, 17, 32, 0.98));
+  border-radius: 12px;
+  min-width: 0;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.4),
+    0 3px 7px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.3);
+  transform: perspective(900px) translateY(0) rotateX(0);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+  animation: replayCardEnter 0.7s ease both;
+}
+
+.video-card:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.video-card:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.video-card:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+@keyframes replayCardEnter {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(22px) rotateX(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0);
+  }
+}
+
+.video-card:hover {
+  transform: perspective(900px) translateY(-7px) rotateX(2deg);
+  border-color: rgba(243, 223, 170, 0.85);
+  box-shadow:
+    0 20px 35px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(216, 181, 107, 0.2),
+    inset 0 1px 2px rgba(255, 255, 255, 0.16);
+}
+
+.video-card h3 {
+  color: var(--gold-light);
+  font: 20px Georgia, serif;
+  margin: 0 0 8px;
+  text-shadow: 0 2px 8px rgba(216, 181, 107, 0.15);
+}
+
+.video-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.video-category {
+  color: var(--gold) !important;
+}
+
+.thumbnail-button {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 1px solid rgba(216, 181, 107, 0.25);
+  background: transparent;
+  cursor: pointer;
+  margin-top: 14px;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 9px;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12);
 }
 
 .thumbnail-button::after {
@@ -381,14 +429,24 @@
   font-size: 25px;
   pointer-events: none;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: playGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes playGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(216, 181, 107, 0.25);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(216, 181, 107, 0.55),
+      0 0 38px rgba(216, 181, 107, 0.2);
+  }
 }
 
 .thumbnail-button:hover::after {
   transform: translate(-50%, -50%) scale(1.12);
-  box-shadow:
-    0 0 22px rgba(216, 181, 107, 0.5),
-    0 0 38px rgba(216, 181, 107, 0.25);
 }
+
 .thumbnail-button img {
   display: block;
   width: 100%;
@@ -397,15 +455,37 @@
   object-position: center;
   background: #080d1b;
   border-radius: 8px;
+  transition: transform 0.5s ease, filter 0.5s ease;
 }
-    .video-card iframe {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border: 0;
-      border-radius: 5px;
-      margin-top: 14px;
-    }
+
+.thumbnail-button:hover img {
+  transform: scale(1.06);
+  filter: brightness(1.12);
+}
+
+.thumbnail-button:active {
+  transform: scale(0.98);
+}
+
+.video-card iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(216, 181, 107, 0.3);
+  border-radius: 9px;
+  margin-top: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-card,
+  .thumbnail-button::after,
+  .thumbnail-button img {
+    animation: none;
+    transition: none;
+  }
+}
+
 
     .delete-button { margin-top: 13px; }
 
