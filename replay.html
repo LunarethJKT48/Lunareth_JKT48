@@ -1123,43 +1123,7 @@ filteredVideos.forEach(item => {
     date.textContent = item.show_date
       ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
           day: "numeric",
-          month: "long",
-          year: "numeric"
-        })
-      : "Tanggal tidak tersedia";
 
-    info.appendChild(date);
-
-    // TOMBOL HAPUS ADMIN
-    if (!adminPanel.hidden) {
-      const del = document.createElement("button");
-      del.className = "btn btn-outline delete-button";
-      del.textContent = "HAPUS VIDEO";
-
-      del.addEventListener("click", async () => {
-        if (!confirm("Yakin ingin menghapus video ini?")) return;
-
-        const { error } = await supabaseClient
-          .from("replay_videos")
-          .delete()
-          .eq("id", item.id);
-
-        if (error) {
-          alert("Gagal menghapus: " + error.message);
-        } else {
-          alert("Video berhasil dihapus.");
-          await loadVideos();
-        }
-      });
-
-      info.appendChild(del);
-    }
-
-    card.appendChild(info);
-    videoList.appendChild(card);
-  });
-
-    }
 }
 
 document.querySelectorAll(".replay-dropdown-btn").forEach(button => {
