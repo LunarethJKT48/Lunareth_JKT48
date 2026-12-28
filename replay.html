@@ -538,7 +538,21 @@
 }
 
 
-    .delete-button { margin-top: 13px; }
+    .btn.delete-button {
+  margin-top: 13px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    rgba(216, 181, 107, 0.14),
+    rgba(216, 181, 107, 0.04)
+  );
+  box-shadow:
+    0 5px 14px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(243, 223, 170, 0.12);
+  transition: all 0.25s ease;
+    }
 
     .message {
       color: var(--gold-light);
