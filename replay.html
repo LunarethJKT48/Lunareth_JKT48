@@ -1051,23 +1051,6 @@ filteredVideos.forEach(item => {
 
       const { error } = await supabaseClient
         .from("replay_videos")
-        .delete()
-        .eq("id", item.id);
-
-      if (error) {
-        alert("Gagal menghapus: " + error.message);
-      } else {
-        alert("Video berhasil dihapus.");
-        await loadVideos();
-      }
-    });
-
-    info.appendChild(del);
-  }
-
-  card.appendChild(info);
-  videoList.appendChild(card);
-});
 
 }
 
