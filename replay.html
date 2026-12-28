@@ -942,6 +942,7 @@ async function loadVideos() {
   
   filteredVideos.forEach(item => {
     const card = document.createElement("article");
+        const card = document.createElement("article");
     card.className = "video-card";
 
     card.addEventListener("touchstart", () => {
@@ -956,11 +957,6 @@ async function loadVideos() {
       card.classList.remove("is-touching");
     });
 
-    // THUMBNAIL VIDEO
-    const media = document.createElement("div");
-    media.className = "video-card-media";
-
-});
     // THUMBNAIL VIDEO
     const media = document.createElement("div");
     media.className = "video-card-media";
