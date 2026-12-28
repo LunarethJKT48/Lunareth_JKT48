@@ -750,7 +750,8 @@ return categoryMatch && monthMatch && yearMatch;
 
   document.getElementById("filter-month")
     .addEventListener("change", loadVideos);
-
+document.getElementById("filter-year")
+  .addEventListener("change", loadVideos);
   loginForm.addEventListener("submit", async event => {
     event.preventDefault();
 
