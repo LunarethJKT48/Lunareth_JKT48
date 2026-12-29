@@ -1,17 +1,7 @@
 {
-  "updated_at": "2026-12-28T12:39:27.566511+00:00",
-  "checked_at": "2026-12-28T12:39:27.566522+00:00",
+  "updated_at": "2026-12-29T00:57:14.598920+00:00",
+  "checked_at": "2026-12-29T00:57:14.598933+00:00",
   "items": [
-    {
-      "category": "theater",
-      "title": "Pertaruhan Cinta",
-      "date": "2026-12-28",
-      "time": "19:00",
-      "venue": "JKT48 Theater",
-      "description": "Tim: JKT48",
-      "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH63EB/5a266bcd6a47c2e1fa8a27c9.png"
-    },
     {
       "category": "theater",
       "title": "PASSION 200%",
@@ -20,7 +10,7 @@
       "venue": "JKT48 Theater",
       "description": "Tim: PASSION",
       "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHFA01/113e904f967d94df646a14c2.png"
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHFA01/5e606ad22213ccc032a61366.png"
     },
     {
       "category": "theater",
@@ -30,7 +20,7 @@
       "venue": "JKT48 Theater",
       "description": "Tim: JKT48",
       "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHD1A9/b8f7a0b590afb10a1d243974.png"
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHD1A9/356dc48bc885d9cdd556992d.png"
     },
     {
       "category": "theater",
@@ -40,7 +30,7 @@
       "venue": "JKT48 Theater",
       "description": "Tim: DREAM",
       "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH7C1E/13c79ce46e5fa1eb7a1a910e.png"
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH7C1E/9ae91f63fa92e887a22b3340.png"
     }
   ],
   "source": "JKT48Connect API - Theater, Event, JKT48 Event",

@@ -1,7 +1,21 @@
 {
-  "updated_at": "2026-12-28T12:39:28.888315+00:00",
-  "checked_at": "2026-12-28T12:39:28.888330+00:00",
+  "updated_at": "2026-12-29T00:57:16.317146+00:00",
+  "checked_at": "2026-12-29T00:57:16.317164+00:00",
   "items": [
+    {
+      "id": "1896",
+      "title": "Pengumuman Mengenai Penyesuaian Harga Tiket Pertunjukan JKT48 Theater",
+      "category": "Theater",
+      "date": "2026-12-27T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-penyesuaian-harga-tiket-pertunjukan-jkt48-theater"
+    },
+    {
+      "id": "1897",
+      "title": "Pengumuman Mengenai Pertunjukan Teater Kelulusan dan Prosesi Pelepasan Kabesha Nina Tutachia",
+      "category": "Theater",
+      "date": "2026-12-27T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-pertunjukan-teater-kelulusan-dan-prosesi-pelepasan-kabesha-nina-tutachia"
+    },
     {
       "id": "1895",
       "title": "Informasi Mengenai School Idol Musical, Kolaborasi JKT48 & Love Live! Series",
