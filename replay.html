@@ -872,7 +872,7 @@ document.getElementById("year").textContent =
 
   let adminLoginRequested = false;
 
-        function showAdmin(loggedIn) {
+  function showAdmin(loggedIn) {
     loginBox.hidden = loggedIn || !adminLoginRequested;
     adminPanel.hidden = !loggedIn;
     showAdminLoginButton.hidden = loggedIn;
