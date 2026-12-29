@@ -484,8 +484,14 @@
 .video-card-media {
   position: relative;
   width: 100%;
+  min-width: 0;
+  min-height: 100%;
   overflow: hidden;
-  background: #080d1b;
+  background:
+    linear-gradient(145deg, #172641, #080d1b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
   .video-card-info {
   padding: 18px;
