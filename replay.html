@@ -1484,11 +1484,12 @@ document.addEventListener("click", event => {
   showAdmin(!!session);
   await loadVideos();
 
-  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    supabaseClient.auth.onAuthStateChange((_event, session) => {
     showAdmin(!!session);
     loadVideos();
   });
 })();
+}
 </script>
 
 </body>
