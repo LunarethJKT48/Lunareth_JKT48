@@ -182,23 +182,35 @@
     }
 
     .panel {
-      padding: 25px;
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(24,37,62,.8), rgba(12,19,35,.85));
-      border-radius: 7px;
-      margin-bottom: 25px;
-    }
+  padding: 28px;
+  border: 1px solid rgba(216,181,107,.42);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(25,39,65,.97),
+      rgba(8,13,27,.97)
+    );
+  border-radius: 18px;
+  margin-bottom: 28px;
+  box-shadow:
+    0 14px 35px rgba(0,0,0,.38),
+    inset 0 1px 0 rgba(255,255,255,.08),
+    inset 0 0 22px rgba(216,181,107,.035);
+}
 
-    .panel h2 {
-      color: var(--gold-light);
-      font: 25px Georgia, serif;
-      margin: 0 0 8px;
-    }
+.panel h2 {
+  color: var(--gold-light);
+  font: 27px Georgia, serif;
+  letter-spacing: .5px;
+  margin: 0 0 12px;
+  text-shadow: 0 2px 12px rgba(216,181,107,.18);
+}
 
-    .panel p {
-      color: var(--muted);
-      font-size: 13px;
-    }
+.panel p {
+  color: #c6ccda;
+  font-size: 14px;
+  line-height: 1.8;
+}
 
     .field {
       width: 100%;
