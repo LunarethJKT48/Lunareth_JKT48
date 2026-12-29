@@ -870,10 +870,12 @@ document.getElementById("year").textContent =
     document.getElementById(id).textContent = text;
   }
 
-  function showAdmin(loggedIn) {
-    loginBox.hidden = loggedIn;
-    adminPanel.hidden = !loggedIn;
-  }
+  let adminLoginRequested = false;
+
+function showAdmin(loggedIn) {
+  loginBox.hidden = loggedIn || !adminLoginRequested;
+  adminPanel.hidden = !loggedIn;
+}
 
   
 let selectedReplay = null;
