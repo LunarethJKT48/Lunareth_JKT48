@@ -150,30 +150,64 @@
     nav a:hover,
     nav a:focus { color: var(--gold-light); }
 
-    .hero {
-      text-align: center;
-      padding: 75px 20px 45px;
-    }
+    
+.hero {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: 85px 20px 55px;
+}
 
-    .eyebrow {
-      color: var(--gold);
-      letter-spacing: 4px;
-      font-size: 11px;
-      text-transform: uppercase;
-    }
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(95%, 700px);
+  height: 100%;
+  background: radial-gradient(
+    ellipse,
+    rgba(216,181,107,.22) 0%,
+    rgba(139,91,190,.13) 38%,
+    transparent 75%
+  );
+  filter: blur(12px);
+  pointer-events: none;
+}
 
-    h1 {
-      color: var(--gold-light);
-      font: clamp(36px, 6vw, 58px)/1.1 Georgia, serif;
-      margin: 18px 0;
-    }
+.eyebrow {
+  color: #f3dfaa;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-shadow: 0 0 14px rgba(243,223,170,.65);
+}
 
-    .hero p {
-      color: var(--muted);
-      max-width: 580px;
-      margin: auto;
-      font-size: 14px;
-    }
+.hero h1 {
+  color: #fff0c4;
+  font: clamp(40px, 8vw, 66px)/1.1 Georgia, serif;
+  margin: 20px 0;
+  letter-spacing: 1px;
+  text-shadow:
+    0 0 8px rgba(255,226,157,.75),
+    0 0 22px rgba(216,181,107,.55),
+    0 5px 25px rgba(0,0,0,.8);
+}
+
+.hero p {
+  color: #f0e8dc;
+  max-width: 580px;
+  margin: auto;
+  font-size: 14px;
+  line-height: 1.9;
+  text-shadow:
+    0 2px 8px rgba(0,0,0,.95),
+    0 0 12px rgba(0,0,0,.7);
+}
+
 
     main {
       max-width: 1120px;
