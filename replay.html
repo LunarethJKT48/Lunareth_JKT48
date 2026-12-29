@@ -872,10 +872,10 @@ document.getElementById("year").textContent =
 
   let adminLoginRequested = false;
 
-function showAdmin(loggedIn) {
-  loginBox.hidden = loggedIn || !adminLoginRequested;
-  adminPanel.hidden = !loggedIn;
-}
+  function showAdmin(loggedIn) {
+    loginBox.hidden = loggedIn || !adminLoginRequested;
+    adminPanel.hidden = !loggedIn;
+  }
   const showAdminLoginButton = document.getElementById("show-admin-login");
 
   showAdminLoginButton.addEventListener("click", () => {
