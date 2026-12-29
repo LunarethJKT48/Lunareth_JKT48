@@ -1245,7 +1245,7 @@ document.addEventListener("click", event => {
     await loadVideos();
   });
 
-  document.getElementById("admin-logout")
+    document.getElementById("admin-logout")
     .addEventListener("click", async () => {
       const { error } = await supabaseClient.auth.signOut();
 
@@ -1254,10 +1254,12 @@ document.addEventListener("click", event => {
         return;
       }
 
-            adminLoginRequested = false;
+      adminLoginRequested = false;
       showAdmin(false);
       await loadVideos();
       message("login-message", "Kamu sudah logout.");
+    });
+
   const { data: { session } } =
     await supabaseClient.auth.getSession();
 
