@@ -876,7 +876,17 @@ function showAdmin(loggedIn) {
   loginBox.hidden = loggedIn || !adminLoginRequested;
   adminPanel.hidden = !loggedIn;
 }
+  const showAdminLoginButton = document.getElementById("show-admin-login");
 
+  showAdminLoginButton.addEventListener("click", () => {
+    adminLoginRequested = true;
+    showAdmin(false);
+
+    loginBox.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
   
 let selectedReplay = null;
 let replayData = [];
