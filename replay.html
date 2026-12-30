@@ -643,11 +643,20 @@
   min-width: 0;
   min-height: 100%;
   overflow: hidden;
+  isolation: isolate;
   background:
-    linear-gradient(145deg, #172641, #080d1b);
+    radial-gradient(
+      ellipse at 50% 40%,
+      rgba(139, 91, 190, 0.22),
+      transparent 70%
+    ),
+    linear-gradient(145deg, #211d38, #080d1b);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow:
+    inset -12px 0 24px rgba(8, 13, 27, 0.22),
+    inset 0 1px 0 rgba(243, 223, 170, 0.12);
 }
   .video-card-info {
   position: relative;
