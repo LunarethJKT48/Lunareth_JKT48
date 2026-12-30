@@ -1092,12 +1092,17 @@ document.getElementById("year").textContent =
 const ADMIN_UID = "d74d962c-449d-49c2-b51c-2c48e48e5f20";
 
 let adminLoginRequested = false;
-  let adminLoginRequested = false;
 
-  function showAdmin(loggedIn) {
-    loginBox.hidden = loggedIn || !adminLoginRequested;
-    adminPanel.hidden = !loggedIn;
-    showAdminLoginButton.hidden = loggedIn;
+  function showAdmin(session) {
+  const isAdmin = session?.user?.id === ADMIN_UID;
+
+  loginBox.hidden = isAdmin || !adminLoginRequested;
+  adminPanel.hidden = !isAdmin;
+  showAdminLoginButton.hidden = isAdmin;
+
+  if (session && !isAdmin) {
+    message("login-message", "Akun ini tidak memiliki akses admin.");
+  }
   }
 
   const showAdminLoginButton =
