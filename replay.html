@@ -1070,46 +1070,20 @@ main { padding: 10px 16px 55px; }
   transition: transform 0.5s ease;
 }
 
-.video-card:hover .thumbnail-button img {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .video-card:hover .thumbnail-button img {
+    transform: scale(1.035);
+  }
+
+  .video-card:hover .thumbnail-button::after {
+    background: rgba(13, 17, 32, 0.55);
+    border-color: #f3dfaa;
+    box-shadow:
+      0 0 20px rgba(216, 181, 107, 0.4),
+      inset 0 0 12px rgba(243, 223, 170, 0.12);
+  }
 }
 
-/* Tombol play transparan dengan cahaya emas */
-
-.thumbnail-button::after {
-  content: "▶";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-
-  display: grid;
-  place-items: center;
-
-  width: 48px;
-  height: 48px;
-  padding-left: 3px;
-  box-sizing: border-box;
-
-  color: #f3dfaa;
-  font-size: 17px;
-
-  background: rgba(13, 17, 32, 0.38);
-  border: 1px solid rgba(243, 223, 170, 0.78);
-  border-radius: 50%;
-
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-
-  box-shadow:
-    0 0 14px rgba(216, 181, 107, 0.22),
-    inset 0 0 10px rgba(243, 223, 170, 0.08);
-
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
 
 .video-card:hover .thumbnail-button::after {
   background: rgba(13, 17, 32, 0.55);
