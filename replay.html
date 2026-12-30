@@ -418,7 +418,15 @@
 }
 
 .replay-dropdown-menu {
-  display: none;
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-7px);
+  transition:
+  opacity .22s ease,
+  transform .22s ease,
+  visibility .22s ease;
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
