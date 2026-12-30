@@ -630,15 +630,11 @@
       inset 0 1px 3px rgba(255, 255, 255, 0.2);
   }
 }
-  .video-card:active {
-  transform: scale(0.96);
-  transition: transform 0.12s ease;
-  border-color: rgba(243, 223, 170, 0.9);
-}
-
+  .video-card:active,
 .video-card.is-touching {
-  transform: scale(0.96) !important;
-  transition: transform 0.12s ease !important;
+  transform: none !important;
+  transition: none !important;
+  border-color: rgba(243, 223, 170, 0.9);
 }
 
 .video-card-media {
