@@ -1493,7 +1493,7 @@ document.addEventListener("click", event => {
   const { data: { session } } =
     await supabaseClient.auth.getSession();
 
-  showAdmin(!!session);
+  showAdmin(session);
   await loadVideos();
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
