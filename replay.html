@@ -1290,6 +1290,185 @@ main { padding: 10px 16px 55px; }
   }
 }
 
+/* ==========================================
+   LUNARETH — REPLAY CARD REFINEMENT
+   GLASS PLAY • GOLDEN LIGHT • PERFECT FIT
+========================================== */
+
+/* KUNCI UKURAN KARTU */
+#replay-video-list {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.video-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #0b1020;
+}
+
+.video-card-media {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.thumbnail-button,
+.thumbnail-button img,
+.video-card iframe {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.video-card iframe {
+  position: absolute;
+  inset: 0;
+}
+
+/* OVERLAY LEBIH HALUS */
+.video-card-info {
+  padding: 65px 22px 20px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(8, 13, 27, 0.25) 25%,
+    rgba(8, 13, 27, 0.78) 65%,
+    rgba(8, 13, 27, 0.96) 100%
+  );
+}
+
+/* JUDUL CHAMPAGNE GOLD */
+.video-card h3 {
+  color: #f3dfaa;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.35px;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.7),
+    0 0 14px rgba(216, 181, 107, 0.18);
+}
+
+/* TEKS INFORMASI */
+.video-card p {
+  color: rgba(239, 235, 225, 0.84);
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.25px;
+}
+
+/* LABEL KATEGORI */
+.video-category {
+  color: #f3dfaa !important;
+  background: rgba(18, 22, 39, 0.48);
+  border-color: rgba(243, 223, 170, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* TANGGAL */
+.video-date {
+  color: rgba(222, 216, 204, 0.76) !important;
+}
+
+/* PLAY BUTTON — TRANSPARENT GLASS */
+.thumbnail-button::after {
+  width: 49px;
+  height: 49px;
+  padding-left: 3px;
+  font-size: 14px;
+  color: #f3dfaa;
+
+  background: rgba(16, 20, 37, 0.32);
+  border: 1px solid rgba(243, 223, 170, 0.78);
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
+  box-shadow:
+    0 0 0 5px rgba(243, 223, 170, 0.045),
+    0 0 15px rgba(216, 181, 107, 0.22),
+    0 0 30px rgba(216, 181, 107, 0.12),
+    inset 0 1px 5px rgba(255, 255, 255, 0.17);
+
+  animation: lunarethPlayGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes lunarethPlayGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 0 5px rgba(243, 223, 170, 0.045),
+      0 0 15px rgba(216, 181, 107, 0.18),
+      0 0 30px rgba(216, 181, 107, 0.09),
+      inset 0 1px 5px rgba(255, 255, 255, 0.17);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 7px rgba(243, 223, 170, 0.07),
+      0 0 22px rgba(216, 181, 107, 0.42),
+      0 0 38px rgba(216, 181, 107, 0.2),
+      inset 0 1px 7px rgba(255, 255, 255, 0.24);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .thumbnail-button:hover::after {
+    background: rgba(35, 29, 43, 0.42);
+    border-color: #f3dfaa;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  #replay-video-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .video-card {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-card-info {
+    padding: 48px 15px 14px;
+  }
+
+  .video-card h3 {
+    font-size: 19px;
+  }
+
+  .thumbnail-button::after {
+    width: 43px;
+    height: 43px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thumbnail-button::after {
+    animation: none !important;
+  }
+}
+
 </style>
 
 </head>
