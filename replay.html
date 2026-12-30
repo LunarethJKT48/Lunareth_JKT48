@@ -726,19 +726,32 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 62px;
-  height: 62px;
+  width: 66px;
+  height: 66px;
   display: grid;
   place-items: center;
-  padding-left: 4px;
-  border: 1px solid rgba(243, 223, 170, 0.85);
+  padding-left: 5px;
+  border: 1px solid rgba(243, 223, 170, 0.95);
   border-radius: 50%;
   color: #f3dfaa;
-  background: rgba(8, 13, 27, 0.82);
+  background:
+    radial-gradient(
+      circle at 35% 25%,
+      rgba(255, 255, 255, 0.2),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(65, 48, 83, 0.94),
+      rgba(8, 13, 27, 0.96)
+    );
   box-shadow:
-    0 0 15px rgba(216, 181, 107, 0.3),
-    0 0 30px rgba(216, 181, 107, 0.15);
-  font-size: 25px;
+    0 0 0 5px rgba(216, 181, 107, 0.08),
+    0 0 18px rgba(216, 181, 107, 0.38),
+    0 0 38px rgba(139, 91, 190, 0.28),
+    inset 0 1px 3px rgba(255, 255, 255, 0.25),
+    inset 0 -3px 7px rgba(0, 0, 0, 0.45);
+  font-size: 24px;
   pointer-events: none;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   animation: playGlow 2.5s ease-in-out infinite;
