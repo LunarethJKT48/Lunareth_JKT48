@@ -1727,15 +1727,15 @@ if (!selectedReplay) {
 
     card.appendChild(media);
 
-    // INFORMASI VIDEO
-    const info = document.createElement("div");
-    info.className = "video-card-info";
+// INFORMASI VIDEO
+const info = document.createElement("div");
+info.className = "video-card-info";
 
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    info.appendChild(title);
+const title = document.createElement("h3");
+title.textContent = item.title;
+info.appendChild(title);
 
-    const category = document.createElement("p");
+const category = document.createElement("p");
 category.className = "video-category";
 
 const categoryIcon = document.createElement("span");
@@ -1765,6 +1765,19 @@ category.appendChild(categoryIcon);
 category.appendChild(categoryLabel);
 
 info.appendChild(category);
+
+const date = document.createElement("p");
+date.className = "video-date";
+date.textContent = item.show_date
+  ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    })
+  : "Tanggal tidak tersedia";
+
+info.appendChild(date);
+
 
     const date = document.createElement("p");
     date.className = "video-date";
