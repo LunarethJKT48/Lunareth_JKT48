@@ -1736,9 +1736,35 @@ if (!selectedReplay) {
     info.appendChild(title);
 
     const category = document.createElement("p");
-    category.className = "video-category";
-    category.textContent = item.category || "Kategori tidak tersedia";
-    info.appendChild(category);
+category.className = "video-category";
+
+const categoryIcon = document.createElement("span");
+categoryIcon.className = "category-icon";
+categoryIcon.setAttribute("aria-hidden", "true");
+
+const categoryLabel = document.createElement("span");
+
+const categoryName = (item.category || "Kategori tidak tersedia").trim();
+const categoryType = categoryName.toLowerCase();
+
+if (categoryType.includes("theater")) {
+  categoryIcon.textContent = "🎭";
+} else if (categoryType.includes("special")) {
+  categoryIcon.textContent = "✦";
+} else if (categoryType.includes("event")) {
+  categoryIcon.textContent = "★";
+} else if (categoryType.includes("konser")) {
+  categoryIcon.textContent = "♛";
+} else {
+  categoryIcon.textContent = "✦";
+}
+
+categoryLabel.textContent = categoryName;
+
+category.appendChild(categoryIcon);
+category.appendChild(categoryLabel);
+
+info.appendChild(category);
 
     const date = document.createElement("p");
     date.className = "video-date";
