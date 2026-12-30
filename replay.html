@@ -1779,18 +1779,6 @@ date.textContent = item.show_date
 info.appendChild(date);
 
 
-    const date = document.createElement("p");
-    date.className = "video-date";
-    date.textContent = item.show_date
-      ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
-          day: "numeric",
-          month: "long",
-          year: "numeric"
-        })
-      : "Tanggal tidak tersedia";
-
-    info.appendChild(date);
-
     // TOMBOL HAPUS ADMIN
     if (!adminPanel.hidden) {
       const del = document.createElement("button");
