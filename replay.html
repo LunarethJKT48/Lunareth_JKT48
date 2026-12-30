@@ -1414,10 +1414,10 @@ document.addEventListener("click", event => {
 
     message("login-message", "Sedang login...");
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+  email,
+  password
+});
 
     if (error) {
       message("login-message", "Login gagal: " + error.message);
