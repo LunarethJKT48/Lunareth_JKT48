@@ -1497,7 +1497,7 @@ document.addEventListener("click", event => {
   await loadVideos();
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
-    showAdmin(!!session);
+    showAdmin(session);
     loadVideos();
   });
 })();
