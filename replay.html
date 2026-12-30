@@ -973,6 +973,323 @@ main { padding: 10px 16px 55px; }
   line-height: 1.55;
 }
 }
+    
+/* ==========================================
+   LUNARETH REPLAY SHOW — FULL BLEED CARD
+   MIDNIGHT NAVY • MIDNIGHT PLUM • GOLD
+========================================== */
+
+#replay-video-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 26px;
+}
+
+/* CARD UTAMA */
+.video-card {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 1px solid rgba(216, 181, 107, 0.48);
+  border-radius: 17px;
+  background: #0b1020;
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(139, 91, 190, 0.09),
+    inset 0 1px 0 rgba(243, 223, 170, 0.12);
+  transform: translateY(0);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+  animation: replayCardEnter 0.65s ease both;
+}
+
+/* MATIKAN DEKORASI LAMA YANG MENUTUP THUMBNAIL */
+.video-card::before,
+.video-card::after {
+  content: none !important;
+  display: none !important;
+}
+
+@keyframes replayCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* AREA THUMBNAIL MEMENUHI KARTU */
+.video-card-media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  display: block;
+  background:
+    linear-gradient(145deg, #211d38, #080d1b);
+  box-shadow: none;
+}
+
+/* TOMBOL THUMBNAIL */
+.thumbnail-button {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+/* GAMBAR THUMBNAIL */
+.thumbnail-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  border: 0;
+  border-radius: 0;
+  background: #080d1b;
+  filter: brightness(0.83) saturate(1.08);
+  transition:
+    transform 0.5s ease,
+    filter 0.5s ease;
+}
+
+/* PLAY BUTTON MINIMALIS */
+.thumbnail-button::after {
+  content: "▶";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  border: 1px solid rgba(243, 223, 170, 0.72);
+  border-radius: 50%;
+  background: rgba(12, 16, 32, 0.66);
+  color: #f3dfaa;
+  font-size: 13px;
+  line-height: 1;
+  box-shadow:
+    0 3px 15px rgba(0, 0, 0, 0.38),
+    0 0 12px rgba(216, 181, 107, 0.13);
+  transform: translate(-50%, -50%);
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .video-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(243, 223, 170, 0.88);
+    box-shadow:
+      0 18px 38px rgba(0, 0, 0, 0.5),
+      0 0 22px rgba(216, 181, 107, 0.13);
+  }
+
+  .thumbnail-button:hover img {
+    transform: scale(1.035);
+    filter: brightness(0.96) saturate(1.12);
+  }
+
+  .thumbnail-button:hover::after {
+    background: rgba(25, 27, 44, 0.86);
+    border-color: #f3dfaa;
+  }
+}
+
+.video-card:active,
+.video-card.is-touching {
+  transform: none !important;
+  transition: none !important;
+}
+
+/* VIDEO YOUTUBE SETELAH DIPUTAR */
+.video-card iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* OVERLAY INFORMASI DI BAGIAN BAWAH */
+.video-card-info {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  min-width: 0;
+  padding: 55px 21px 19px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  background: linear-gradient(
+    to bottom,
+    rgba(8, 13, 27, 0) 0%,
+    rgba(8, 13, 27, 0.48) 35%,
+    rgba(8, 13, 27, 0.91) 75%,
+    rgba(8, 13, 27, 0.98) 100%
+  );
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+/* JUDUL VIDEO */
+.video-card h3 {
+  width: 100%;
+  margin: 8px 0 9px;
+  color: #f3dfaa;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.45px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+}
+
+/* INFORMASI VIDEO */
+.video-card p {
+  margin: 5px 0;
+  color: #d0d3df;
+  font-family: "Manrope", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+}
+
+/* LABEL KATEGORI */
+.video-category {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 3px !important;
+  padding: 5px 10px;
+  border: 1px solid rgba(243, 223, 170, 0.38);
+  border-radius: 30px;
+  background: rgba(15, 19, 35, 0.65);
+  color: #f3dfaa !important;
+  font-family: "Manrope", sans-serif;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  line-height: 1.4;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+
+/* TANGGAL */
+.video-date {
+  color: #b5bdce !important;
+  font-size: 10px !important;
+  letter-spacing: 0.65px;
+  text-transform: uppercase;
+}
+
+/* TOMBOL HAPUS ADMIN */
+.video-card-info .delete-button {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+  margin-top: 10px;
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  #replay-video-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 19px;
+  }
+
+  .video-card {
+    min-height: 210px;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+  }
+
+  .video-card-info {
+    padding: 48px 15px 14px;
+  }
+
+  .video-card h3 {
+    font-size: 19px;
+    line-height: 1.25;
+    margin: 6px 0 7px;
+  }
+
+  .video-card p {
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 4px 0;
+  }
+
+  .video-category {
+    font-size: 8px !important;
+    padding: 4px 8px;
+  }
+
+  .thumbnail-button::after {
+    width: 39px;
+    height: 39px;
+    font-size: 12px;
+  }
+
+  .video-card:active,
+  .video-card.is-touching {
+    transform: none !important;
+  }
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .video-card,
+  .thumbnail-button img,
+  .thumbnail-button::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 </style>
 
 </head>
