@@ -1778,13 +1778,23 @@ info.appendChild(category);
 
 const date = document.createElement("p");
 date.className = "video-date";
-date.textContent = item.show_date
+
+const dateIcon = document.createElement("span");
+dateIcon.className = "date-icon";
+dateIcon.setAttribute("aria-hidden", "true");
+dateIcon.textContent = "▦";
+
+const dateText = document.createElement("span");
+dateText.textContent = item.show_date
   ? new Date(item.show_date + "T00:00:00").toLocaleDateString("id-ID", {
       day: "numeric",
       month: "long",
       year: "numeric"
     })
   : "Tanggal tidak tersedia";
+
+date.appendChild(dateIcon);
+date.appendChild(dateText);
 
 info.appendChild(date);
 
