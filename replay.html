@@ -1020,12 +1020,14 @@ main { padding: 10px 16px 55px; }
     transform 0.3s ease;
 }
 
-.video-card:hover {
-  border-color: rgba(243, 223, 170, 0.8);
-  box-shadow:
-    0 15px 34px rgba(0, 0, 0, 0.38),
-    0 0 18px rgba(216, 181, 107, 0.12);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  .video-card:hover {
+    border-color: rgba(243, 223, 170, 0.8);
+    box-shadow:
+      0 15px 34px rgba(0, 0, 0, 0.38),
+      0 0 18px rgba(216, 181, 107, 0.12);
+    transform: translateY(-3px);
+  }
 }
 
 .video-card::before,
