@@ -1,7 +1,14 @@
 {
-  "updated_at": "2026-12-31T00:29:48.903202+00:00",
-  "checked_at": "2026-12-31T00:29:48.903219+00:00",
+  "updated_at": "2026-12-31T12:37:39.822542+00:00",
+  "checked_at": "2026-12-31T12:37:39.822561+00:00",
   "items": [
+    {
+      "id": "1898",
+      "title": "Pengumuman Mengenai Konten Tayangan Pendek JKT48",
+      "category": "Media",
+      "date": "2026-12-30T17:00:00.000Z",
+      "url": "https://jkt48.com/news/pengumuman-mengenai-konten-tayangan-pendek-jkt48"
+    },
     {
       "id": "1896",
       "title": "Pengumuman Mengenai Penyesuaian Harga Tiket Pertunjukan JKT48 Theater",
