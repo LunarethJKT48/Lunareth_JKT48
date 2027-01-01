@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31T12:37:38.434918+00:00",
-  "checked_at": "2026-12-31T12:37:38.434932+00:00",
+  "updated_at": "2027-01-01T00:31:45.173085+00:00",
+  "checked_at": "2027-01-01T00:31:45.173095+00:00",
   "items": [
     {
       "category": "theater",
@@ -20,7 +20,7 @@
       "venue": "JKT48 Theater",
       "description": "Tim: JKT48",
       "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHD1A9/356dc48bc885d9cdd556992d.png"
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SHD1A9/ad14c4d5ffdf4b980d0b7caf.png"
     },
     {
       "category": "theater",
@@ -30,7 +30,7 @@
       "venue": "JKT48 Theater",
       "description": "Tim: DREAM",
       "source_url": "",
-      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH7C1E/9ae91f63fa92e887a22b3340.png"
+      "thumbnail": "https://api.jkt48connect.app/media/theater-schedules/v1/jkt48connect/SH7C1E/96fe3f9bbc31906c850a2f93.png"
     }
   ],
   "source": "JKT48Connect API - Theater, Event, JKT48 Event",

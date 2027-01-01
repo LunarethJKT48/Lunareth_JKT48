@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-31T12:37:30.883713+00:00",
-  "checked_at": "2026-12-31T12:37:30.883738+00:00",
+  "updated_at": "2027-01-01T00:31:40.963082+00:00",
+  "checked_at": "2027-01-01T00:31:40.963098+00:00",
   "items": [
+    {
+      "video_id": "b-X2OXPKATg",
+      "title": "JKT48 - Ayo Senyumlah | Tularkan Senyum Bersama JKT48",
+      "description": "Terima kasih untuk setiap senyuman sepanjang tahun 2026.\n\nSemoga di tahun 2027, senyum itu tetap hadir bahkan ketika hari-hari terasa tidak mudah. 😊\n\n#JKT48 #JKT48AyoSenyumlah #TularkanSenyum",
+      "thumbnail": "https://i.ytimg.com/vi/b-X2OXPKATg/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=b-X2OXPKATg",
+      "published_at": "2026-12-31T16:55:21Z"
+    },
+    {
+      "video_id": "DcnJQgkavf4",
+      "title": "HAPPY NEW YEAR 2027!",
+      "description": "Begitu banyak cerita, tawa, dan kenangan yang kita ukir bersama di tahun 2026.\nTerima kasih karena selalu ada di setiap langkah kami.\nSemoga di tahun 2027, kita bisa terus tumbuh, bermimpi, dan tersenyum bersama.\n\n#JKT48 #JKT48Fight",
+      "thumbnail": "https://i.ytimg.com/vi/DcnJQgkavf4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=DcnJQgkavf4",
+      "published_at": "2026-12-31T16:30:38Z"
+    },
     {
       "video_id": "UN0fqLppzHw",
       "title": "[TEASER] Behind the Scenes: JKT48 15th Anniversary Concert - Ayo Senyumlah",
@@ -9,6 +25,14 @@
       "thumbnail": "https://i.ytimg.com/vi/UN0fqLppzHw/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=UN0fqLppzHw",
       "published_at": "2026-12-31T09:00:26Z"
+    },
+    {
+      "video_id": "XplSEmg-ZZU",
+      "title": "Behind the Scenes: JKT48 15th Anniversary Concert - Ayo Senyumlah",
+      "description": "Smiles are meant to be shared. This is how we got ready to spread ours.\n\n#JKT48 #JKT48AyoSenyumlah",
+      "thumbnail": "https://i.ytimg.com/vi/XplSEmg-ZZU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XplSEmg-ZZU",
+      "published_at": "2026-12-31T06:11:15Z"
     },
     {
       "video_id": "F8cGtzjLNEI",
@@ -57,30 +81,6 @@
       "thumbnail": "https://i.ytimg.com/vi/ZApUoaIG0Cg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=ZApUoaIG0Cg",
       "published_at": "2026-11-10T13:15:04Z"
-    },
-    {
-      "video_id": "Sbo98Or2X7w",
-      "title": "Ayo Senyumlah - Behind The Scenes",
-      "description": "Satu senyuman, memancarkan sejuta kebahagiaan. Saksikan perjalanan dan proses berharga di balik pembuatan MV JKT48 - Ayo Senyumlah.\n\nhttps://www.youtube.com/watch?v=U1BDaJkCRKQ\n\n#JKT48 \n#JKT48Fight \n#JKT48AyoSenyumlah",
-      "thumbnail": "https://i.ytimg.com/vi/Sbo98Or2X7w/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Sbo98Or2X7w",
-      "published_at": "2026-11-08T14:00:24Z"
-    },
-    {
-      "video_id": "Z0jW6XjPXM4",
-      "title": "Cara Meminum Ramune - 7 November 2026",
-      "description": "Cara Meminum Ramune - 7 November 2026 \nhttps://saweria.co/officialJKT48\n\n#JKT48 #JKT48Fight #JKT48Passion \n\nJangan lupa untuk Like, Comment, Share dan Subscribe ya! Silakan follow juga akun-akun kami yang lain:\n\nJKT48 TV YouTube:   @JKT48TV   \nJKT48 X: https://x.com/officialJKT48\nJKT48 Facebook Fan ",
-      "thumbnail": "https://i.ytimg.com/vi/Z0jW6XjPXM4/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Z0jW6XjPXM4",
-      "published_at": "2026-11-07T11:32:07Z"
-    },
-    {
-      "video_id": "Qp9kJTdTTNs",
-      "title": "JKT48 Live at YouTube Music Night 2026!",
-      "description": "JKT48 Live at YouTube Music Night 2026!\nhttps://youtu.be/U1BDaJkCRKQ?si=e9HX_MleddvQQXeA\n\n#JKT48 #JKT48AyoSenyumlah #YoutubeMusicNight",
-      "thumbnail": "https://i.ytimg.com/vi/Qp9kJTdTTNs/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=Qp9kJTdTTNs",
-      "published_at": "2026-11-05T19:28:46Z"
     }
   ],
   "source": "YouTube Data API v3 - JKT48 Official",
