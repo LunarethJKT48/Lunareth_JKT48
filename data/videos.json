@@ -1,7 +1,15 @@
 {
-  "updated_at": "2027-01-01T12:36:36.649033+00:00",
-  "checked_at": "2027-01-01T12:36:36.649057+00:00",
+  "updated_at": "2027-01-02T00:29:12.905939+00:00",
+  "checked_at": "2027-01-02T00:29:12.905962+00:00",
   "items": [
+    {
+      "video_id": "XplSEmg-ZZU",
+      "title": "Behind the Scenes: JKT48 15th Anniversary Concert - Ayo Senyumlah",
+      "description": "Smiles are meant to be shared. This is how we got ready to spread ours.\n\n#JKT48 #JKT48AyoSenyumlah",
+      "thumbnail": "https://i.ytimg.com/vi/XplSEmg-ZZU/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=XplSEmg-ZZU",
+      "published_at": "2027-01-01T13:00:07Z"
+    },
     {
       "video_id": "b-X2OXPKATg",
       "title": "JKT48 - Ayo Senyumlah | Tularkan Senyum Bersama JKT48",
@@ -25,22 +33,6 @@
       "thumbnail": "https://i.ytimg.com/vi/UN0fqLppzHw/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=UN0fqLppzHw",
       "published_at": "2026-12-31T09:00:26Z"
-    },
-    {
-      "video_id": "XplSEmg-ZZU",
-      "title": "Behind the Scenes: JKT48 15th Anniversary Concert - Ayo Senyumlah",
-      "description": "Smiles are meant to be shared. This is how we got ready to spread ours.\n\n#JKT48 #JKT48AyoSenyumlah",
-      "thumbnail": "https://i.ytimg.com/vi/XplSEmg-ZZU/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=XplSEmg-ZZU",
-      "published_at": "2026-12-31T06:11:15Z"
-    },
-    {
-      "video_id": "F8cGtzjLNEI",
-      "title": "AYO SENYUMLAH | JKT48 15th Anniversary Concert",
-      "description": "Tanpa terasa, perjalanan JKT48 akan memasuki tahun yang ke-15. Dengan dirilisnya Single ke-28 yang berjudul “Ayo Senyumlah”, JKT48 ingin melanjutkan misi untuk menularkan senyum lebih luas lagi melalui konser perayaan yang bertajuk “AYO SENYUMLAH | JKT48 15th Anniversary Concert”.\n\nKami mengajak kal",
-      "thumbnail": "https://i.ytimg.com/vi/F8cGtzjLNEI/hqdefault.jpg",
-      "url": "https://www.youtube.com/watch?v=F8cGtzjLNEI",
-      "published_at": "2026-12-31T04:59:04Z"
     },
     {
       "video_id": "bu6IZytUy90",
@@ -81,6 +73,14 @@
       "thumbnail": "https://i.ytimg.com/vi/ZApUoaIG0Cg/hqdefault.jpg",
       "url": "https://www.youtube.com/watch?v=ZApUoaIG0Cg",
       "published_at": "2026-11-10T13:15:04Z"
+    },
+    {
+      "video_id": "Sbo98Or2X7w",
+      "title": "Ayo Senyumlah - Behind The Scenes",
+      "description": "Satu senyuman, memancarkan sejuta kebahagiaan. Saksikan perjalanan dan proses berharga di balik pembuatan MV JKT48 - Ayo Senyumlah.\n\nhttps://www.youtube.com/watch?v=U1BDaJkCRKQ\n\n#JKT48 \n#JKT48Fight \n#JKT48AyoSenyumlah",
+      "thumbnail": "https://i.ytimg.com/vi/Sbo98Or2X7w/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Sbo98Or2X7w",
+      "published_at": "2026-11-08T14:00:24Z"
     }
   ],
   "source": "YouTube Data API v3 - JKT48 Official",
